@@ -1,13 +1,8 @@
 // CORE
-import { Outlet, type MetaFunction } from 'react-router'
-import type { Route } from '@/rr/routes/layout/+types/layout-public'
-
-// UTILS
+import { Outlet } from 'react-router'
 
 // COMPONENTS
 import { Layout } from '@/layouts/public-layout'
-
-
 
 export default function PublicLayout() {
 	return (
@@ -15,8 +10,4 @@ export default function PublicLayout() {
 			<Outlet />
 		</Layout>
 	)
-}
-
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-	return [{ title: data?.meta.title }]
 }

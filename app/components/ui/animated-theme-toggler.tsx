@@ -4,31 +4,27 @@ import { Moon, Sun } from "lucide-react"
 import { flushSync } from "react-dom"
 import { cn } from "@/lib/utils"
 
-interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
+interface AnimatedThemeTogglerProps {
   isDark: boolean
   onToggle: (newIsDark: boolean) => void
+  className?: string
 }
 
 export const AnimatedThemeToggler = ({
   className,
   isDark,
   onToggle,
-  ...props
 }: AnimatedThemeTogglerProps) => {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const isTransitioning = useRef(false)
 
-  // Precalentamos el View Transition API al montar el componente
-  // Esto evita el lag en el primer click
   useEffect(() => {
-    if (typeof document !== "undefined" && document.startViewTransition) {
-      // Forzamos que el navegador registre que este elemento participa en transiciones
+    if (typeof document !== "undefined" && "startViewTransition" in document) {
       document.documentElement.style.viewTransitionName = "root"
     }
   }, [])
 
   const toggleTheme = useCallback(async () => {
-    // Prevenimos doble-click durante la transición
     if (isTransitioning.current) return
 
     const newIsDark = !isDark
@@ -79,7 +75,6 @@ export const AnimatedThemeToggler = ({
 
       await transition.finished
     } catch {
-      // Si la transición falla, aplicamos el cambio sin animación
       onToggle(newIsDark)
     } finally {
       isTransitioning.current = false
@@ -94,7 +89,6 @@ export const AnimatedThemeToggler = ({
         "relative flex size-10 items-center justify-center rounded-full text-foreground hover:bg-muted transition-colors",
         className
       )}
-      {...props}
     >
       <Sun className={cn(
         "h-5 w-5 transition-all duration-500 ease-in-out",

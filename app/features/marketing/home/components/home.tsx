@@ -1,4 +1,4 @@
-import type { Route } from "./+types/home";
+import type { MetaFunction } from "react-router";
 import { Link } from "react-router";
 import { ArrowRight, Rocket, Zap, Palette } from "lucide-react"; // Iconos reales de Lucide
 
@@ -11,7 +11,7 @@ import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { MagicCard } from "@/components/ui/magic-card";
 import { useTheme } from "next-themes"; // O tu hook de tema personalizado
 
-export function meta(_args: Route.MetaArgs) {
+export function meta() {
     return [
         { title: "Codenity Stack - Home" },
         { name: "description", content: "Welcome to Codenity Stack!" },
@@ -21,19 +21,19 @@ export function meta(_args: Route.MetaArgs) {
 export default function Home() {
     // Necesario para que MagicCard sepa si brillar en blanco o negro
     // Si usas otro sistema de temas, ajusta esta línea.
-    const { theme } = useTheme(); 
+    const { theme } = useTheme();
 
     return (
         <div className="relative flex min-h-[calc(100vh-4rem)] w-full flex-col items-center justify-center overflow-hidden bg-background">
-            
+
             {/* 1. BACKGROUND: Retro Grid le da ese toque técnico de fondo */}
             <RetroGrid />
 
             <div className="z-10 container mx-auto px-4 py-20 text-center flex flex-col items-center gap-8">
-                
+
                 {/* Hero Section */}
                 <div className="space-y-6 max-w-4xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
-                    
+
                     {/* Badge Animado */}
                     <Badge variant="secondary" className="px-4 py-1.5 rounded-full text-sm border-primary/20 bg-primary/10 text-primary backdrop-blur-sm">
                         <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse shadow-[0_0_10px_2px_rgba(var(--primary),0.5)]"></span>
@@ -42,25 +42,25 @@ export default function Home() {
 
                     {/* Título con Efecto */}
                     <div className="pointer-events-none whitespace-pre-wrap bg-gradient-to-b from-foreground to-foreground/30 bg-clip-text text-center text-5xl font-bold leading-none tracking-tighter text-transparent sm:text-7xl dark:from-white dark:to-slate-900/10">
-                         Build faster with
-                         <br />
-                         <WordFadeIn 
-                            words="Codenity Stack" 
+                        Build faster with
+                        <br />
+                        <WordFadeIn
+                            words="Codenity Stack"
                             className="text-primary mt-2"
-                            delay={0.2} 
-                         />
+                            delay={0.2}
+                        />
                     </div>
 
                     <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl leading-relaxed">
-                        The ultimate foundation for your next big idea. Powered by 
-                        <span className="font-semibold text-foreground"> React Router 7</span>, 
-                        <span className="font-semibold text-foreground"> Bun</span>, and 
+                        The ultimate foundation for your next big idea. Powered by
+                        <span className="font-semibold text-foreground"> React Router 7</span>,
+                        <span className="font-semibold text-foreground"> Bun</span>, and
                         <span className="font-semibold text-foreground"> Magic UI</span>.
                     </p>
 
                     {/* Botones de Acción */}
                     <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 items-center">
-                        
+
                         {/* Shimmer Button para el CTA principal */}
                         <div className="relative group">
                             <ShimmerButton className="shadow-2xl">
