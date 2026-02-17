@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
+import type { ComponentPropsWithoutRef } from "react"
 import { useInView, useMotionValue, useSpring } from "motion/react"
-import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
