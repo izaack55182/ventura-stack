@@ -1,4 +1,4 @@
-// app/routes/layout/components/public-layout.tsx
+// app/layouts/public-layout.tsx
 import { Header } from './public-header';
 
 export function Layout({ children }: { children: React.ReactNode }) {

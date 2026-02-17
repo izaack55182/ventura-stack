@@ -8,8 +8,8 @@ import {
   useRouteLoaderData,
 } from "react-router";
 import { z } from "zod";
-import { ClientHintCheck, getHints } from "./utils/client-hints"; // Tu nuevo archivo
-import { getTheme, setTheme } from "./utils/theme.server";
+import { ClientHintCheck, getHints } from "./lib/client-hints";
+import { getTheme, setTheme } from "./lib/theme.server";
 import type { Route } from "./+types/root";
 
 // Assets e imports de estilos
@@ -32,8 +32,8 @@ export async function loader({ request }: Route.LoaderArgs) {
   const userSelectedTheme = await getTheme(request); // Lee la cookie de elección manual
 
   // La lógica maestra: Si el usuario no eligió nada (system), usa lo que dice el navegador (hints)
-  const theme = userSelectedTheme === "system" || !userSelectedTheme 
-    ? hints.theme ?? "light" 
+  const theme = userSelectedTheme === "system" || !userSelectedTheme
+    ? hints.theme ?? "light"
     : userSelectedTheme;
 
   return {
@@ -93,30 +93,30 @@ export default function App() {
 // ... Mantén tu ErrorBoundary igual
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-	let message = "Oops!";
-	let details = "An unexpected error occurred.";
-	let stack: string | undefined;
+  let message = "Oops!";
+  let details = "An unexpected error occurred.";
+  let stack: string | undefined;
 
-	if (isRouteErrorResponse(error)) {
-		message = error.status === 404 ? "404" : "Error";
-		details =
-			error.status === 404
-				? "The requested page could not be found."
-				: error.statusText || details;
-	} else if (import.meta.env.DEV && error && error instanceof Error) {
-		details = error.message;
-		stack = error.stack;
-	}
+  if (isRouteErrorResponse(error)) {
+    message = error.status === 404 ? "404" : "Error";
+    details =
+      error.status === 404
+        ? "The requested page could not be found."
+        : error.statusText || details;
+  } else if (import.meta.env.DEV && error && error instanceof Error) {
+    details = error.message;
+    stack = error.stack;
+  }
 
-	return (
-		<main className="pt-16 p-4 container mx-auto">
-			<h1>{message}</h1>
-			<p>{details}</p>
-			{stack && (
-				<pre className="w-full p-4 overflow-x-auto">
-					<code>{stack}</code>
-				</pre>
-			)}
-		</main>
-	);
+  return (
+    <main className="pt-16 p-4 container mx-auto">
+      <h1>{message}</h1>
+      <p>{details}</p>
+      {stack && (
+        <pre className="w-full p-4 overflow-x-auto">
+          <code>{stack}</code>
+        </pre>
+      )}
+    </main>
+  );
 }

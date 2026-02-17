@@ -5,7 +5,7 @@ import type { Route } from '@/rr/routes/layout/+types/layout-public'
 // UTILS
 
 // COMPONENTS
-import { Layout } from './components/public-layout'
+import { Layout } from '@/layouts/public-layout'
 
 
 
