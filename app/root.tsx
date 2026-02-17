@@ -19,8 +19,9 @@ import tailwindStyleSheetUrl from "./styles/tailwind.css?url";
 
 export const links: Route.LinksFunction = () => {
   return [
+    { rel: "preload", href: "/fonts/jakarta/PlusJakartaText-Regular.otf", as: "font", type: "font/otf", crossOrigin: "anonymous", } as const,
     { rel: "preload", as: "image", href: faviconAssetUrl },
-    { rel: "icon", href: "/favicons/favicon.ico", sizes: "48x48" },
+    { rel: "icon", href: "/favicons/favicon.ico", sizes: "48x48", },
     { rel: "icon", type: "image/svg+xml", href: faviconAssetUrl },
     { rel: "stylesheet", href: tailwindStyleSheetUrl },
     { rel: "stylesheet", href: fontStyleSheetUrl },

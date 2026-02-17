@@ -50,7 +50,6 @@ export default function Home() {
                             delay={0.2}
                         />
                     </div>
-
                     <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl leading-relaxed">
                         The ultimate foundation for your next big idea. Powered by
                         <span className="font-semibold text-foreground"> React Router 7</span>,
@@ -71,7 +70,7 @@ export default function Home() {
                         </div>
 
                         {/* Botón Shadcn secundario */}
-                        <Button variant="outline" size="lg" className="h-12 px-8 rounded-full border-primary/20 hover:bg-primary/5 hover:text-primary transition-all">
+                        <Button variant="outline" size="lg" className="h-12 px-8 rounded-full border-primary/20 transition-none">
                             View Documentation
                             <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
