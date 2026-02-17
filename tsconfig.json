@@ -6,6 +6,9 @@
 			"DOM",
 			"DOM.Iterable"
 		],
+		"types": [
+			"vite/client"
+		],
 		"target": "ESNext",
 		"module": "Preserve",
 		"moduleDetection": "force",

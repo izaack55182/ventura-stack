@@ -18,7 +18,6 @@ export function Header() {
             <div className="absolute left-1/2 -translate-x-1/2 pointer-events-auto">
                 <TooltipProvider>
                     <Dock direction="middle" className="bg-background/60 backdrop-blur-xl border border-border/40 shadow-2xl rounded-full px-3">
-
                         {/* --- HOME --- */}
                         <DockIcon>
                             <Tooltip>
