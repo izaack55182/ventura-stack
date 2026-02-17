@@ -9,7 +9,11 @@ export async function loader() {
 }
 
 export default function Index() {
-    return <Home />;
+    return (
+        <>
+            <Home />
+        </>
+    );
 }
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {

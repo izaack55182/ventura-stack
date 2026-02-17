@@ -74,6 +74,29 @@
 			height: 0;
 		}
 	}
+
+	--animate-marquee: marquee var(--duration) linear infinite;
+	--animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+
+	@keyframes marquee {
+		from {
+			transform: translateX(0);
+		}
+
+		to {
+			transform: translateX(calc(-100% - var(--gap)));
+		}
+	}
+
+	@keyframes marquee-vertical {
+		from {
+			transform: translateY(0);
+		}
+
+		to {
+			transform: translateY(calc(-100% - var(--gap)));
+		}
+	}
 }
 
 /* 
@@ -208,4 +231,56 @@
 /* Asegura que el nuevo tema esté por encima mientras crece el círculo */
 ::view-transition-new(root) {
 	z-index: 9999;
+}
+
+/* app/styles/tailwind.css */
+@layer base {
+	:root {
+		--shimmer-width: 100px;
+	}
+}
+
+@layer utilities {
+	.animate-shimmer {
+		animation: shimmer 2s infinite;
+		background-size: var(--shimmer-width) 100%;
+		background-position: 0 0;
+		background-repeat: no-repeat;
+	}
+}
+
+@keyframes shimmer {
+
+	0%,
+	90%,
+	100% {
+		background-position: calc(-100% - var(--shimmer-width)) 0;
+	}
+
+	30%,
+	60% {
+		background-position: calc(100% + var(--shimmer-width)) 0;
+	}
+}
+
+/* ── Magic UI: AnimatedShinyText ── */
+@keyframes shimmer {
+
+	0%,
+	90%,
+	100% {
+		background-position: calc(-100% - var(--shimmer-width)) 0;
+	}
+
+	30%,
+	60% {
+		background-position: calc(100% + var(--shimmer-width)) 0;
+	}
+}
+
+@utility animate-shimmer {
+	animation: shimmer 2s infinite;
+	background-size: var(--shimmer-width) 100%;
+	background-position: 0 0;
+	background-repeat: no-repeat;
 }
