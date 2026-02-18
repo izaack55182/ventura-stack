@@ -96,8 +96,7 @@ function AppPreview() {
                                             "absolute bottom-0 inset-x-0 transition-all duration-700 rounded-sm",
                                             i === 11 ? "bg-primary" : "bg-primary/80 group-hover:bg-primary"
                                         )}
-                                        style={{ height: `${(barHeights[i] / maxVal) * 100}%` }}
-                                    />
+                                        style={{ height: `${((barHeights[i] ?? 0) / maxVal) * 100}%` }} />
                                 </div>
                             ))}
                         </CardContent>
