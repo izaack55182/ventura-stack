@@ -46,10 +46,10 @@ export function CTA() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.55, delay: 0.1 }}
                     >
-                        Ship your idea{" "}
+                        Ready to{" "}
                         <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-300 to-yellow-300">
-                            at the speed of edge.
+                            scale your vision?
                         </span>
                     </motion.h2>
 
@@ -60,8 +60,9 @@ export function CTA() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.18 }}
                     >
-                        Stop configuring. Start building. We'll set up your full-stack foundation
-                        with React Router 7, Bun, and Cloudflare Workers — tailored to your project.
+                        Whether you want to build it yourself with our open-source foundation
+                        or have our experts lead the development, we're here to help you
+                        ship at the speed of edge.
                     </motion.p>
                 </div>
 

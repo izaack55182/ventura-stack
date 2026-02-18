@@ -27,31 +27,29 @@ export function Hero() {
 
                 {/* Headline */}
                 <h1 className="text-5xl md:text-7xl lg:text-[88px] font-extrabold tracking-tight leading-[0.95] text-foreground">
-                    Build <span className="text-sky-400">faster</span>
+                    Crafting <span className="text-sky-400">high-performance</span>
                     <br />
-                    at the <span className="text-emerald-400">edge.</span>
+                    digital <span className="text-emerald-400">experiences.</span>
                 </h1>
 
                 {/* Subtext */}
                 <p className="max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed -mt-2">
-                    The ultimate full-stack foundation for your next big idea. Powered by{" "}
-                    <span className="text-foreground font-medium">React Router 7</span>,{" "}
-                    <span className="text-foreground font-medium">Bun</span>, and{" "}
-                    <span className="text-foreground font-medium">Cloudflare Workers</span>.
+                    Powered by the open-source <span className="text-foreground font-medium">Codenity Stack</span>.
+                    We build the tools, then we build your vision into global, instant reality.
                 </p>
 
                 {/* CTAs */}
-                <div className="flex flex-col sm:flex-row gap-3">
-                    <Button size="lg" className="h-11 px-7 rounded-md gap-2 text-sm font-medium">
-                        Get Started
+                <div className="flex flex-col sm:flex-row gap-4">
+                    <Button size="lg" className="h-12 px-8 rounded-md gap-2 text-sm font-semibold bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20">
+                        Start your project
                         <ArrowRight className="h-4 w-4" />
                     </Button>
                     <Button
                         variant="outline"
                         size="lg"
-                        className="h-11 px-7 rounded-md text-sm font-medium"
+                        className="h-12 px-8 rounded-md text-sm font-semibold border-border bg-background/50 backdrop-blur-sm hover:bg-muted/50"
                     >
-                        View Documentation
+                        Explore the stack
                     </Button>
                 </div>
 

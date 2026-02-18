@@ -5,6 +5,7 @@ import { Architecture } from "./architecture";
 import { TerminalSection } from "./terminal-section";
 import { DeveloperExperience } from "./developer-experience";
 import { UseCases } from "./use-cases";
+import { ServicesOverview } from "./services-overview";
 import { BackendChoice } from "./backend-choice";
 import { CTA } from "./cta";
 
@@ -20,6 +21,7 @@ export default function Home() {
             <DeveloperExperience />
             <Architecture />
             <UseCases />
+            <ServicesOverview />
             <BackendChoice />
             <TerminalSection />
             <CTA />

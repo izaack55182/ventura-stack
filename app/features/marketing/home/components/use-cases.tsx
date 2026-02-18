@@ -146,7 +146,7 @@ export function UseCases() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.4 }}
                     >
-                        Use Cases
+                        What we build
                     </motion.p>
                     <motion.h2
                         className="text-5xl md:text-7xl font-bold tracking-tight text-foreground leading-tight"
@@ -155,13 +155,13 @@ export function UseCases() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.1 }}
                     >
-                        What will you{" "}
-                        <span className="text-sky-400">b</span>
-                        <span className="text-green-400">u</span>
-                        <span className="text-yellow-400">i</span>
+                        Solutions that{" "}
+                        <span className="text-sky-400">s</span>
+                        <span className="text-green-400">c</span>
+                        <span className="text-yellow-400">a</span>
                         <span className="text-orange-400">l</span>
-                        <span className="text-pink-400">d</span>
-                        <span className="text-red-400">?</span>
+                        <span className="text-pink-400">e</span>
+                        <span className="text-red-400">.</span>
                     </motion.h2>
                     <motion.p
                         className="text-sm text-muted-foreground leading-relaxed"
@@ -170,8 +170,8 @@ export function UseCases() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.15 }}
                     >
-                        One stack. Infinite possibilities. From SaaS to storefronts to real-time apps —
-                        this foundation handles it all.
+                        From startups to global enterprises. We build scalable, custom solutions
+                        using this exact high-performance foundation.
                     </motion.p>
                 </div>
 

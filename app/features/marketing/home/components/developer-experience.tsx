@@ -1,6 +1,6 @@
-import { motion, useScroll } from "motion/react";
+import { motion, useScroll, useTransform, useMotionValueEvent, type MotionValue } from "motion/react";
 import { Safari } from "@/components/ui/safari";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, memo, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { Loader2, AlertCircle, Zap, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -40,14 +40,16 @@ function LoadingSection({
     );
 }
 
-function SlowAppPreview({ scrollProgress }: { scrollProgress: number }) {
-    // Progressive Loading Strategy:
-    // ... same logic ...
+const SlowAppPreview = memo(function SlowAppPreview({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
+    const [progress, setProgress] = useState(0);
+    useMotionValueEvent(scrollProgress, "change", setProgress);
 
-    const isBundling = scrollProgress < 0.2;
-    const isMetricsLoading = scrollProgress < 0.4;
-    const isChartLoading = scrollProgress < 0.6;
-    const isRoutesLoading = scrollProgress < 0.8;
+    const bundlingWidth = useTransform(scrollProgress, [0, 0.2], ["0%", "100%"]);
+
+    const isBundling = progress < 0.2;
+    const isMetricsLoading = progress < 0.4;
+    const isChartLoading = progress < 0.6;
+    const isRoutesLoading = progress < 0.8;
 
     const routes = [
         { method: "GET", path: "/", ms: "480ms" },
@@ -75,9 +77,9 @@ function SlowAppPreview({ scrollProgress }: { scrollProgress: number }) {
                         <Loader2 className="w-8 h-8 text-muted-foreground animate-spin" />
                         <span className="text-xs text-muted-foreground font-medium">Bundling... please wait</span>
                         <div className="w-48 bg-muted rounded-full h-1.5 overflow-hidden">
-                            <div
-                                className="h-full bg-muted-foreground/50 rounded-full transition-all duration-200 ease-out"
-                                style={{ width: `${Math.min((scrollProgress / 0.2) * 100, 100)}%` }}
+                            <motion.div
+                                className="h-full bg-muted-foreground/50 rounded-full"
+                                style={{ width: bundlingWidth }}
                             />
                         </div>
                     </div>
@@ -159,14 +161,17 @@ function SlowAppPreview({ scrollProgress }: { scrollProgress: number }) {
             </div>
         </div>
     );
-}
+});
 
 // ── Fast App — siempre lista ──────────────────────────────────────────────────
 
-function FastAppPreview({ scrollProgress }: { scrollProgress: number }) {
+const FastAppPreview = memo(function FastAppPreview({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
+    const [progress, setProgress] = useState(0);
+    useMotionValueEvent(scrollProgress, "change", setProgress);
+
     // 0.0 → 0.02 = "Connecting..." (igual que el slow en start)
     // > 0.02 = Instant load!
-    const isLoading = scrollProgress < 0.02;
+    const isLoading = progress < 0.02;
 
     const maxVal = Math.max(...CHART_DATA);
     const [barHeights, setBarHeights] = useState(CHART_DATA.map(() => 0));
@@ -325,36 +330,31 @@ function FastAppPreview({ scrollProgress }: { scrollProgress: number }) {
             </div>
         </div>
     );
-}
+});
 
 // ── Section principal ─────────────────────────────────────────────────────────
 
 export function DeveloperExperience() {
     const sectionRef = useRef<HTMLDivElement>(null);
-    const [slowProgress, setSlowProgress] = useState(0);
-    const [showStats, setShowStats] = useState(false);
 
     const { scrollYProgress } = useScroll({
         target: sectionRef,
-        // Empieza a trackear cuando el sticky area entra, termina cuando sale
         offset: ["start start", "end end"],
     });
 
-    useEffect(() => {
-        return scrollYProgress.on("change", (v) => {
-            // Rango activo: 0.05 → 0.75 del scroll total de la sección
-            const clamped = Math.max(0, Math.min(1, (v - 0.05) / 0.9));
-            setSlowProgress(clamped);
-            setShowStats(clamped > 0.88);
-        });
-    }, [scrollYProgress]);
+    const clampedProgress = useTransform(scrollYProgress, [0.05, 0.95], [0, 1]);
+    const [progressValue, setProgressValue] = useState(0);
+    useMotionValueEvent(clampedProgress, "change", setProgressValue);
 
+    const showStats = progressValue > 0.88;
     const statusLabel =
-        slowProgress < 0.3
+        progressValue < 0.3
             ? "bundling..."
-            : slowProgress < 0.6
+            : progressValue < 0.6
                 ? "loading..."
                 : "ready (4.2s later)";
+
+    const hintOpacity = useTransform(clampedProgress, [0.85, 0.9], [1, 0]);
 
     return (
         // h-[400vh] aumenta la duración del scroll
@@ -371,7 +371,7 @@ export function DeveloperExperience() {
                             transition={{ duration: 0.5 }}
                             className="inline-flex items-center rounded-full border border-border bg-secondary/50 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur-sm"
                         >
-                            Developer Experience
+                            The Edge Advantage
                         </motion.div>
                         <motion.h2
                             initial={{ opacity: 0, scale: 0.95 }}
@@ -379,11 +379,10 @@ export function DeveloperExperience() {
                             transition={{ duration: 0.6 }}
                             className="text-4xl md:text-5xl font-black tracking-tight text-foreground"
                         >
-                            From idea to{" "}
+                            Performance that drives{" "}
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">
-                                production
-                            </span>{" "}
-                            in minutes.
+                                conversion.
+                            </span>
                         </motion.h2>
                         <motion.p
                             initial={{ opacity: 0 }}
@@ -391,8 +390,8 @@ export function DeveloperExperience() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="max-w-xl text-base text-muted-foreground leading-relaxed"
                         >
-                            Stop fighting your toolchain. Bun and Cloudflare Workers eliminate
-                            cold starts, slow bundles, and config hell.
+                            We leverage Bun and Cloudflare Workers to eliminate delays.
+                            Instant page loads mean better SEO, higher retention, and more sales for your business.
                         </motion.p>
                     </div>
 
@@ -412,7 +411,7 @@ export function DeveloperExperience() {
                             </div>
                             <div className="opacity-90 transition-all duration-500 hover:opacity-100 hover:scale-[1.01]">
                                 <Safari url="legacy-app.com" className="w-full grayscale-[10%] shadow-lg">
-                                    <SlowAppPreview scrollProgress={slowProgress} />
+                                    <SlowAppPreview scrollProgress={clampedProgress} />
                                 </Safari>
                             </div>
                         </div>
@@ -431,7 +430,7 @@ export function DeveloperExperience() {
                             </div>
                             <div className="transition-all duration-500 hover:scale-[1.01]">
                                 <Safari url="your-app.com" className="w-full shadow-2xl shadow-indigo-500/10 ring-1 ring-indigo-500/10 dark:shadow-indigo-500/5">
-                                    <FastAppPreview scrollProgress={slowProgress} />
+                                    <FastAppPreview scrollProgress={clampedProgress} />
                                 </Safari>
                             </div>
                         </div>
@@ -440,8 +439,7 @@ export function DeveloperExperience() {
                     {/* Scroll hint */}
                     <motion.div
                         className="absolute bottom-10 inset-x-0 flex justify-center pointer-events-none"
-                        animate={{ opacity: slowProgress > 0.85 ? 0 : 1 }}
-                        transition={{ duration: 0.4 }}
+                        style={{ opacity: hintOpacity }}
                     >
                         <div className="flex flex-col items-center gap-2 text-xs text-muted-foreground bg-background/50 backdrop-blur-md px-4 py-2 rounded-full border border-border/50 shadow-sm">
                             Keep scrolling to compare

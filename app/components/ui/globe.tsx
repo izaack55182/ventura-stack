@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import createGlobe, { type COBEOptions } from "cobe"
 import { useMotionValue, useSpring } from "motion/react"
 
@@ -33,7 +33,6 @@ const GLOBE_CONFIG: COBEOptions = {
         { location: [40.7128, -74.006], size: 0.1 },
         { location: [34.6937, 135.5022], size: 0.05 },
         { location: [41.0082, 28.9784], size: 0.06 },
-        // Added locations
         { location: [51.5074, -0.1278], size: 0.08 }, // London
         { location: [48.8566, 2.3522], size: 0.05 },  // Paris
         { location: [52.5200, 13.4050], size: 0.04 }, // Berlin
@@ -61,11 +60,13 @@ export function Globe({
     className?: string
     config?: COBEOptions
 }) {
-    let phi = 0
-    let width = 0
+    const phi = useRef(0)
+    const width = useRef(0)
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const pointerInteracting = useRef<number | null>(null)
     const pointerInteractionMovement = useRef(0)
+    const [isVisible, setIsVisible] = useState(false)
+    const [isLoaded, setIsLoaded] = useState(false)
 
     const r = useMotionValue(0)
     const rs = useSpring(r, {
@@ -90,33 +91,53 @@ export function Globe({
     }
 
     useEffect(() => {
+        const currentCanvas = canvasRef.current;
+        if (!currentCanvas) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const entry = entries[0];
+                if (entry) setIsVisible(entry.isIntersecting);
+            },
+            { threshold: 0 }
+        )
+        observer.observe(currentCanvas)
+        return () => observer.disconnect()
+    }, [])
+
+    useEffect(() => {
+        if (!isVisible || !canvasRef.current) return
+
+        let globe: any
+
         const onResize = () => {
             if (canvasRef.current) {
-                width = canvasRef.current.offsetWidth
+                width.current = canvasRef.current.offsetWidth
             }
         }
 
         window.addEventListener("resize", onResize)
         onResize()
 
-        const globe = createGlobe(canvasRef.current!, {
+        globe = createGlobe(canvasRef.current, {
             ...config,
-            width: width * 2,
-            height: width * 2,
+            width: width.current * 2,
+            height: width.current * 2,
             onRender: (state) => {
-                if (!pointerInteracting.current) phi += 0.005
-                state.phi = phi + rs.get()
-                state.width = width * 2
-                state.height = width * 2
+                if (!pointerInteracting.current) phi.current += 0.005
+                state.phi = phi.current + rs.get()
+                state.width = width.current * 2
+                state.height = width.current * 2
             },
         })
 
-        setTimeout(() => (canvasRef.current!.style.opacity = "1"), 0)
+        setIsLoaded(true)
+
         return () => {
-            globe.destroy()
+            if (globe) globe.destroy()
             window.removeEventListener("resize", onResize)
         }
-    }, [rs, config])
+    }, [isVisible, rs, config])
 
     return (
         <div
@@ -127,7 +148,8 @@ export function Globe({
         >
             <canvas
                 className={cn(
-                    "size-full opacity-0 transition-opacity duration-500 [contain:layout_paint_size]"
+                    "size-full transition-opacity duration-1000",
+                    isLoaded ? "opacity-100" : "opacity-0"
                 )}
                 ref={canvasRef}
                 onPointerDown={(e) => {

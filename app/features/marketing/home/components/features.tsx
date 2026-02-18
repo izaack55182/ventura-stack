@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
 import { Zap } from "lucide-react";
 import { FEATURES, MINI_METRICS, CHART_DATA, LIVE_ROUTES } from "../constants";
-import { useState, useEffect } from "react";
+import { useState, useEffect, memo } from "react";
 import { MorphingText } from "@/components/ui/morphing-text";
 import { Safari } from "@/components/ui/safari";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 // ── Mini App Preview (va dentro del Safari) ──────────────────────────────────
 
 
-function AppPreview() {
+const AppPreview = memo(function AppPreview() {
     const [barHeights, setBarHeights] = useState(CHART_DATA.map(() => 0));
     const [activeRoute, setActiveRoute] = useState(0);
 
@@ -154,7 +154,7 @@ function AppPreview() {
             </div>
         </div>
     );
-}
+});
 
 // ── Main Section ──────────────────────────────────────────────────────────────
 
