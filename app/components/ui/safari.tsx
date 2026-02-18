@@ -84,6 +84,21 @@ export function Safari({
         </div>
       )}
 
+      {!hasMedia && props.children && (
+        <div
+          className="absolute z-0 overflow-hidden bg-background"
+          style={{
+            left: `${LEFT_PCT}%`,
+            top: `${TOP_PCT}%`,
+            width: `${WIDTH_PCT}%`,
+            height: `${HEIGHT_PCT}%`,
+            borderRadius: "0 0 11px 11px",
+          }}
+        >
+          {props.children}
+        </div>
+      )}
+
       <svg
         viewBox={`0 0 ${SAFARI_WIDTH} ${SAFARI_HEIGHT}`}
         fill="none"
@@ -120,7 +135,7 @@ export function Safari({
 
         <g
           clipPath="url(#path0)"
-          mask={hasMedia ? "url(#safariPunch)" : undefined}
+          mask={hasMedia || !!props.children ? "url(#safariPunch)" : undefined}
         >
           <path
             d="M0 52H1202V741C1202 747.627 1196.63 753 1190 753H12C5.37258 753 0 747.627 0 741V52Z"

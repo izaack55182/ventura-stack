@@ -7,7 +7,7 @@ import { STACK_PILLS } from "../constants";
 
 export function Hero() {
     return (
-        <section className="relative flex min-h-svh w-full flex-col items-center justify-center pt-20 pb-12 px-4 text-center overflow-hidden">
+        <section className="relative flex min-h-svh w-full flex-col items-center justify-center pb-12 px-4 text-center overflow-hidden">
 
             {/* Background grid with edge fade */}
             <RetroGrid className="opacity-40" />
@@ -73,5 +73,6 @@ export function Hero() {
 
             </div>
         </section>
+
     );
 }
