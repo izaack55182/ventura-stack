@@ -1,6 +1,6 @@
 // app/layouts/public-header.tsx
 import { Link, useRouteLoaderData } from "react-router";
-import { Home, Zap, Globe, Rocket, Info, LayoutDashboard } from "lucide-react";
+import { Home, Zap, Globe, Rocket, Layers, LayoutDashboard, Code2 } from "lucide-react";
 import { Dock, DockIcon } from "@/components/ui/dock";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -32,27 +32,15 @@ export function Header() {
 
                         <Separator orientation="vertical" className="h-6 mx-1" />
 
-                        {/* --- HERRAMIENTAS --- */}
+                        {/* --- DX --- */}
                         <DockIcon>
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <a href="#features" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
-                                        <Zap className="size-5" />
+                                    <a href="#developer-experience" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
+                                        <Code2 className="size-5" />
                                     </a>
                                 </TooltipTrigger>
-                                <TooltipContent side="bottom"><p>Herramientas</p></TooltipContent>
-                            </Tooltip>
-                        </DockIcon>
-
-                        {/* --- ARQUITECTURA --- */}
-                        <DockIcon>
-                            <Tooltip>
-                                <TooltipTrigger asChild>
-                                    <a href="#architecture" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
-                                        <Globe className="size-5" />
-                                    </a>
-                                </TooltipTrigger>
-                                <TooltipContent side="bottom"><p>Arquitectura</p></TooltipContent>
+                                <TooltipContent side="bottom"><p>Experiencia DX</p></TooltipContent>
                             </Tooltip>
                         </DockIcon>
 
@@ -68,15 +56,39 @@ export function Header() {
                             </Tooltip>
                         </DockIcon>
 
+                        {/* --- HERRAMIENTAS --- */}
+                        <DockIcon>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <a href="#features" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
+                                        <Zap className="size-5" />
+                                    </a>
+                                </TooltipTrigger>
+                                <TooltipContent side="bottom"><p>Stack Features</p></TooltipContent>
+                            </Tooltip>
+                        </DockIcon>
+
                         {/* --- SOBRE EL STACK --- */}
                         <DockIcon>
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <a href="#backend" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
-                                        <Info className="size-5" />
+                                        <Layers className="size-5" />
                                     </a>
                                 </TooltipTrigger>
-                                <TooltipContent side="bottom"><p>Sobre el Stack</p></TooltipContent>
+                                <TooltipContent side="bottom"><p>Backend & Data</p></TooltipContent>
+                            </Tooltip>
+                        </DockIcon>
+
+                        {/* --- ARQUITECTURA --- */}
+                        <DockIcon>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <a href="#architecture" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
+                                        <Globe className="size-5" />
+                                    </a>
+                                </TooltipTrigger>
+                                <TooltipContent side="bottom"><p>Arquitectura</p></TooltipContent>
                             </Tooltip>
                         </DockIcon>
 

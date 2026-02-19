@@ -62,6 +62,16 @@ export const FEATURES = [
         hoverColor: "#0ea5e9", // sky-500
     },
     {
+        title: "Cloudflare D1",
+        desc: "Base de datos SQL nativa del Edge. Replicación global automática y latencia cero de lectura.",
+        hoverColor: "#F48120", // Cloudflare Orange
+    },
+    {
+        title: "PostgreSQL",
+        desc: "El estándar para datos relacionales Enterprise. Compatibilidad total para integraciones con Java Spring.",
+        hoverColor: "#336791", // Postgres Blue
+    },
+    {
         title: "Shadcn/ui",
         desc: "Sistema de diseño premium y accesible. Componentes de alta fidelidad totalmente personalizables.",
         hoverColor: "#e5e5e5", // white/neutral
@@ -245,6 +255,61 @@ export const BACKEND_OPTIONS = [
         ring: "ring-sky-400/30",
         glow: "from-sky-500/5",
         dot: "bg-sky-400",
+    },
+];
+
+export const DATABASE_OPTIONS = [
+    {
+        id: "d1",
+        tag: "Serverless SQL",
+        name: "Cloudflare D1",
+        logoSrc: "/images/brands/cloudflare.svg",
+        logoColor: "text-orange-500",
+        shadowColor: "rgba(249, 115, 22, 0.5)",
+        tagline: "SQLite en el Edge.\nReplicación global.",
+        description:
+            "Base de datos SQL nativa de Cloudflare. Tus datos viven cerca de tus usuarios con latencia de lectura casi nula, sin servidores que administrar.",
+        highlights: [
+            "SQLite Standard",
+            "Time-travel recovery",
+            "Sin servidores (Serverless)",
+            "Lecturas globales",
+            "Integración Drizzle ORM",
+            "Cheap Storage",
+        ],
+        badge: "Modern Choice",
+        badgeStyle: "bg-orange-500/10 text-orange-400 border-orange-500/20",
+        accent: "text-orange-400",
+        border: "border-orange-400/20",
+        ring: "ring-orange-400/30",
+        glow: "from-orange-500/5",
+        dot: "bg-orange-400",
+    },
+    {
+        id: "postgres",
+        tag: "Legacy & Solid",
+        name: "PostgreSQL",
+        logoSrc: "/images/brands/postgresql.svg",
+        logoColor: "text-blue-500",
+        shadowColor: "rgba(51, 103, 145, 0.5)",
+        tagline: "El estándar del mundo.\nFiabilidad total.",
+        description:
+            "El motor relacional de código abierto más avanzado. Perfecto para modelos de datos complejos, sistemas transaccionales masivos y compatibilidad con Java/Spring.",
+        highlights: [
+            "ACID Compliant",
+            "Ecosistema masivo",
+            "Extensiones (PostGIS)",
+            "Integración Java Spring",
+            "Complex Queries",
+            "Row Level Security",
+        ],
+        badge: "Enterprise Standard",
+        badgeStyle: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+        accent: "text-blue-400",
+        border: "border-blue-400/20",
+        ring: "ring-blue-400/30",
+        glow: "from-blue-500/5",
+        dot: "bg-blue-400",
     },
 ];
 

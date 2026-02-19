@@ -21,7 +21,7 @@ export function TerminalSection() {
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={2000} className="text-muted-foreground/60">
-                            <span>┌ Elige una plantilla</span>
+                            <span>┌ Select a template</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={2500} className="text-emerald-400">
@@ -29,7 +29,7 @@ export function TerminalSection() {
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={3000} className="text-muted-foreground/60">
-                            <span>│ ○ Solo API</span>
+                            <span>│ ○ API Only</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={3500} className="text-muted-foreground/60">
@@ -37,24 +37,24 @@ export function TerminalSection() {
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={4000} className="text-emerald-400">
-                            <span>✓ Clonando plantilla</span>
+                            <span>✓ Cloning template</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={4500} className="text-emerald-400">
-                            <span>✓ Instalando con bun</span>
+                            <span>✓ Installing with bun</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={5000} className="text-emerald-400">
-                            <span>✓ Configurando Workers</span>
+                            <span>✓ Configuring Workers</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={5500} className="text-emerald-400">
-                            <span>✓ Rutas de TypeScript listas</span>
+                            <span>✓ TypeScript routes ready</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={6000} className="text-foreground">
                             <span>
-                                ¡Listo! <span className="text-muted-foreground">Ejecuta: </span>
+                                Done! <span className="text-muted-foreground">Run: </span>
                                 <span className="text-emerald-400">cd my-app && bun dev</span>
                             </span>
                         </AnimatedSpan>

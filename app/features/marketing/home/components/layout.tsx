@@ -2,6 +2,8 @@ import { Link, Outlet, useRouteLoaderData } from "react-router";
 import type { Theme } from "@/lib/theme.server";
 import { Button } from "@/components/ui/button";
 
+import { Footer } from "./footer";
+
 export default function MarketingLayout() {
     const { theme } = useRouteLoaderData("root") as { theme: Theme };
 
@@ -35,19 +37,7 @@ export default function MarketingLayout() {
             </main>
 
             {/* --- FOOTER --- */}
-            <footer className="py-6 text-center text-sm text-muted-foreground border-t border-border bg-muted/20">
-                <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p>© 2026 Codenity Stack. All rights reserved.</p>
-                    <div className="flex gap-4">
-                        <Link to="/privacy" className="hover:underline">
-                            Privacy
-                        </Link>
-                        <Link to="/terms" className="hover:underline">
-                            Terms
-                        </Link>
-                    </div>
-                </div>
-            </footer>
+            <Footer />
         </div>
     );
 }

@@ -1,6 +1,7 @@
 // app/routes.ts
 import {
     type RouteConfig,
+    route,
 } from "@react-router/dev/routes";
 
 // Importamos las rutas de las features
@@ -17,4 +18,9 @@ export default [
 
     // 3. APPLICATION (ERP)
     ...erpRoutes,
+
+    // 4. SYSTEM / ERRORS
+    route("404", "routes/404.tsx"),
+    route("500", "routes/500.tsx"),
+    route("*", "routes/catch-all.tsx"),
 ] satisfies RouteConfig;

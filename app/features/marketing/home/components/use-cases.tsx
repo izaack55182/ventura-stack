@@ -230,17 +230,17 @@ export function UseCases() {
                             Casos de Uso
                         </motion.p>
                         <motion.h2
-                            className="text-3xl md:text-5xl font-bold tracking-tight text-foreground leading-tight"
+                            className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-tight"
                             initial={{ opacity: 0, y: 12 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: 0.1 }}
                         >
                             Crea sin{" "}
-                            <div className="inline-block relative h-[1.2em] w-full max-w-sm align-top">
+                            <div className="inline-block relative h-[1.2em] w-full max-w-md align-top">
                                 <MorphingText
                                     texts={["Límites", "Fricción", "Barreras"]}
-                                    className="!text-3xl md:!text-5xl !text-left !mx-0 !font-bold text-pink-400"
+                                    className="!text-4xl md:!text-6xl !text-left !mx-0 !font-bold text-pink-400"
                                 />
                             </div>
                         </motion.h2>
