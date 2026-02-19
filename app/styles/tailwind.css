@@ -297,6 +297,20 @@
 	}
 }
 
+@theme inline {
+	--animate-line-shadow: line-shadow 15s linear infinite;
+
+	@keyframes line-shadow {
+		0% {
+			background-position: 0 0;
+		}
+
+		100% {
+			background-position: 100% -100%;
+		}
+	}
+}
+
 @utility animate-shimmer {
 	animation: shimmer 2s infinite;
 	background-size: var(--shimmer-width) 100%;

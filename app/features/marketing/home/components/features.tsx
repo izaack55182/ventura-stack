@@ -4,6 +4,7 @@ import { Zap } from "lucide-react";
 import { FEATURES, MINI_METRICS, CHART_DATA, LIVE_ROUTES } from "../constants";
 import { useState, useEffect, memo } from "react";
 import { MorphingText } from "@/components/ui/morphing-text";
+import { LineShadowText } from "./line-shadow-text";
 import { Safari } from "@/components/ui/safari";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -170,7 +171,7 @@ export function Features() {
     const activeFeature = FEATURES[activeIndex];
 
     return (
-        <section id="features" className="w-full px-4 py-24 bg-background">
+        <section id="features" className="w-full px-4 py-24 bg-background overflow-hidden">
             <div className="mx-auto max-w-7xl">
                 {/* Section header */}
                 <div className="mb-20 flex flex-col items-center gap-4 text-center">
@@ -190,10 +191,10 @@ export function Features() {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="text-4xl md:text-6xl font-black tracking-tight text-foreground"
                     >
-                        Hecho para{" "}
-                        <span className="text-sky-400">
-                            escalar
-                        </span>
+                        Ingeniería de{" "}
+                        <LineShadowText className="italic text-sky-400" shadowColor="rgba(56, 189, 248, 0.5)">
+                            Precisión
+                        </LineShadowText>
                         .
                     </motion.h2>
                     <motion.p

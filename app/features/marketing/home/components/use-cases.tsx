@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { MorphingText } from "@/components/ui/morphing-text";
 import { cn } from "@/lib/utils";
 import {
     USE_CASES_DATA,
@@ -235,9 +236,13 @@ export function UseCases() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: 0.1 }}
                         >
-                            Soluciones que{" "}
-                            <br />
-                            <span className="text-pink-400">Escalan.</span>
+                            Crea sin{" "}
+                            <div className="inline-block relative h-[1.2em] w-full max-w-sm align-top">
+                                <MorphingText
+                                    texts={["Límites", "Fricción", "Barreras"]}
+                                    className="!text-3xl md:!text-5xl !text-left !mx-0 !font-bold text-pink-400"
+                                />
+                            </div>
                         </motion.h2>
                     </div>
                     <motion.p

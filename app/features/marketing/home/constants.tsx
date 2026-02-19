@@ -299,3 +299,41 @@ export const SERVICES: ServiceItem[] = [
         cta: "Ver Casos de Éxito",
     },
 ];
+
+export const TOWERS = [
+    { height: 20, delay: 0 },
+    { height: 28, delay: 0.3 },
+    { height: 16, delay: 0.8 },
+    { height: 42, delay: 0.1 },
+    { height: 24, delay: 0.5 },
+    { height: 48, delay: 0.2 },
+    { height: 18, delay: 1.1 },
+    { height: 32, delay: 0.6 },
+    { height: 40, delay: 0.4 },
+    { height: 22, delay: 0.9 },
+    { height: 46, delay: 0.15 },
+    { height: 14, delay: 0.7 },
+    { height: 26, delay: 0.35 },
+    { height: 36, delay: 1.2 },
+    { height: 44, delay: 0.55 },
+    { height: 17, delay: 0.85 },
+    { height: 34, delay: 0.25 },
+    { height: 15, delay: 1.0 },
+    { height: 25, delay: 0.45 },
+    { height: 38, delay: 0.65 },
+];
+
+export const LIGHTS = [
+    { col: 0, delay: 0, duration: 8.0, size: 4 },
+    { col: 2, delay: 0.8, duration: 8.2, size: 5 },
+    { col: 4, delay: 0.5, duration: 7.8, size: 4 },
+    { col: 5, delay: 0.2, duration: 8.5, size: 6 },
+    { col: 7, delay: 1.1, duration: 7.9, size: 4 },
+    { col: 8, delay: 0.4, duration: 8.3, size: 5 },
+    { col: 10, delay: 0.15, duration: 8.1, size: 6 },
+    { col: 11, delay: 0.9, duration: 7.7, size: 4 },
+    { col: 13, delay: 1.4, duration: 8.4, size: 5 },
+    { col: 15, delay: 0.6, duration: 8.0, size: 4 },
+    { col: 16, delay: 0.3, duration: 7.6, size: 5 },
+    { col: 18, delay: 1.8, duration: 8.6, size: 4 },
+];
