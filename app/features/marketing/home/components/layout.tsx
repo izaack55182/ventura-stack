@@ -26,21 +26,7 @@ export default function MarketingLayout() {
                 </Link>
 
                 {/* --- BOTONES SHADCN --- */}
-                <nav className="pointer-events-auto flex items-center gap-2">
 
-                    <Button variant="ghost" asChild>
-                        <Link to="/login">
-                            Login
-                        </Link>
-                    </Button>
-
-                    <Button asChild className="rounded-full px-6 shadow-md hover:shadow-lg transition-all">
-                        <Link to="/register">
-                            Get Started
-                        </Link>
-                    </Button>
-
-                </nav>
             </header>
 
             {/* --- CONTENIDO PRINCIPAL --- */}

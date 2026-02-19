@@ -30,13 +30,13 @@ export function CTA() {
                 {/* Text */}
                 <div className="relative flex flex-col items-center gap-6">
                     <motion.p
-                        className="font-mono text-xs uppercase tracking-[3px] text-muted-foreground"
+                        className="font-mono text-xs uppercase tracking-[4px] text-orange-500/80"
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4 }}
                     >
-                        Ready to build
+                        Open Source • En Desarrollo
                     </motion.p>
 
                     <motion.h2
@@ -46,23 +46,22 @@ export function CTA() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.55, delay: 0.1 }}
                     >
-                        Ready to{" "}
+                        El futuro del stack{" "}
                         <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-300 to-yellow-300">
-                            scale your vision?
+                            se está construyendo.
                         </span>
                     </motion.h2>
 
                     <motion.p
-                        className="max-w-lg text-base text-muted-foreground leading-relaxed"
+                        className="max-w-lg text-base md:text-lg text-muted-foreground leading-relaxed"
                         initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.18 }}
                     >
-                        Whether you want to build it yourself with our open-source foundation
-                        or have our experts lead the development, we're here to help you
-                        ship at the speed of edge.
+                        Codenity Stack es 100% Open Source, pero los motores aún se están afinando.
+                        No está listo para producción, pero muy pronto habrá grandes noticias.
                     </motion.p>
                 </div>
 
@@ -77,31 +76,13 @@ export function CTA() {
                     {/* Primary */}
                     <Button
                         size="lg"
-                        className="gap-2 bg-orange-500 hover:bg-orange-400 text-white font-semibold px-6 rounded-lg transition-all duration-200 shadow-[0_0_24px_rgba(249,115,22,0.25)] hover:shadow-[0_0_32px_rgba(249,115,22,0.4)]"
-                    >
-                        Empezar ahora
-                        <ArrowRight className="h-4 w-4" />
-                    </Button>
-
-                    {/* Secondary */}
-                    <Button
-                        size="lg"
-                        variant="outline"
-                        className="gap-2 rounded-lg font-medium text-sm"
+                        disabled
+                        className="gap-2 bg-orange-500/50 text-white/50 font-semibold px-6 rounded-lg cursor-not-allowed"
                     >
                         <Calendar className="h-4 w-4" />
-                        Agenda una llamada gratuita
+                        Próximamente
                     </Button>
 
-                    {/* Tertiary */}
-                    <Button
-                        size="lg"
-                        variant="ghost"
-                        className="gap-2 rounded-lg font-medium text-sm text-muted-foreground hover:text-foreground"
-                    >
-                        <MessageSquare className="h-4 w-4" />
-                        Cotiza tu proyecto
-                    </Button>
                 </motion.div>
 
                 {/* Stats row */}
@@ -121,7 +102,10 @@ export function CTA() {
                                 {s.value}
                             </span>
                             <span className="text-[11px] text-muted-foreground font-mono">
-                                {s.label}
+                                {s.label === "Edge locations" ? "Ubicaciones Edge" :
+                                    s.label === "Cold start" ? "Cold start" :
+                                        s.label === "To production" ? "A producción" :
+                                            s.label === "Scale" ? "Escala" : s.label}
                             </span>
                         </div>
                     ))}
@@ -135,7 +119,7 @@ export function CTA() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                    Sin contrato. Sin vendor lock-in. Cancela cuando quieras.
+                    Sin complicaciones. Sin vendor lock-in. Código 100% libre.
                 </motion.p>
 
             </div>

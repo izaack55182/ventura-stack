@@ -95,40 +95,41 @@ export function BackendChoice() {
     const [hovered, setHovered] = useState<string | null>(null);
 
     return (
-        <section className="w-full border-t border-border px-4 py-24 bg-background">
+        <section id="backend" className="w-full border-t border-border px-4 py-24 bg-background">
             <div className="mx-auto max-w-6xl flex flex-col gap-16">
 
                 {/* Header */}
                 <div className="flex flex-col gap-4 max-w-xl">
+                    <div className="space-y-3">
+                        <motion.p
+                            className="font-mono text-xs uppercase tracking-[4px] text-muted-foreground/60"
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.4 }}
+                        >
+                            Backend
+                        </motion.p>
+                        <motion.h2
+                            className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-tight"
+                            initial={{ opacity: 0, y: 12 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: 0.1 }}
+                        >
+                            Libertad de{" "}
+                            <span className="text-orange-500">elección.</span>
+                        </motion.h2>
+                    </div>
                     <motion.p
-                        className="font-mono text-xs uppercase tracking-[3px] text-muted-foreground"
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4 }}
-                    >
-                        Backend
-                    </motion.p>
-                    <motion.h2
-                        className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-tight"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                    >
-                        Your stack,{" "}
-                        <span className="text-orange-500">your</span>{" "}
-                        <span className="text-sky-500">rules.</span>
-                    </motion.h2>
-                    <motion.p
-                        className="text-sm text-muted-foreground leading-relaxed"
+                        className="text-sm md:text-base text-muted-foreground leading-relaxed"
                         initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.15 }}
                     >
-                        Choose the backend that fits your team. Start lean with Hono at the edge,
-                        or plug in your existing Java services for enterprise workloads.
+                        Elige el backend que mejor se adapte a tu equipo. Empieza ligero con Hono
+                        en el edge, o integra tus servicios de Java existentes para cargas de trabajo empresariales.
                     </motion.p>
                 </div>
 
@@ -172,7 +173,7 @@ export function BackendChoice() {
                                 </div>
 
                                 {/* Large Neon Logo */}
-                                <div className="absolute top-10 right-10 pointer-events-none">
+                                <div className="absolute top-10 right-2 md:right-10 pointer-events-none">
                                     <img
                                         src={opt.logoSrc}
                                         alt={opt.name}
@@ -224,8 +225,8 @@ export function BackendChoice() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                    Both options ship with type-safe bindings and full Worker support.{" "}
-                    <span className="text-muted-foreground">You can switch anytime.</span>
+                    <span className="text-orange-500/80 mr-2">🚧 En Desarrollo:</span>
+                    Ambas opciones incluirán bindings con tipado seguro y soporte completo para Workers.
                 </motion.p>
             </div>
         </section>

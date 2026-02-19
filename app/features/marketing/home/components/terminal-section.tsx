@@ -21,7 +21,7 @@ export function TerminalSection() {
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={2000} className="text-muted-foreground/60">
-                            <span>┌ Pick a template</span>
+                            <span>┌ Elige una plantilla</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={2500} className="text-emerald-400">
@@ -29,7 +29,7 @@ export function TerminalSection() {
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={3000} className="text-muted-foreground/60">
-                            <span>│ ○ API only</span>
+                            <span>│ ○ Solo API</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={3500} className="text-muted-foreground/60">
@@ -37,24 +37,24 @@ export function TerminalSection() {
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={4000} className="text-emerald-400">
-                            <span>✓ Cloning template</span>
+                            <span>✓ Clonando plantilla</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={4500} className="text-emerald-400">
-                            <span>✓ Installing with bun</span>
+                            <span>✓ Instalando con bun</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={5000} className="text-emerald-400">
-                            <span>✓ Configuring Workers</span>
+                            <span>✓ Configurando Workers</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={5500} className="text-emerald-400">
-                            <span>✓ TypeScript paths ready</span>
+                            <span>✓ Rutas de TypeScript listas</span>
                         </AnimatedSpan>
 
                         <AnimatedSpan delay={6000} className="text-foreground">
                             <span>
-                                Ready! <span className="text-muted-foreground">Run: </span>
+                                ¡Listo! <span className="text-muted-foreground">Ejecuta: </span>
                                 <span className="text-emerald-400">cd my-app && bun dev</span>
                             </span>
                         </AnimatedSpan>
@@ -63,18 +63,18 @@ export function TerminalSection() {
                     {/* Copy */}
                     <div className="flex flex-col gap-5">
                         <p className="font-mono text-xs uppercase tracking-[3px] text-muted-foreground">
-                            Developer Experience
+                            Experiencia de Desarrollador
                         </p>
                         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground leading-tight">
-                            From idea to{" "}
-                            <span className="bg-gradient-to-r from-emerald-400 to-sky-400 bg-clip-text text-transparent">
-                                production
+                            De la idea a{" "}
+                            <span className="text-emerald-400">
+                                producción
                             </span>{" "}
-                            in minutes.
+                            en minutos.
                         </h2>
                         <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-                            One command to bootstrap. One command to deploy. Routing,
-                            types, bundling, and edge config are all handled for you.
+                            Un solo comando para empezar. Un solo comando para desplegar.
+                            Enrutamiento, tipos y configuración de edge incluidos.
                         </p>
                         <div className="grid grid-cols-2 gap-3 mt-2">
                             {DX_ITEMS.map((item) => (

@@ -1,6 +1,6 @@
 // app/layouts/public-header.tsx
 import { Link, useRouteLoaderData } from "react-router";
-import { Home, Info, CreditCard, LayoutDashboard } from "lucide-react";
+import { Home, Zap, Globe, Rocket, Info, LayoutDashboard } from "lucide-react";
 import { Dock, DockIcon } from "@/components/ui/dock";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -13,7 +13,7 @@ export function Header() {
     const theme = data?.theme ?? "light";
 
     return (
-        <header className="fixed top-0 w-full z-50 px-6 py-4 flex items-center justify-between pointer-events-none">
+        <header className="fixed top-0 w-full z-50 px-6 py-14 flex items-center justify-between pointer-events-none">
 
             <div className="absolute left-1/2 -translate-x-1/2 pointer-events-auto">
                 <TooltipProvider>
@@ -26,31 +26,57 @@ export function Header() {
                                         <Home className="size-5" />
                                     </Link>
                                 </TooltipTrigger>
-                                <TooltipContent side="bottom"><p>Home</p></TooltipContent>
+                                <TooltipContent side="bottom"><p>Inicio</p></TooltipContent>
                             </Tooltip>
                         </DockIcon>
 
-                        {/* --- ABOUT --- */}
+                        <Separator orientation="vertical" className="h-6 mx-1" />
+
+                        {/* --- HERRAMIENTAS --- */}
                         <DockIcon>
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <Link to="/about" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
+                                    <a href="#features" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
+                                        <Zap className="size-5" />
+                                    </a>
+                                </TooltipTrigger>
+                                <TooltipContent side="bottom"><p>Herramientas</p></TooltipContent>
+                            </Tooltip>
+                        </DockIcon>
+
+                        {/* --- ARQUITECTURA --- */}
+                        <DockIcon>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <a href="#architecture" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
+                                        <Globe className="size-5" />
+                                    </a>
+                                </TooltipTrigger>
+                                <TooltipContent side="bottom"><p>Arquitectura</p></TooltipContent>
+                            </Tooltip>
+                        </DockIcon>
+
+                        {/* --- CASOS DE USO --- */}
+                        <DockIcon>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <a href="#use-cases" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
+                                        <Rocket className="size-5" />
+                                    </a>
+                                </TooltipTrigger>
+                                <TooltipContent side="bottom"><p>Casos de Uso</p></TooltipContent>
+                            </Tooltip>
+                        </DockIcon>
+
+                        {/* --- SOBRE EL STACK --- */}
+                        <DockIcon>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <a href="#backend" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
                                         <Info className="size-5" />
-                                    </Link>
+                                    </a>
                                 </TooltipTrigger>
-                                <TooltipContent side="bottom"><p>About</p></TooltipContent>
-                            </Tooltip>
-                        </DockIcon>
-
-                        {/* --- PRICING --- */}
-                        <DockIcon>
-                            <Tooltip>
-                                <TooltipTrigger asChild>
-                                    <Link to="/pricing" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
-                                        <CreditCard className="size-5" />
-                                    </Link>
-                                </TooltipTrigger>
-                                <TooltipContent side="bottom"><p>Pricing</p></TooltipContent>
+                                <TooltipContent side="bottom"><p>Sobre el Stack</p></TooltipContent>
                             </Tooltip>
                         </DockIcon>
 
@@ -60,11 +86,11 @@ export function Header() {
                         <DockIcon>
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <Link to="/erp" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10")}>
-                                        <LayoutDashboard className="size-5 text-blue-500" />
-                                    </Link>
+                                    <div className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-10 opacity-50 cursor-not-allowed")}>
+                                        <LayoutDashboard className="size-5 text-muted-foreground" />
+                                    </div>
                                 </TooltipTrigger>
-                                <TooltipContent side="bottom"><p>Dashboard</p></TooltipContent>
+                                <TooltipContent side="bottom"><p>Próximamente</p></TooltipContent>
                             </Tooltip>
                         </DockIcon>
 
@@ -78,7 +104,7 @@ export function Header() {
                                         <ColorSchemeSwitch preferredTheme={theme} />
                                     </div>
                                 </TooltipTrigger>
-                                <TooltipContent side="bottom"><p>Theme</p></TooltipContent>
+                                <TooltipContent side="bottom"><p>Tema</p></TooltipContent>
                             </Tooltip>
                         </DockIcon>
 
@@ -86,11 +112,7 @@ export function Header() {
                 </TooltipProvider>
             </div>
 
-            <div className="pointer-events-auto hidden sm:block ml-auto">
-                <Link to="/login" className={cn(buttonVariants({ variant: "default" }), "rounded-full px-6")}>
-                    Get Started
-                </Link>
-            </div>
+
         </header>
     );
 }

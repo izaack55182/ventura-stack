@@ -26,91 +26,88 @@ export interface ServiceItem {
 
 
 export const STACK_PILLS = [
-    { label: "React Router 7", color: "text-pink-400" },
-    { label: "Bun", color: "text-orange-400" },
-    { label: "Cloudflare Workers", color: "text-sky-400" },
-    { label: "Zod", color: "text-violet-400" },
-    { label: "TypeScript", color: "text-blue-400" },
-    { label: "Shadcn/ui", color: "text-emerald-400" },
+    { label: "React Router", logo: "/images/brands/reactrouter.svg", color: "text-pink-400" },
+    { label: "TypeScript", logo: "/images/brands/typescript.svg", color: "text-blue-500" },
+    { label: "Bun", logo: "/images/brands/bun.svg", color: "text-orange-400" },
+    { label: "Cloudflare", logo: "/images/brands/cloudflare.svg", color: "text-sky-400" },
+    { label: "Hono", logo: "/images/brands/hono.svg", color: "text-orange-500" },
+    { label: "Biome", logo: "/images/brands/biomejs.svg", color: "text-yellow-400" },
+    { label: "Zod", logo: "/images/brands/zod.svg", color: "text-violet-400" },
+    { label: "Tailwind CSS", logo: "/images/brands/tailwindcss.svg", color: "text-cyan-400" },
 ];
 
 export const METRICS = [
-    { value: 97, suffix: "", label: "Puntuación PageSpeed" },
-    { value: 80, suffix: "ms", label: "Arranque en frío avg" },
-    { value: 300, suffix: "+", label: "Ubicaciones Edge" },
-    { value: 30, suffix: "s", label: "Despliegue a prod" },
+    { value: 97, suffix: "", label: "Rendimiento PageSpeed" },
+    { value: 8, suffix: "ms", label: "Latencia en el Edge" },
+    { value: 310, suffix: "+", label: "Nodos Globales" },
+    { value: 30, suffix: "s", label: "Time-to-Production" },
 ];
 
 // ── Feature Items (Remix Style) ────────────────────────────────────────────────
 
 export const FEATURES = [
     {
-        title: "React Router",
-        desc: "El estándar para el enrutamiento en React. Validado por millones de instalaciones, ahora con capacidades full-stack.",
+        title: "React Router 7",
+        desc: "Arquitectura nativa de loaders y actions para una gestión de datos ultra-eficiente sin client waterfalls.",
         hoverColor: "#ec4899", // pink-500
     },
     {
         title: "Bun Runtime",
-        desc: "Instalaciones 25 veces más rápidas que npm. Un runtime de JS moderno con empaquetador y test runner integrados.",
+        desc: "El motor JS más rápido del mundo. Instalación, empaquetado y ejecución en milisegundos.",
         hoverColor: "#f97316", // orange-500
-
     },
     {
-        title: "Cloudflare",
-        desc: "Despliegue en red global. Ejecuta tu app cerca de tus usuarios con arranques de 0ms en 300+ ubicaciones.",
+        title: "Cloudflare Edge",
+        desc: "Despliegue distribuido en 310+ nodos. Tu aplicación se ejecuta físicamente cerca de cada usuario.",
         hoverColor: "#0ea5e9", // sky-500
-
     },
     {
         title: "Shadcn/ui",
-        desc: "Componentes reutilizables construidos con Radix UI y Tailwind CSS. Accesibles y de código abierto.",
+        desc: "Sistema de diseño premium y accesible. Componentes de alta fidelidad totalmente personalizables.",
         hoverColor: "#e5e5e5", // white/neutral
-
     },
     {
-        title: "TypeScript",
-        desc: "Seguridad de tipos de extremo a extremo. Detecta errores pronto y refactoriza con total confianza.",
+        title: "TypeScript 5",
+        desc: "Seguridad de tipos estricta de extremo a extremo (E2E) para aplicaciones robustas y escalables.",
         hoverColor: "#3b82f6", // blue-500
     },
     {
-        title: "Magic UI",
-        desc: "Componentes animados para dar vida a tu aplicación. Micro-interacciones que deleitan a los usuarios.",
-        hoverColor: "#a855f7", // purple-500
-
+        title: "Biome JS",
+        desc: "Toolchain unificado para formateo y linting. Rendimiento 100x superior a herramientas legacy.",
+        hoverColor: "#E2B71B", // biome yellow
     },
     {
         title: "Tailwind CSS",
-        desc: "Framework de CSS enfocado en utilidades. Crea sitios modernos sin salir de tu HTML.",
+        desc: "Estilo atómico optimizado para producción. Diseño fluido y consistente sin archivos CSS pesados.",
         hoverColor: "#06b6d4", // cyan-500
-
     },
     {
         title: "Lucide Icons",
-        desc: "Librería de iconos hermosa y consistente. De código abierto y preparada para tree-shaking.",
+        desc: "Iconografía vectorial consistente y ligera diseñada para interfaces modernas y limpias.",
         hoverColor: "#f43f5e", // rose-500
     },
 ];
 
 export const ARCHITECTURE_POINTS = [
-    "300+ ubicaciones Edge de Cloudflare",
-    "Almacenamiento KV · D1 · R2 integrado",
-    "Seguridad DDoS & WAF nativa",
-    "Respuestas <100ms en todo el mundo",
+    "Red Edge Global con 310+ nodos Cloudflare",
+    "Persistencia nativa con D1 SQL · KV · R2",
+    "Seguridad avanzada Tier-1 & WAF dinámico",
+    "Latencia ultra-baja <100ms global (P99)",
 ];
 
 export const REQUEST_FLOW_STEPS = [
-    { label: "Navegador", sub: "petición de usuario", color: "bg-muted", textColor: "text-foreground" },
-    { label: "Cloudflare Edge", sub: "PoP más cercano — ~5ms", color: "bg-sky-500/10 border-sky-500/30", textColor: "text-sky-400" },
-    { label: "Workers Runtime", sub: "aislamiento v8, sin arranque en frío", color: "bg-orange-500/10 border-orange-500/30", textColor: "text-orange-400" },
-    { label: "RR7 Loader", sub: "fetch de datos, stream de HTML", color: "bg-pink-500/10 border-pink-500/30", textColor: "text-pink-400" },
-    { label: "Respuesta", sub: "transmitida al cliente", color: "bg-emerald-500/10 border-emerald-500/30", textColor: "text-emerald-400" },
+    { label: "Request Cliente", sub: "Petición HTTP/3 distribuida", color: "bg-muted", textColor: "text-foreground" },
+    { label: "Cloudflare Network", sub: "Anycast Routing — ~5ms", color: "bg-sky-500/10 border-sky-500/30", textColor: "text-sky-400" },
+    { label: "Workers Engine", sub: "Ejecución V8 aislada (Cold start: 0ms)", color: "bg-orange-500/10 border-orange-500/30", textColor: "text-orange-400" },
+    { label: "RR7 Full-stack", sub: "Data Fetching & HTML Streaming", color: "bg-pink-500/10 border-pink-500/30", textColor: "text-pink-400" },
+    { label: "Render Final", sub: "Página hidratada e interactiva", color: "bg-emerald-500/10 border-emerald-500/30", textColor: "text-emerald-400" },
 ];
 
 export const DX_ITEMS = [
-    { icon: <Zap className="h-3.5 w-3.5" />, label: "HMR en <50ms" },
-    { icon: <Code2 className="h-3.5 w-3.5" />, label: "Cero config TS" },
-    { icon: <Layers className="h-3.5 w-3.5" />, label: "Rutas por archivo" },
-    { icon: <GitBranch className="h-3.5 w-3.5" />, label: "bun run deploy" },
+    { icon: <Zap className="h-3.5 w-3.5" />, label: "HMR ultra-sónico" },
+    { icon: <Code2 className="h-3.5 w-3.5" />, label: "Tipado E2E nativo" },
+    { icon: <Layers className="h-3.5 w-3.5" />, label: "File-based Routing" },
+    { icon: <GitBranch className="h-3.5 w-3.5" />, label: "Edge-ready CD/CI" },
 ];
 
 export const MINI_METRICS = [
@@ -132,11 +129,11 @@ export const LIVE_ROUTES = [
 export const USE_CASES_DATA = [
     {
         number: "01",
-        tag: "Marketing / Brand",
-        title: "Tu marca personal,\nmás rápida que ninguna.",
+        tag: "Branding & Marketing",
+        title: "Experiencias de marca\ninolvidables y veloces.",
         description:
-            "Portfolios, landings y sitios corporativos optimizados al máximo. Animaciones fluidas, SEO técnico perfecto y tiempos de carga mínimos.",
-        highlights: ["SEO Automático", "Imágenes optimizadas", "Core Web Vitals", "OG Cards dinámicas"],
+            "Destaca con landings de alto impacto, portfolios fluidos y sitios corporativos con SEO técnico optimizado y tiempos de respuesta instantáneos.",
+        highlights: ["SEO de élite", "Imágenes Next-gen", "LCP < 1s", "Social Cards dinámicas"],
         accent: "text-pink-400",
         border: "border-pink-400/20",
         glow: "from-pink-500/5",
@@ -146,11 +143,11 @@ export const USE_CASES_DATA = [
     },
     {
         number: "02",
-        tag: "SaaS Boilerplate",
-        title: "Lanza tu producto\nen días, no meses.",
+        tag: "SaaS Infrastructure",
+        title: "Escala tu producto\ndesde el primer commit.",
         description:
-            "Auth, facturación, roles y rutas API configuradas desde el primer día. Olvida el setup y céntrate en construir lo que hace único a tu producto.",
-        highlights: ["Auth lista", "Stripe billing", "Roles de acceso", "API Type-safe"],
+            "Arquitectura modular con autenticación, facturación y gestión de roles lista para producción. Céntrate en tu lógica de negocio, no en el boilerplate.",
+        highlights: ["Auth E2E", "Stripe Ready", "RBAC nativo", "API Type-safe"],
         accent: "text-sky-400",
         border: "border-sky-400/20",
         glow: "from-sky-500/5",
@@ -160,11 +157,11 @@ export const USE_CASES_DATA = [
     },
     {
         number: "03",
-        tag: "E-commerce",
-        title: "Vende globalmente a\nvelocidad de Edge.",
+        tag: "Hyper-speed E-commerce",
+        title: "Ventas globales sin\nfricción en el Edge.",
         description:
-            "Cada página de producto, carrito y checkout corre en el Edge de Cloudflare. Tus clientes reciben respuestas en <100ms sin importar dónde estén.",
-        highlights: ["310+ ubicaciones Edge", "0ms cold start", "HTML Streamed", "Cache Global KV"],
+            "Rendimiento transaccional masivo. Cada paso del embudo de ventas se ejecuta en el PoP más cercano al cliente, maximizando la conversión.",
+        highlights: ["Checkout en el Edge", "Stock en Tiempo Real", "HTML Streaming", "KV Global Cache"],
         accent: "text-orange-400",
         border: "border-orange-400/20",
         glow: "from-orange-500/5",
@@ -174,11 +171,11 @@ export const USE_CASES_DATA = [
     },
     {
         number: "04",
-        tag: "Dashboards Real-time",
-        title: "Datos que se mueven tan\nrápido como tus usuarios.",
+        tag: "Real-time Intelligence",
+        title: "Dashboards vivos con\ndatos de latencia cero.",
         description:
-            "Los loaders de React Router 7 transmiten datos directamente desde Workers. Sin client waterfalls ni spinners de carga: solo dashboards instantáneos.",
-        highlights: ["Streaming loaders", "WebSockets ready", "Live KV updates", "P99 < 2ms"],
+            "Visualiza métricas y datos críticos con streaming nativo de React Router 7 sobre Cloudflare Workers. Sin spinners, simplemente datos al instante.",
+        highlights: ["Streaming Nativo", "WebSockets / SSE", "Live Data Feed", "Internal Latency < 2ms"],
         accent: "text-emerald-400",
         border: "border-emerald-400/20",
         glow: "from-emerald-500/5",
@@ -199,21 +196,21 @@ export const DASHBOARD_BARS = [40, 65, 50, 80, 55, 90, 70, 85, 60, 95, 75, 100];
 export const BACKEND_OPTIONS = [
     {
         id: "hono",
-        tag: "Ligero",
-        name: "Hono",
+        tag: "Edge-Native",
+        name: "Hono JS",
         logoSrc: "/images/brands/hono.svg",
         logoColor: "text-orange-500",
         shadowColor: "rgba(249, 115, 22, 0.5)",
-        tagline: "Hecho para el Edge.\nRápido por defecto.",
+        tagline: "Ultra-ligero.\nVelocidad pura.",
         description:
-            "Hono corre nativamente en Cloudflare Workers. Sin adaptadores, sin sobrecarga: un router ultra rápido que se siente como Express pero no pesa casi nada.",
+            "Diseñado específicamente para Cloudflare Workers. Hono ofrece un rendimiento extremo con un footprint mínimo, permitiendo arranques instantáneos y una ejecución eficiente cerca del usuario.",
         highlights: [
-            "Runtime nativo de Workers",
-            "Bundle < 1kb",
-            "0ms cold start",
-            "TypeScript nativo",
-            "Ecosistema de Middleware",
-            "APIs de estándar Web",
+            "Runtime Nativo de Workers",
+            "Bundle size < 1kb",
+            "Latency-first Design",
+            "Tipado estricto nativo",
+            "Middleware de alto nivel",
+            "Estándares Web nativos",
         ],
         badge: "Recomendado",
         badgeStyle: "bg-orange-500/10 text-orange-400 border-orange-500/20",
@@ -225,21 +222,21 @@ export const BACKEND_OPTIONS = [
     },
     {
         id: "java",
-        tag: "Enterprise",
-        name: "Java / Spring",
+        tag: "Robust & Solid",
+        name: "Java Spring",
         logoSrc: "/images/brands/java.svg",
         logoColor: "text-sky-500",
         shadowColor: "rgba(14, 165, 233, 0.5)",
-        tagline: "Probado en batalla.\nNivel Enterprise.",
+        tagline: "Ecosistema maduro.\nEscala Enterprise.",
         description:
-            "¿Ya usas Spring Boot o Quarkus? Conecta tus servicios Java existentes como APIs externas. Tus Workers actúan como capa de Edge — Java maneja la lógica compleja.",
+            "Integra servicios Java corporativos existentes como el núcleo de tu aplicación. Codenity Stack actúa como una capa de Edge ultra-rápida mientras Java maneja procesos de negocio complejos.",
         highlights: [
             "Spring Boot / Quarkus",
-            "Ecosistema maduro",
-            "Soporte a largo plazo",
-            "Listo para Compliance",
-            "Amigable con Microservicios",
-            "Mismas habilidades de equipo",
+            "Patrones Enterprise",
+            "Soporte LTS Industrial",
+            "Seguridad de nivel Bancario",
+            "Arquitectura Distribuida",
+            "Integración Legacy fluida",
         ],
         badge: "Enterprise",
         badgeStyle: "bg-sky-500/10 text-sky-400 border-sky-500/20",
@@ -255,50 +252,50 @@ export const BACKEND_OPTIONS = [
 export const SERVICES: ServiceItem[] = [
     {
         number: "01",
-        title: "Arranque Instantáneo",
+        title: "Infraestructura de Alto Rendimiento",
         description:
-            "Cimientos de alto rendimiento que escalan con tus usuarios. Olvida las configuraciones complejas.",
+            "Cimientos robustos diseñados para escalar sin límites. Despliegue global instantáneo con configuración cero.",
         icon: Zap,
         iconImage: "/images/brands/hono.svg",
         accent: "text-orange-400",
         border: "border-orange-400/20",
         glow: "from-orange-500/5",
         dot: "bg-orange-400",
-        tag: "Rápido",
+        tag: "Inmediatez",
         tagStyle: "bg-orange-500/10 text-orange-400 border-orange-500/20",
-        features: ["Carga Instantánea", "Cero Mantenimiento", "Global Edge"],
-        cta: "Ver documentación",
+        features: ["Carga Ultra-rápida", "Mantenimiento Automatizado", "Anycast Edge Network"],
+        cta: "Ver Documentación",
     },
     {
         number: "02",
-        title: "Arquitectura Enterprise",
+        title: "Arquitectura Enterprise-ready",
         description:
-            "Sistemas modernos con arquitectura lista para el Edge. Fiable, seguro y distribuido globalmente.",
+            "Sistemas distribuidos con seguridad Tier-1 y tipado estricto. La fiabilidad que tu negocio necesita en cada petición.",
         icon: Shield,
         iconImage: "/images/brands/cloudflare.svg",
         accent: "text-sky-400",
         border: "border-sky-400/20",
         glow: "from-sky-500/5",
         dot: "bg-sky-400",
-        tag: "Enterprise",
+        tag: "Robustez",
         tagStyle: "bg-sky-500/10 text-sky-400 border-sky-500/20",
-        features: ["Seguridad Nativa", "Escalabilidad Infinita", "Tipado Total"],
-        cta: "Explorar arquitectura",
+        features: ["Seguridad Dinámica", "Escalabilidad Elástica", "Full Type-safety"],
+        cta: "Explorar Arquitectura",
     },
     {
         number: "03",
-        title: "Optimizado para Web",
+        title: "Optimización de Conversión",
         description:
-            "Storefronts y apps ultra rápidas optimizadas para SEO y conversión. Carga instantánea en cada dispositivo.",
+            "Experiencias web fluidas y optimizadas para SEO. Maximiza la retención con tiempos de carga invisibles.",
         icon: Globe,
         iconImage: "/images/brands/reactrouter.svg",
         accent: "text-emerald-400",
         border: "border-emerald-400/20",
         glow: "from-emerald-500/5",
         dot: "bg-emerald-400",
-        tag: "Conversión",
+        tag: "Resultados",
         tagStyle: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-        features: ["SEO nativo", "Streaming de datos", "Core Web Vitals"],
-        cta: "Ver ejemplos",
+        features: ["SEO de Precisión", "Streaming de Datos", "Core Web Vitals A+"],
+        cta: "Ver Casos de Éxito",
     },
 ];
