@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import type { ReactNode } from "react";
@@ -102,7 +103,7 @@ const BentoCard = ({
           <Button variant="ghost" asChild size="sm" className="pointer-events-auto">
             <a href={href}>
               {cta}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
+              <Icon name="arrow-right" className="ml-2 h-4 w-4" />
             </a>
           </Button>
         )}

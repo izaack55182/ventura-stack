@@ -3,28 +3,69 @@
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
+		"defaultBranch": "main",
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": [
-			"**",
-			"!styles/tailwind.css"
-		],
+		"includes": ["**", "!styles/tailwind.css"],
 		"ignoreUnknown": false
 	},
 	"formatter": {
 		"enabled": true,
-		"indentStyle": "tab"
+		"formatWithErrors": true,
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineEnding": "lf",
+		"lineWidth": 100,
+		"attributePosition": "auto"
 	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"recommended": true,
+			"suspicious": {
+				"recommended": true,
+				"noArrayIndexKey": "off",
+				"noExplicitAny": "warn",
+				"noAssignInExpressions": "warn",
+				"noConsole": "warn"
+			},
+			"style": {
+				"recommended": true,
+				"noNonNullAssertion": "warn",
+				"noParameterAssign": "warn"
+			},
+			"complexity": {
+				"recommended": true,
+				"noForEach": "warn"
+			},
+			"correctness": {
+				"recommended": true,
+				"noUnusedImports": "warn",
+				"noUnusedVariables": "warn",
+				"noUnusedFunctionParameters": "warn",
+				"useExhaustiveDependencies": "warn"
+			},
+			"security": { "recommended": true },
+			"performance": { "recommended": true },
+			"a11y": { "recommended": true },
+			"nursery": {
+				"recommended": true,
+				"noProcessEnv": "warn"
+			}
 		}
 	},
 	"javascript": {
 		"formatter": {
-			"quoteStyle": "double"
+			"enabled": true,
+			"quoteStyle": "single",
+			"jsxQuoteStyle": "double",
+			"trailingCommas": "es5",
+			"semicolons": "asNeeded",
+			"arrowParentheses": "always",
+			"bracketSpacing": true,
+			"bracketSameLine": false,
+			"quoteProperties": "asNeeded"
 		}
 	},
 	"css": {
