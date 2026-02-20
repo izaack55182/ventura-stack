@@ -1,18 +1,11 @@
-import {
-    Zap,
-    Code2,
-    Layers,
-    GitBranch,
-    Shield,
-    Globe,
-    type LucideIcon,
-} from "lucide-react";
+import { Icon } from "@/components/ui/icon";
+import type { IconName } from "@/components/ui/icons/types";
 
 export interface ServiceItem {
     number: string;
     title: string;
     description: string;
-    icon: LucideIcon;
+    icon: IconName;
     iconImage?: string;
     accent: string;
     border: string;
@@ -114,10 +107,10 @@ export const REQUEST_FLOW_STEPS = [
 ];
 
 export const DX_ITEMS = [
-    { icon: <Zap className="h-3.5 w-3.5" />, label: "HMR ultra-sónico" },
-    { icon: <Code2 className="h-3.5 w-3.5" />, label: "Tipado E2E nativo" },
-    { icon: <Layers className="h-3.5 w-3.5" />, label: "File-based Routing" },
-    { icon: <GitBranch className="h-3.5 w-3.5" />, label: "Edge-ready CD/CI" },
+    { icon: <Icon name="zap" className="size-3.5 text-foreground" />, label: "HMR ultra-sónico" },
+    { icon: <Icon name="code" className="size-3.5 text-foreground" />, label: "Tipado E2E nativo" },
+    { icon: <Icon name="layers" className="size-3.5 text-foreground" />, label: "File-based Routing" },
+    { icon: <Icon name="git-branch" className="size-3.5 text-foreground" />, label: "Edge-ready CD/CI" },
 ];
 
 export const MINI_METRICS = [
@@ -320,7 +313,7 @@ export const SERVICES: ServiceItem[] = [
         title: "Infraestructura de Alto Rendimiento",
         description:
             "Cimientos robustos diseñados para escalar sin límites. Despliegue global instantáneo con configuración cero.",
-        icon: Zap,
+        icon: "zap",
         iconImage: "/images/brands/hono.svg",
         accent: "text-orange-400",
         border: "border-orange-400/20",
@@ -336,7 +329,7 @@ export const SERVICES: ServiceItem[] = [
         title: "Arquitectura Enterprise-ready",
         description:
             "Sistemas distribuidos con seguridad Tier-1 y tipado estricto. La fiabilidad que tu negocio necesita en cada petición.",
-        icon: Shield,
+        icon: "shield",
         iconImage: "/images/brands/cloudflare.svg",
         accent: "text-sky-400",
         border: "border-sky-400/20",
@@ -352,7 +345,7 @@ export const SERVICES: ServiceItem[] = [
         title: "Optimización de Conversión",
         description:
             "Experiencias web fluidas y optimizadas para SEO. Maximiza la retención con tiempos de carga invisibles.",
-        icon: Globe,
+        icon: "globe",
         iconImage: "/images/brands/reactrouter.svg",
         accent: "text-emerald-400",
         border: "border-emerald-400/20",

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
-import { Zap } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 import { FEATURES, MINI_METRICS, CHART_DATA, LIVE_ROUTES } from "../constants";
 import { useState, useEffect, memo } from "react";
 import { MorphingText } from "@/components/ui/morphing-text";
@@ -192,7 +192,7 @@ export function Features() {
                         className="text-4xl md:text-6xl font-black tracking-tight text-foreground"
                     >
                         Ingeniería de{" "}
-                        <LineShadowText className="italic text-sky-400" shadowColor="rgba(56, 189, 248, 0.5)">
+                        <LineShadowText className="italic text-sky-400" shadowColor="currentColor">
                             Precisión
                         </LineShadowText>
                         .

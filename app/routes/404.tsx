@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
-import { Home } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 import type { Route } from "./+types/404";
 
 export function meta({ }: Route.MetaArgs) {
@@ -39,7 +39,7 @@ export default function NotFound() {
                 <div className="pt-4">
                     <Button asChild variant="secondary" className="gap-2">
                         <Link to="/">
-                            <Home className="size-4" />
+                            <Icon name="house" size="sm" />
                             Volver al inicio
                         </Link>
                     </Button>

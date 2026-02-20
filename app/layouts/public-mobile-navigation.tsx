@@ -1,9 +1,9 @@
 import { Link, useRouteLoaderData } from "react-router";
-import { Home, Zap, Globe, Rocket, Info, LayoutDashboard } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 import { Dock, DockIcon } from "@/components/ui/dock";
 import { buttonVariants } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/misc";
 import { ColorSchemeSwitch } from "@/components/color-scheme-switch";
 
 export function MobileNavigation() {
@@ -25,7 +25,7 @@ export function MobileNavigation() {
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <Link to="/" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-8")}>
-                                    <Home className="size-4" />
+                                    <Icon name="house" size="sm" className="text-foreground" />
                                 </Link>
                             </TooltipTrigger>
                             <TooltipContent side="top"><p>Inicio</p></TooltipContent>
@@ -36,7 +36,7 @@ export function MobileNavigation() {
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <a href="#features" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-8")}>
-                                    <Zap className="size-4" />
+                                    <Icon name="zap" size="sm" className="text-foreground" />
                                 </a>
                             </TooltipTrigger>
                             <TooltipContent side="top"><p>Herramientas</p></TooltipContent>
@@ -48,7 +48,7 @@ export function MobileNavigation() {
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <a href="#architecture" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-8")}>
-                                    <Globe className="size-4" />
+                                    <Icon name="globe" size="sm" className="text-foreground" />
                                 </a>
                             </TooltipTrigger>
                             <TooltipContent side="top"><p>Arquitectura</p></TooltipContent>
@@ -60,7 +60,7 @@ export function MobileNavigation() {
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <a href="#use-cases" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-8")}>
-                                    <Rocket className="size-4" />
+                                    <Icon name="rocket" size="sm" className="text-foreground" />
                                 </a>
                             </TooltipTrigger>
                             <TooltipContent side="top"><p>Casos de Uso</p></TooltipContent>
@@ -71,7 +71,7 @@ export function MobileNavigation() {
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <a href="#backend" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-8")}>
-                                    <Info className="size-4" />
+                                    <Icon name="info" size="sm" className="text-foreground" />
                                 </a>
                             </TooltipTrigger>
                             <TooltipContent side="top"><p>Sobre el Stack</p></TooltipContent>
@@ -83,7 +83,7 @@ export function MobileNavigation() {
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <div className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full size-8 opacity-50 cursor-not-allowed")}>
-                                    <LayoutDashboard className="size-4" />
+                                    <Icon name="layout-dashboard" size="sm" />
                                 </div>
                             </TooltipTrigger>
                             <TooltipContent side="top"><p>Próximamente</p></TooltipContent>

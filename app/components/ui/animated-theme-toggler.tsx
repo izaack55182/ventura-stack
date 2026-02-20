@@ -1,6 +1,6 @@
 // app/components/ui/animated-theme-toggler.tsx
 import { useCallback, useRef, useEffect } from "react"
-import { Moon, Sun } from "lucide-react"
+import { Icon } from "@/components/ui/icon";
 import { flushSync } from "react-dom"
 import { cn } from "@/lib/utils"
 
@@ -90,11 +90,11 @@ export const AnimatedThemeToggler = ({
         className
       )}
     >
-      <Sun className={cn(
+      <Icon name="sun" className={cn(
         "h-5 w-5 transition-all duration-500 ease-in-out",
         isDark ? "rotate-180 scale-0 opacity-0 absolute" : "rotate-0 scale-100 opacity-100"
       )} />
-      <Moon className={cn(
+      <Icon name="moon" className={cn(
         "h-5 w-5 transition-all duration-500 ease-in-out",
         isDark ? "rotate-0 scale-100 opacity-100" : "rotate-180 scale-0 opacity-0 absolute"
       )} />

@@ -1,4 +1,4 @@
-import { Globe as GlobeIcon } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { ARCHITECTURE_POINTS } from "../constants";
 import { EdgeActivity } from "./edge-activity";
@@ -34,7 +34,7 @@ export function Architecture() {
                         </ul>
                         <div className="pt-4">
                             <Button variant="outline" size="sm" className="gap-2 text-xs rounded-full h-8 px-4 bg-background/50 backdrop-blur-sm hover:bg-background/80">
-                                <GlobeIcon className="h-3.5 w-3.5" />
+                                <Icon name="globe" size="sm" className="text-foreground" />
                                 Explorar la red
                             </Button>
                         </div>

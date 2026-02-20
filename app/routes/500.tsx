@@ -1,6 +1,6 @@
 import { Link, isRouteErrorResponse, useRouteError } from "react-router";
 import { Button } from "@/components/ui/button";
-import { RefreshCcw } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 import type { Route } from "./+types/500";
 
 export function meta({ }: Route.MetaArgs) {
@@ -37,7 +37,7 @@ export default function ServerError() {
 
                 <div className="pt-4 flex gap-4">
                     <Button onClick={() => window.location.reload()} variant="outline" className="gap-2">
-                        <RefreshCcw className="size-4" />
+                        <Icon name="refresh-ccw" size="sm" />
                         Reintentar
                     </Button>
                     <Button asChild>
