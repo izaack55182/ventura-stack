@@ -49,8 +49,7 @@ Este stack toma inspiración de grandes referentes del ecosistema:
 | ![Tailwind CSS](https://img.shields.io/badge/-Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) | Motor de estilos de alto rendimiento basado en variables CSS | [tailwindcss.com](https://tailwindcss.com) |
 | ![Zod](https://img.shields.io/badge/-Zod-3E67B1?style=flat-square&logo=zod&logoColor=white) | Validación de esquemas con inferencia de tipos para TS | [zod.dev](https://zod.dev) |
 | ![Cloudflare](https://img.shields.io/badge/-Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white) | Despliegue en el Edge y optimización de red global | [cloudflare.com](https://cloudflare.com) |
-| ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white) | Contenerización para despliegues consistentes y escalables | [docker.com](https://www.docker.com) |
-## 📋 Features
+
 
 - **Hybrid Backend Architecture**: Agilidad con **Hono** para servicios rápidos y potencia de **Java** para procesos de misión crítica empresariales.
 - **Cloudflare Edge Ready**: Optimizado para despliegues globales con baja latencia.
