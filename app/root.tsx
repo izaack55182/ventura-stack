@@ -7,10 +7,10 @@ import {
   ScrollRestoration,
   useRouteLoaderData,
 } from "react-router";
-import { z } from "zod";
-import { ClientHintCheck, getHints } from "./lib/client-hints";
-import { getTheme, setTheme } from "./lib/theme.server";
+import { ClientHintCheck, getHints } from "@/lib/client-hints";
+import { getTheme, setTheme } from "@/lib/theme.server";
 import type { Route } from "./+types/root";
+import { ThemeSchema, type Theme } from "@/lib/theme";
 
 // Assets e imports de estilos
 import faviconAssetUrl from "/favicons/favicon.ico?url";
@@ -29,11 +29,11 @@ export const links: Route.LinksFunction = () => {
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const hints = getHints(request); // Lee las preferencias del sistema (dark/light)
-  const userSelectedTheme = await getTheme(request); // Lee la cookie de elección manual
+  const hints = getHints(request);
+  const userSelectedTheme = await getTheme(request);
 
-  // La lógica maestra: Si el usuario no eligió nada (system), usa lo que dice el navegador (hints)
-  const theme = userSelectedTheme === "system" || !userSelectedTheme
+  // If system, use hints. If no hints, default to light.
+  const theme = userSelectedTheme === "system"
     ? hints.theme ?? "light"
     : userSelectedTheme;
 
@@ -46,8 +46,6 @@ export async function loader({ request }: Route.LoaderArgs) {
   };
 }
 
-const ThemeSchema = z.enum(["light", "dark", "system"]);
-
 export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData();
   const result = ThemeSchema.safeParse(formData.get("theme"));
@@ -56,7 +54,7 @@ export async function action({ request }: Route.ActionArgs) {
     return new Response(JSON.stringify({ error: "Invalid theme" }), { status: 400 });
   }
 
-  const theme = result.data;
+  const theme = result.data as Theme;
   const headers = new Headers();
   headers.append("Set-Cookie", await setTheme(theme));
 

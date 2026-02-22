@@ -1,158 +1,165 @@
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import { Icon } from "@/components/ui/icon";
-import { FEATURES, MINI_METRICS, CHART_DATA, LIVE_ROUTES } from "../constants";
-import { useState, useEffect, memo } from "react";
+import { FEATURES, STACK_COMPARISON_STATS } from "../constants";
+import { useState, memo } from "react";
+import { useColorScheme } from "@/routes/resource/color-scheme";
 import { MorphingText } from "@/components/ui/morphing-text";
-import { LineShadowText } from "./line-shadow-text";
-import { Safari } from "@/components/ui/safari";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-
-// ── Mini App Preview (va dentro del Safari) ──────────────────────────────────
-
-// ── Mini App Preview (va dentro del Safari) ──────────────────────────────────
-
-
-const AppPreview = memo(function AppPreview() {
-    const [barHeights, setBarHeights] = useState(CHART_DATA.map(() => 0));
-    const [activeRoute, setActiveRoute] = useState(0);
-
-    useEffect(() => {
-        const t = setTimeout(() => setBarHeights(CHART_DATA), 400);
-        return () => clearTimeout(t);
-    }, []);
-
-    useEffect(() => {
-        const interval = setInterval(
-            () => setActiveRoute((p) => (p + 1) % LIVE_ROUTES.length),
-            1800
-        );
-        return () => clearInterval(interval);
-    }, []);
-
-    const maxVal = Math.max(...CHART_DATA);
-
+import { LineShadowText } from "@/components/ui/line-shadow-text";
+import { ACCENT } from "../constants";
+// Stats Comparison Card Component
+const ComparisonCard = memo(function ComparisonCard() {
     return (
-        <div className="w-full h-full bg-muted/20 flex flex-col font-sans text-[10px] md:text-sm pb-2">
-            {/* Topbar - styled like a shadcn dashboard header */}
-            <div className="bg-background border-b border-border h-10 md:h-12 px-3 md:px-4 flex items-center justify-between shrink-0 sticky top-0 z-10">
-                {/* Logo/Team switcher mock */}
-                <div className="flex items-center gap-2">
-                    <div className="h-4 w-4 md:h-5 md:w-5 rounded-md bg-primary flex items-center justify-center text-primary-foreground font-bold text-[8px] md:text-[10px]">
-                        C
-                    </div>
-                    <span className="font-medium text-foreground text-[10px] md:text-xs">Codenity Inc.</span>
-                    <span className="text-muted-foreground/30 text-[10px] md:text-xs">/</span>
-                    <span className="font-medium text-foreground text-[10px] md:text-xs">Platform</span>
-                </div>
-                {/* Nav */}
-                <div className="hidden sm:flex gap-3 md:gap-4 text-[10px] md:text-xs font-medium text-muted-foreground">
-                    <span className="text-foreground border-b-2 border-primary py-3 md:py-3.5">Visión General</span>
-                    <span className="hover:text-foreground transition-colors py-3 md:py-3.5 border-b-2 border-transparent">Despliegues</span>
-                    <span className="hover:text-foreground transition-colors py-3 md:py-3.5 border-b-2 border-transparent">Ajustes</span>
-                </div>
-                {/* User */}
-                <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
-                    <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">v2.4.0 En Vivo</span>
-                </div>
-            </div>
+        <div className="w-full bg-card rounded-[32px] border border-border relative overflow-hidden flex flex-col shadow-xl shadow-foreground/5 dark:shadow-none">
 
-            <div className="flex-1 p-2 md:p-4 flex flex-col gap-2 md:gap-4 overflow-hidden">
-                {/* Metrics Row */}
-                <div className="grid grid-cols-4 gap-3">
-                    {MINI_METRICS.map((m) => (
-                        <Card key={m.label} className="shadow-sm border-border/60 bg-card rounded-lg overflow-hidden">
-                            <CardContent className="p-2 md:p-3">
-                                <p className="text-[8px] md:text-[10px] font-medium text-muted-foreground uppercase tracking-wider mb-0.5 md:mb-1">
-                                    {m.label}
-                                </p>
-                                <div className="flex items-baseline justify-between">
-                                    <span className="text-lg md:text-xl font-bold tracking-tight">{m.value}</span>
-                                    <span className={cn(
-                                        "text-[8px] md:text-[10px] font-medium",
-                                        m.change.startsWith("+") ? "text-emerald-500" : "text-emerald-500"
-                                    )}>
-                                        {m.change}
-                                    </span>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))}
+            {/* Shimmer line */}
+            <div className="absolute top-0 left-[20%] right-[20%] h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+
+            {/* Grid texture */}
+            <div className="absolute inset-0 pointer-events-none opacity-[0.025] dark:opacity-[0.015] bg-[linear-gradient(to_right,#80808018_1px,transparent_1px),linear-gradient(to_bottom,#80808018_1px,transparent_1px)] bg-[size:28px_28px]" />
+
+            {/* Header */}
+            <div className="relative z-10 flex items-center justify-between px-8 md:px-10 pt-8 pb-6 border-b border-border">
+                <div className="flex flex-col gap-1">
+                    <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                        Benchmark Real
+                    </h4>
+                    <p className="text-lg font-black tracking-tight text-foreground">
+                        Codenity vs El Resto
+                    </p>
                 </div>
-
-                {/* Charts / Lists Row */}
-                <div className="grid grid-cols-7 gap-2 md:gap-3 flex-1 min-h-0">
-                    {/* Main Chart (span 4) */}
-                    <Card className="col-span-7 sm:col-span-4 shadow-sm border-border/60 bg-card rounded-lg flex flex-col overflow-hidden">
-                        <CardHeader className="p-2 md:p-3 pb-1 md:pb-2 border-b border-border/50">
-                            <CardTitle className="text-[10px] md:text-xs font-medium text-foreground">Resumen de Tráfico</CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-2 md:p-3 flex items-end gap-1 md:gap-1.5 flex-1 w-full box-border">
-                            {CHART_DATA.map((val, i) => (
-                                <div key={i} className="flex-1 bg-muted/40 hover:bg-muted/60 transition-colors rounded-sm relative group h-full">
-                                    <div
-                                        className={cn(
-                                            "absolute bottom-0 inset-x-0 transition-all duration-700 rounded-sm",
-                                            i === 11 ? "bg-primary" : "bg-primary/80 group-hover:bg-primary"
-                                        )}
-                                        style={{ height: `${((barHeights[i] ?? 0) / maxVal) * 100}%` }} />
-                                </div>
-                            ))}
-                        </CardContent>
-                    </Card>
-
-                    {/* Live List (span 3) */}
-                    <Card className="col-span-7 sm:col-span-3 shadow-sm border-border/60 bg-card rounded-lg flex flex-col overflow-hidden">
-                        <CardHeader className="p-2 md:p-3 pb-1 md:pb-2 border-b border-border/50 bg-muted/5">
-                            <CardTitle className="text-[10px] md:text-xs font-medium text-foreground flex items-center justify-between">
-                                <span>Peticiones en vivo</span>
-                                <Badge variant="secondary" className="text-[8px] md:text-[9px] h-3.5 md:h-4 px-1 rounded-sm font-normal text-muted-foreground">Tiempo real</Badge>
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0 flex flex-col overflow-hidden">
-                            {LIVE_ROUTES.map((r, i) => (
-                                <div key={i} className={cn(
-                                    "flex items-center justify-between px-2 md:px-3 py-2 md:py-2.5 border-b border-border/50 last:border-0 hover:bg-muted/50 transition-colors cursor-default text-[10px] md:text-xs group",
-                                    i === activeRoute && "bg-primary/5"
-                                )}>
-                                    <div className="flex items-center gap-1.5 md:gap-2 min-w-0">
-                                        <Badge
-                                            variant="outline"
-                                            className={cn(
-                                                "font-mono text-[9px] h-4 px-1 rounded-sm border-muted-foreground/20",
-                                                r.method === "GET" ? "text-blue-500 bg-blue-500/5 border-blue-200 dark:border-blue-900" : "text-violet-500 bg-violet-500/5 border-violet-200 dark:border-violet-900"
-                                            )}
-                                        >
-                                            {r.method}
-                                        </Badge>
-                                        <span className="font-mono text-muted-foreground truncate">{r.path}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2 shrink-0">
-                                        <span className="font-mono text-[10px] text-muted-foreground group-hover:text-foreground transition-colors">{r.ms}</span>
-                                        <div className={cn(
-                                            "h-1.5 w-1.5 rounded-full shadow-[0_0_4px_rgba(0,0,0,0.1)]",
-                                            r.status >= 400 ? "bg-red-500" : "bg-emerald-500"
-                                        )} />
-                                    </div>
-                                </div>
-                            ))}
-                        </CardContent>
-                    </Card>
-                </div>
-            </div>
-
-            {/* Footer */}
-            <div className="bg-background border-t border-border px-2 md:px-3 py-1 md:py-1.5 flex items-center justify-between text-[8px] md:text-[10px] text-muted-foreground sticky bottom-0 z-10">
-                <span>Actualizado ahora</span>
-                <div className="flex items-center gap-2">
-                    <span className="flex items-center gap-1">
-                        <div className="h-1 w-1 rounded-full bg-emerald-500" />
-                        Sistemas Operativos
+                <div className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5">
+                    <div className="size-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                    <span className="text-[10px] font-black uppercase tracking-tighter text-emerald-600 dark:text-emerald-400">
+                        Auditado
                     </span>
                 </div>
             </div>
+
+            {/* Grid of stats — 2×2 with dividers */}
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2">
+                {STACK_COMPARISON_STATS.map((stat, i) => {
+                    const ac = ACCENT[stat.accent as keyof typeof ACCENT];
+                    const isRightCol = i % 2 === 1;
+                    const isBottomRow = i >= 2;
+
+                    return (
+                        <motion.div
+                            key={stat.category}
+                            initial={{ opacity: 0, y: 14 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: i * 0.08, duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+                            className={cn(
+                                "flex flex-col gap-5 p-8 md:p-10 group/item",
+                                isRightCol && "sm:border-l border-border",
+                                isBottomRow && "border-t border-border",
+                            )}
+                        >
+                            {/* Category + icon */}
+                            <div className="flex items-center justify-between">
+                                <div className={cn(
+                                    "inline-flex items-center px-2.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border",
+                                    ac.badge
+                                )}>
+                                    {stat.category}
+                                </div>
+                                <Icon
+                                    name={(stat as any).icon}
+                                    className={cn("size-5 transition-transform duration-300 group-hover/item:scale-110", ac.text)}
+                                />
+                            </div>
+
+                            {/* Value */}
+                            <div className="flex flex-col gap-0.5">
+                                <motion.div
+                                    initial={{ opacity: 0, scale: 0.88 }}
+                                    whileInView={{ opacity: 1, scale: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.08 + 0.1, duration: 0.5, ease: [0.34, 1.2, 0.64, 1] }}
+                                    className="text-5xl lg:text-6xl font-black tracking-tighter leading-none text-foreground"
+                                >
+                                    {stat.value}
+                                </motion.div>
+                                <div className="text-sm font-bold tracking-tight text-muted-foreground mt-1">
+                                    {stat.unit}
+                                </div>
+                            </div>
+
+                            {/* Competitor bars */}
+                            <div className="flex flex-col gap-2">
+                                {stat.competitors.map((comp, ci) => (
+                                    <div key={comp.name} className="flex items-center gap-2.5">
+                                        <span className={cn(
+                                            "text-[9px] font-bold uppercase tracking-wide w-14 shrink-0 text-right leading-none",
+                                            comp.ours ? ac.text : "text-muted-foreground/35"
+                                        )}>
+                                            {comp.name}
+                                        </span>
+                                        <div className="flex-1 h-1.5 rounded-full bg-muted/50 overflow-hidden">
+                                            <motion.div
+                                                initial={{ width: 0 }}
+                                                whileInView={{ width: `${comp.pct}%` }}
+                                                viewport={{ once: true }}
+                                                transition={{
+                                                    delay: i * 0.08 + 0.18 + ci * 0.05,
+                                                    duration: 0.65,
+                                                    ease: [0.25, 0.46, 0.45, 0.94],
+                                                }}
+                                                className={cn(
+                                                    "h-full rounded-full",
+                                                    comp.ours ? ac.bar : "bg-muted-foreground/20"
+                                                )}
+                                            />
+                                        </div>
+                                        <span className={cn(
+                                            "text-[9px] font-bold tabular-nums w-10 shrink-0",
+                                            comp.ours ? ac.text : "text-muted-foreground/35"
+                                        )}>
+                                            {comp.val}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* VS label */}
+                            <div className="flex items-center gap-2 overflow-hidden">
+                                <span className="h-px w-3 bg-border shrink-0" />
+                                <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest whitespace-nowrap overflow-hidden">
+                                    {stat.label.includes(" vs ") ? (
+                                        <>
+                                            <span className="text-foreground font-black">
+                                                {stat.label.split(" vs ")[0]}
+                                            </span>
+                                            <span className="text-muted-foreground/25 lowercase font-medium">vs</span>
+                                            <span className="text-muted-foreground/50">
+                                                {stat.label.split(" vs ")[1]}
+                                            </span>
+                                        </>
+                                    ) : (
+                                        <span className="text-muted-foreground/50">{stat.label}</span>
+                                    )}
+                                </div>
+                            </div>
+                        </motion.div>
+                    );
+                })}
+            </div>
+
+            {/* Footer */}
+            <div className="relative z-10 flex items-center justify-between px-8 md:px-10 py-4 border-t border-border bg-muted/[0.03]">
+                <div className="flex items-center gap-3 flex-wrap">
+                    {["Edge-Native", "V8 Isolates", "Bun Runtime", "Hono Framework"].map((tool) => (
+                        <span key={tool} className="text-[9px] font-black text-foreground/40 uppercase tracking-[0.2em]">
+                            {tool}
+                        </span>
+                    ))}
+                </div>
+                <span className="text-[9px] font-bold text-muted-foreground/30 uppercase tracking-widest shrink-0">
+                    Precision Build · v7.13
+                </span>
+            </div>
+
         </div>
     );
 });
@@ -160,6 +167,9 @@ const AppPreview = memo(function AppPreview() {
 // ── Main Section ──────────────────────────────────────────────────────────────
 
 export function Features() {
+    const theme = useColorScheme();
+    const shadowColor = theme === "dark" ? "white" : "black";
+
     const [activeIndex, setActiveIndex] = useState(0);
 
     const techNames = FEATURES.map((f) => f.title);
@@ -192,7 +202,7 @@ export function Features() {
                         className="text-4xl md:text-6xl font-black tracking-tight text-foreground"
                     >
                         Ingeniería de{" "}
-                        <LineShadowText className="italic text-sky-400" shadowColor="currentColor">
+                        <LineShadowText className="italic text-sky-400" shadowColor={shadowColor}>
                             Precisión
                         </LineShadowText>
                         .
@@ -204,8 +214,8 @@ export function Features() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base leading-relaxed"
                     >
-                        Una selección de las herramientas más eficientes del ecosistema JS para asegurar que tu
-                        próximo proyecto escale sin fricción desde el primer día.
+                        Codenity elimina el "bloat" innecesario para que tu producto se ejecute con
+                        velocidad nativa en el Edge, cautivando a tus usuarios desde el primer milisegundo.
                     </motion.p>
                 </div>
 
@@ -223,10 +233,10 @@ export function Features() {
                             <h3 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-foreground">
                                 Todo el poder de
                             </h3>
-                            <div className="min-h-[80px] md:min-h-[120px] flex items-start">
+                            <div className="min-h-[80px] md:min-h-[100px] flex items-start">
                                 <MorphingText
                                     texts={techNames}
-                                    className="!text-4xl md:!text-6xl lg:!text-7xl !h-20 md:!h-28 !leading-none !w-full !text-left !mx-0"
+                                    className="!text-4xl md:!text-6xl lg:!text-7xl !h-20 md:!h-10 !leading-none !w-full !text-left !mx-0"
                                     style={{
                                         color:
                                             activeFeature?.hoverColor || "#ec4899",
@@ -238,13 +248,13 @@ export function Features() {
                         </div>
 
                         <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg">
-                            Crea aplicaciones impresionantes que den vida a tus ideas.
-                            Eleva la experiencia de usuario con herramientas modernas y
-                            tecnologías de vanguardia que cautiven a tus usuarios.
+                            Ingeniería de vanguardia para productos que escalan sin fricción.
+                            Codenity unifica las herramientas más potentes del ecosistema para
+                            que transformes ideas complejas en realidades de alto rendimiento.
                         </p>
                     </motion.div>
 
-                    {/* Right: Safari con App Preview */}
+                    {/* Right: Stats Comparison Card */}
                     <motion.div
                         initial={{ opacity: 0, x: 50 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -252,12 +262,7 @@ export function Features() {
                         transition={{ duration: 0.8 }}
                         className="relative"
                     >
-                        <Safari
-                            url="my-app.workers.dev"
-                            className="w-full"
-                        >
-                            <AppPreview />
-                        </Safari>
+                        <ComparisonCard />
                     </motion.div>
                 </div>
             </div>

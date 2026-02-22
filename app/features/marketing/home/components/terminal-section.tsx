@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import {
     Terminal,
     TypingAnimation,
@@ -7,8 +8,14 @@ import { DX_ITEMS } from "../constants";
 
 export function TerminalSection() {
     return (
-        <section className="w-full border-t border-border px-4 py-24">
-            <div className="mx-auto max-w-6xl">
+        <section id="terminal" className="w-full border-t border-border px-4 py-24">
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="mx-auto max-w-6xl"
+            >
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                     {/* Terminal */}
                     <Terminal className="shadow-2xl order-last md:order-first bg-card">
@@ -86,7 +93,7 @@ export function TerminalSection() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </motion.div>
         </section>
     );
 }

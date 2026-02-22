@@ -171,12 +171,12 @@ function MarketingVisual() {
                         A
                     </div>
                     <div className="flex flex-col">
-                        <span className="text-[9px] font-medium text-foreground leading-none">Acme Inc.</span>
-                        <span className="text-[8px] text-muted-foreground">https://acme.com</span>
+                        <span className="text-[9px] font-medium text-foreground leading-none">Epic Inc.</span>
+                        <span className="text-[8px] text-muted-foreground">https://Epic.com</span>
                     </div>
                 </div>
                 <div className="text-[11px] font-medium text-blue-500 dark:text-blue-400 mt-0.5 hover:underline cursor-pointer leading-tight">
-                    Acme Inc — Digital Experiences
+                    Epic Inc — Digital Experiences
                 </div>
                 <p className="text-[9px] text-muted-foreground/70 leading-normal max-w-[95%]">
                     Building brands that matter. Fast, accessible, and beautiful web experiences for forward-thinking companies.

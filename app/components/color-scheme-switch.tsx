@@ -17,7 +17,7 @@ export function ColorSchemeSwitch({ preferredTheme }: ColorSchemeSwitchProps) {
   const onToggle = (newIsDark: boolean) => {
     fetcher.submit(
       { theme: newIsDark ? "dark" : "light" },
-      { method: "POST" }
+      { action: "/resource/color-scheme", method: "POST" }
     );
   };
 

@@ -7,7 +7,10 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**", "!styles/tailwind.css"],
+		"includes": [
+			"**",
+			"!styles/tailwind.css"
+		],
 		"ignoreUnknown": false
 	},
 	"formatter": {
@@ -46,12 +49,18 @@
 				"noUnusedFunctionParameters": "warn",
 				"useExhaustiveDependencies": "warn"
 			},
-			"security": { "recommended": true },
-			"performance": { "recommended": true },
-			"a11y": { "recommended": true },
+			"security": {
+				"recommended": true
+			},
+			"performance": {
+				"recommended": true
+			},
+			"a11y": {
+				"recommended": true
+			},
 			"nursery": {
 				"recommended": true,
-				"noProcessEnv": "warn"
+				"noUndeclaredEnvVars": "warn"
 			}
 		}
 	},

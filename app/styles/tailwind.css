@@ -10,6 +10,7 @@
 	--font-sans:
 		"Plus Jakarta", "Plus Jakarta Fallback", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
 		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-mono: "Recursive", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
@@ -124,6 +125,7 @@
 */
 :root {
 	--radius: 0.5rem;
+	scroll-behavior: smooth;
 
 	/* BASE - Pure White Background */
 	--background: oklch(1 0 0);
@@ -301,11 +303,11 @@
 	--animate-line-shadow: line-shadow 15s linear infinite;
 
 	@keyframes line-shadow {
-		0% {
+		from {
 			background-position: 0 0;
 		}
 
-		100% {
+		to {
 			background-position: 100% -100%;
 		}
 	}

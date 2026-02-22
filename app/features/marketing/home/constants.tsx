@@ -19,14 +19,14 @@ export interface ServiceItem {
 
 
 export const STACK_PILLS = [
-    { label: "React Router", logo: "/images/brands/reactrouter.svg", color: "text-pink-400" },
-    { label: "TypeScript", logo: "/images/brands/typescript.svg", color: "text-blue-500" },
-    { label: "Bun", logo: "/images/brands/bun.svg", color: "text-orange-400" },
-    { label: "Cloudflare", logo: "/images/brands/cloudflare.svg", color: "text-sky-400" },
-    { label: "Hono", logo: "/images/brands/hono.svg", color: "text-orange-500" },
-    { label: "Biome", logo: "/images/brands/biomejs.svg", color: "text-yellow-400" },
-    { label: "Zod", logo: "/images/brands/zod.svg", color: "text-violet-400" },
-    { label: "Tailwind CSS", logo: "/images/brands/tailwindcss.svg", color: "text-cyan-400" },
+    { label: "React Router", logo: "/images/brands/reactrouter.svg", color: "text-red-400", glow: "bg-red-400" },
+    { label: "TypeScript", logo: "/images/brands/typescript.svg", color: "text-blue-400", glow: "bg-blue-400" },
+    { label: "Bun", logo: "/images/brands/bun.svg", color: "text-white", glow: "bg-white" },
+    { label: "Cloudflare", logo: "/images/brands/cloudflare.svg", color: "text-orange-400", glow: "bg-orange-400" },
+    { label: "Hono", logo: "/images/brands/hono.svg", color: "text-orange-600", glow: "bg-orange-600" },
+    { label: "Biome", logo: "/images/brands/biomejs.svg", color: "text-blue-400", glow: "bg-blue-400" },
+    { label: "Zod", logo: "/images/brands/zod.svg", color: "text-sky-300", glow: "bg-sky-300" },
+    { label: "Tailwind CSS", logo: "/images/brands/tailwindcss.svg", color: "text-cyan-400", glow: "bg-cyan-400" },
 ];
 
 export const METRICS = [
@@ -359,26 +359,26 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const TOWERS = [
-    { height: 20, delay: 0 },
-    { height: 28, delay: 0.3 },
-    { height: 16, delay: 0.8 },
-    { height: 42, delay: 0.1 },
-    { height: 24, delay: 0.5 },
-    { height: 48, delay: 0.2 },
-    { height: 18, delay: 1.1 },
-    { height: 32, delay: 0.6 },
-    { height: 40, delay: 0.4 },
-    { height: 22, delay: 0.9 },
-    { height: 46, delay: 0.15 },
-    { height: 14, delay: 0.7 },
-    { height: 26, delay: 0.35 },
-    { height: 36, delay: 1.2 },
-    { height: 44, delay: 0.55 },
-    { height: 17, delay: 0.85 },
-    { height: 34, delay: 0.25 },
-    { height: 15, delay: 1.0 },
-    { height: 25, delay: 0.45 },
-    { height: 38, delay: 0.65 },
+    { height: 28, delay: 0 },
+    { height: 40, delay: 0.3 },
+    { height: 24, delay: 0.8 },
+    { height: 60, delay: 0.1 },
+    { height: 34, delay: 0.5 },
+    { height: 68, delay: 0.2 },
+    { height: 26, delay: 1.1 },
+    { height: 45, delay: 0.6 },
+    { height: 56, delay: 0.4 },
+    { height: 32, delay: 0.9 },
+    { height: 65, delay: 0.15 },
+    { height: 20, delay: 0.7 },
+    { height: 36, delay: 0.35 },
+    { height: 50, delay: 1.2 },
+    { height: 62, delay: 0.55 },
+    { height: 24, delay: 0.85 },
+    { height: 48, delay: 0.25 },
+    { height: 22, delay: 1.0 },
+    { height: 35, delay: 0.45 },
+    { height: 54, delay: 0.65 },
 ];
 
 export const LIGHTS = [
@@ -395,3 +395,87 @@ export const LIGHTS = [
     { col: 16, delay: 0.3, duration: 7.6, size: 5 },
     { col: 18, delay: 1.8, duration: 8.6, size: 4 },
 ];
+
+// ─── Data ─────────────────────────────────────────────────────────────────────
+export const STACK_COMPARISON_STATS = [
+    {
+        category: "Throughput Bruto",
+        value: "142k+",
+        unit: "Req / sec",
+        label: "Codenity vs 8k Laravel",
+        accent: "sky",
+        icon: "zap",
+        competitors: [
+            { name: "Codenity", val: "142k", pct: 100, ours: true },
+            { name: "Remix", val: "50k", pct: 35, ours: false },
+            { name: "Next.js", val: "48k", pct: 34, ours: false },
+            { name: "Laravel", val: "8k", pct: 6, ours: false },
+        ],
+    },
+    {
+        category: "Latencia P99",
+        value: "< 8ms",
+        unit: "Global Edge",
+        label: "Codenity vs 200ms Typical",
+        accent: "emerald",
+        icon: "globe",
+        competitors: [
+            { name: "Codenity", val: "8ms", pct: 100, ours: true },
+            { name: "Remix", val: "160ms", pct: 22, ours: false },
+            { name: "Next.js", val: "190ms", pct: 18, ours: false },
+            { name: "Laravel", val: "360ms", pct: 9, ours: false },
+        ],
+    },
+    {
+        category: "Arranque Cero",
+        value: "0ms",
+        unit: "V8 Isolates",
+        label: "Codenity vs 5s Virtual Machines",
+        accent: "orange",
+        icon: "rocket",
+        competitors: [
+            { name: "Codenity", val: "0ms", pct: 100, ours: true },
+            { name: "Next.js", val: "800ms", pct: 0, ours: false },
+            { name: "Remix", val: "900ms", pct: 0, ours: false },
+            { name: "Laravel", val: "3.2s", pct: 0, ours: false },
+        ],
+    },
+    {
+        category: "DX Ultra-Sónica",
+        value: "180ms",
+        unit: "Cold Install",
+        label: "Codenity vs 18s npm",
+        accent: "yellow",
+        icon: "package",
+        competitors: [
+            { name: "Codenity", val: "180ms", pct: 100, ours: true },
+            { name: "pnpm", val: "4.1s", pct: 12, ours: false },
+            { name: "yarn", val: "14s", pct: 3, ours: false },
+            { name: "npm", val: "18s", pct: 1, ours: false },
+        ],
+    },
+];
+
+// ─── Accent map ───────────────────────────────────────────────────────────────
+export const ACCENT = {
+    sky: {
+        badge: "text-sky-600 dark:text-sky-400 bg-sky-500/5 dark:bg-sky-500/10 border-sky-500/20",
+        bar: "bg-sky-500 shadow-[0_0_8px_rgba(14,165,233,0.35)]",
+        text: "text-sky-600 dark:text-sky-400",
+    },
+    emerald: {
+        badge: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 dark:bg-emerald-500/10 border-emerald-500/20",
+        bar: "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.35)]",
+        text: "text-emerald-600 dark:text-emerald-400",
+    },
+    orange: {
+        badge: "text-orange-600 dark:text-orange-400 bg-orange-500/5 dark:bg-orange-500/10 border-orange-500/20",
+        bar: "bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.35)]",
+        text: "text-orange-600 dark:text-orange-400",
+    },
+    yellow: {
+        badge: "text-yellow-600 dark:text-yellow-400 bg-yellow-500/5 dark:bg-yellow-500/10 border-yellow-500/20",
+        bar: "bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.35)]",
+        text: "text-yellow-600 dark:text-yellow-400",
+    },
+} as const;

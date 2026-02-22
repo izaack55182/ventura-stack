@@ -7,7 +7,10 @@
 			"DOM.Iterable"
 		],
 		"types": [
-			"vite/client"
+			"vite/client",
+			"@react-router/cloudflare",
+			"@types/react",
+			"@types/react-dom"
 		],
 		"target": "ESNext",
 		"module": "Preserve",
@@ -42,14 +45,18 @@
 				"./app/components/ui/icons/types.ts"
 			],
 			"@/rr/*": [
-				".react-router/types/app/*"
+				"./.react-router/types/app/*"
 			]
 		}
 	},
 	"include": [
-		"app/**/*.ts",
-		"app/**/*.tsx",
-		".react-router/types/**/*.ts"
+		"**/*.ts",
+		"**/*.tsx",
+		"**/*.js",
+		"**/*.jsx",
+		"**/.server/**/*",
+		"**/.client/**/*",
+		".react-router/types/**/*"
 	],
 	"exclude": [
 		"functions"

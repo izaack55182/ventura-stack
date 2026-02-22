@@ -19,7 +19,10 @@ export default [
     // 3. APPLICATION (ERP)
     ...erpRoutes,
 
-    // 4. SYSTEM / ERRORS
+    // 4. RESOURCE ROUTES
+    route("resource/color-scheme", "routes/resource/color-scheme.tsx"),
+
+    // 5. SYSTEM / ERRORS
     route("404", "routes/404.tsx"),
     route("500", "routes/500.tsx"),
     route("*", "routes/catch-all.tsx"),

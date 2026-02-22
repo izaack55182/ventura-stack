@@ -42,6 +42,15 @@ export const AnimatedThemeToggler = ({
 
     try {
       const transition = document.startViewTransition(() => {
+        // --- CRITICAL FIX FOR VIEW TRANSITIONS ---
+        // We manually toggle the class on the HTML element so the browser 
+        // can capture the "new state" screenshot for the animation.
+        if (newIsDark) {
+          document.documentElement.classList.add("dark")
+        } else {
+          document.documentElement.classList.remove("dark")
+        }
+
         flushSync(() => {
           onToggle(newIsDark)
         })
@@ -67,8 +76,8 @@ export const AnimatedThemeToggler = ({
           ],
         },
         {
-          duration: 500,
-          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+          duration: 800,
+          easing: "cubic-bezier(0.76, 0, 0.24, 1)",
           pseudoElement: "::view-transition-new(root)",
         }
       )

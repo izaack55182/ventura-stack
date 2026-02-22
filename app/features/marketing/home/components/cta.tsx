@@ -1,8 +1,7 @@
 import { motion } from "motion/react";
-import { ArrowRight, Calendar, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
+import { Icon } from "@/components/ui/icon";
 const STATS = [
     { value: "310+", label: "Edge locations" },
     { value: "0ms", label: "Cold start" },
@@ -79,7 +78,7 @@ export function CTA() {
                         disabled
                         className="gap-2 bg-orange-500/50 text-white/50 font-semibold px-6 rounded-lg cursor-not-allowed"
                     >
-                        <Calendar className="h-4 w-4" />
+                        <Icon name="calendar" className="h-4 w-4" />
                         Próximamente
                     </Button>
 

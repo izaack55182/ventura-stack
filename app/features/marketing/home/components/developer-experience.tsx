@@ -55,7 +55,13 @@ export function DeveloperExperience() {
             {/* Ambient Background - Reddish tint */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.05),transparent_60%)] pointer-events-none" />
 
-            <div className="container max-w-6xl relative z-10 px-4">
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="container max-w-6xl relative z-10 px-4"
+            >
                 <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
                     {/* --- LEFT COLUMN: Message & Metrics --- */}
                     <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 lg:space-y-8">
@@ -65,7 +71,7 @@ export function DeveloperExperience() {
                             </Badge>
                             <h2 className="text-5xl lg:text-9xl font-black tracking-tighter leading-[0.80] text-foreground dark:text-white">
                                 Elimina el <br />
-                                <span className="text-red-500/10 line-through decoration-red-500/20">Waterfall</span>
+                                <span className="text-red-500/40 line-through decoration-red-500/50">Waterfall</span>
                             </h2>
                         </div>
 
@@ -93,7 +99,7 @@ export function DeveloperExperience() {
                         <NeonLogo />
                     </div>
                 </div>
-            </div>
+            </motion.div>
         </section>
     );
 }
