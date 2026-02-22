@@ -3,6 +3,6 @@
  */
 export function getServerEnv() {
     return {
-        COOKIE_SECRET: process.env.COOKIE_SECRET || 'dev_secret_key_12345',
+        COOKIE_SECRET: (typeof process !== 'undefined' ? process.env.COOKIE_SECRET : undefined) || 'dev_secret_key_12345',
     }
 }
