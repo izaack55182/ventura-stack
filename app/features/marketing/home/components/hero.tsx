@@ -24,7 +24,7 @@ export function Hero() {
                 {/* Version badge */}
                 <Badge
                     variant="secondary"
-                    className="gap-2 rounded-full px-5 py-2 text-sm cursor-pointer hover:bg-muted transition-colors border-border/50"
+                    className="gap-2 rounded-full px-5 py-2 text-sm cursor-pointer hover:bg-muted border-border/50 transition-none"
                 >
                     <span className="h-1.5 w-1.5 rounded-full bg-orange-400 animate-pulse shadow-[0_0_8px_2px_rgba(249,115,22,0.5)]" />
                     En Desarrollo • Building in Public
@@ -68,7 +68,7 @@ export function Hero() {
                         {STACK_PILLS.map((pill) => (
                             <div
                                 key={pill.label}
-                                className="group relative flex items-center justify-center w-20 h-20 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-[transform,shadow,border-color] duration-500 hover:border-white/30 hover:bg-white/[0.08] hover:-translate-y-2 hover:shadow-[0_15px_30px_-10px_rgba(255,255,255,0.15)]"
+                                className="group relative flex items-center justify-center w-20 h-20 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-[transform,shadow] duration-500 hover:border-white/30 hover:bg-white/[0.08] hover:-translate-y-2 hover:shadow-[0_15px_30px_-10px_rgba(255,255,255,0.15)]"
                             >
                                 {/* Inner Glow Background */}
                                 <div className={cn(
@@ -76,11 +76,13 @@ export function Hero() {
                                     pill.glow
                                 )} />
 
-                                <img
-                                    src={pill.logo}
-                                    alt={pill.label}
-                                    className="w-12 h-12 object-contain transition-all duration-500 group-hover:scale-125 z-10"
-                                />
+                                <div className="relative z-10 transition-transform duration-500 group-hover:scale-110 brightness-110 dark:brightness-125">
+                                    <img
+                                        src={pill.logo}
+                                        alt={pill.label}
+                                        className="w-12 h-12 object-contain"
+                                    />
+                                </div>
 
                                 {/* Tooltip */}
                                 <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-3 py-2 rounded-xl bg-popover border border-border text-[10px] font-black uppercase tracking-[2px] text-popover-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none translate-y-3 group-hover:translate-y-0 shadow-2xl z-20 whitespace-nowrap">

@@ -26,7 +26,7 @@ const NeonLogo = memo(function NeonLogo() {
                 <div className="absolute inset-0 bg-red-500/20 blur-[40px] rounded-full" />
 
                 {/* Main Logo */}
-                <div className="relative z-10 transition-transform duration-500 group-hover:scale-110">
+                <div className="relative z-10 transition-transform duration-500 group-hover:scale-110 brightness-110 dark:brightness-125">
                     <motion.img
                         animate={{
                             filter: [
@@ -38,9 +38,8 @@ const NeonLogo = memo(function NeonLogo() {
                         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                         src="/images/brands/reactrouter.svg"
                         alt="React Router"
-                        className="h-40 w-40 sm:h-64 sm:w-64 object-contain brightness-110 dark:brightness-125"
+                        className="h-40 w-40 sm:h-64 sm:w-64 object-contain"
                     />
-
                 </div>
             </div>
         </div>
@@ -51,7 +50,7 @@ const NeonLogo = memo(function NeonLogo() {
 
 export function DeveloperExperience() {
     return (
-        <section id="developer-experience" className="relative w-full bg-white dark:bg-[#020202] py-20 lg:py-32 overflow-hidden border-t border-black/5 dark:border-white/5">
+        <section id="developer-experience" className="relative w-full bg-white dark:bg-[#020202] py-20 lg:py-32 overflow-hidden border-t border-black/5 dark:border-white/5 transition-none">
             {/* Ambient Background - Reddish tint */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.05),transparent_60%)] pointer-events-none" />
 
@@ -66,7 +65,7 @@ export function DeveloperExperience() {
                     {/* --- LEFT COLUMN: Message & Metrics --- */}
                     <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 lg:space-y-8">
                         <div className="space-y-4">
-                            <Badge variant="outline" className="border-red-500/30 bg-red-500/10 text-red-500 px-4 py-1 font-black text-[10px] tracking-[4px] uppercase rounded-full">
+                            <Badge variant="outline" className="border-red-500/30 bg-red-500/10 text-red-500 px-4 py-1 font-black text-[10px] tracking-[4px] uppercase rounded-full transition-none">
                                 Evolución en Progreso
                             </Badge>
                             <h2 className="text-5xl lg:text-9xl font-black tracking-tighter leading-[0.80] text-foreground dark:text-white">
