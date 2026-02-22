@@ -47,7 +47,13 @@ export function useColorScheme() {
 		return optimisticMode
 	}
 
-	return requestInfo.userPrefs.theme ?? hints.theme
+	const themePreference = requestInfo.userPrefs.theme ?? 'system'
+
+	if (themePreference === 'system') {
+		return hints.theme ?? 'light'
+	}
+
+	return themePreference
 }
 
 /**
