@@ -10,15 +10,22 @@ import { Badge } from "@/components/ui/badge";
 const NeonLogo = memo(function NeonLogo() {
     return (
         <div className="relative group perspective-1000">
-            {/* Outer Aura - Red */}
+            {/* Outer Aura - Red (Static on small screens) */}
             <motion.div
+                initial={false}
                 animate={{
                     opacity: [0.2, 0.4, 0.2],
                     scale: [0.8, 1.1, 0.8]
                 }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute inset-0 bg-red-500 blur-[100px] rounded-full pointer-events-none opacity-20"
+                transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                }}
+                className="absolute inset-0 bg-red-500 blur-[100px] rounded-full pointer-events-none opacity-20 hidden md:block"
             />
+            {/* Mobile Static Aura */}
+            <div className="absolute inset-0 bg-red-500 blur-[80px] rounded-full pointer-events-none opacity-10 md:hidden" />
 
             {/* The Logo with Neon Red Glow */}
             <div className="relative flex items-center justify-center">
@@ -27,19 +34,30 @@ const NeonLogo = memo(function NeonLogo() {
 
                 {/* Main Logo */}
                 <div className="relative z-10 transition-transform duration-500 group-hover:scale-110 brightness-110 dark:brightness-125">
-                    <motion.img
-                        animate={{
-                            filter: [
-                                "drop-shadow(0 0 20px rgba(239,68,68,0.4))",
-                                "drop-shadow(0 0 40px rgba(239,68,68,0.8))",
-                                "drop-shadow(0 0 20px rgba(239,68,68,0.4))"
-                            ]
-                        }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                        src="/images/brands/reactrouter.svg"
-                        alt="React Router"
-                        className="h-40 w-40 sm:h-64 sm:w-64 object-contain"
-                    />
+                    {/* Pulsing glow only on Desktop */}
+                    <div className="hidden md:block">
+                        <motion.img
+                            animate={{
+                                filter: [
+                                    "drop-shadow(0 0 20px rgba(239,68,68,0.4))",
+                                    "drop-shadow(0 0 40px rgba(239,68,68,0.8))",
+                                    "drop-shadow(0 0 20px rgba(239,68,68,0.4))"
+                                ]
+                            }}
+                            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                            src="/images/brands/reactrouter.svg"
+                            alt="React Router"
+                            className="h-40 w-40 sm:h-64 sm:w-64 object-contain"
+                        />
+                    </div>
+                    {/* Static glow on Mobile */}
+                    <div className="md:hidden">
+                        <img
+                            src="/images/brands/reactrouter.svg"
+                            alt="React Router"
+                            className="h-40 w-40 object-contain drop-shadow-[0_0_20px_rgba(239,68,68,0.4)]"
+                        />
+                    </div>
                 </div>
             </div>
         </div>
@@ -52,7 +70,7 @@ export function DeveloperExperience() {
     return (
         <section id="developer-experience" className="relative w-full bg-white dark:bg-[#020202] py-20 lg:py-32 overflow-hidden border-t border-black/5 dark:border-white/5 transition-none">
             {/* Ambient Background - Reddish tint */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.05),transparent_60%)] pointer-events-none" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.05),transparent_60%)] pointer-events-none transition-none" />
 
             <motion.div
                 initial={{ opacity: 0, y: 40 }}

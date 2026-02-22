@@ -121,7 +121,11 @@ function DashboardVisual() {
                     <motion.span
                         className="w-1 h-1 rounded-full bg-emerald-500 dark:bg-emerald-400 inline-block"
                         animate={{ opacity: [1, 0.3, 1] }}
-                        transition={{ duration: 1.2, repeat: Infinity }}
+                        transition={{
+                            duration: 1.2,
+                            repeat: Infinity,
+                            repeatType: "reverse"
+                        }}
                     />
                     streaming
                 </span>
@@ -193,7 +197,7 @@ function MarketingVisual() {
             >
                 <div className="h-16 bg-gradient-to-br from-pink-500/10 via-purple-500/5 to-orange-500/10 flex items-center justify-center relative">
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/10 to-transparent" />
-                    <div className="w-7 h-7 rounded-lg bg-background/40 backdrop-blur-md flex items-center justify-center border border-white/10 shadow-sm z-10">
+                    <div className="w-7 h-7 rounded-lg bg-background/40 md:backdrop-blur-md flex items-center justify-center border border-white/10 shadow-sm z-10">
                         <span className="text-sm">✨</span>
                     </div>
                 </div>
@@ -275,7 +279,7 @@ export function UseCases() {
                             <div className="h-full flex flex-col">
                                 {/* Gradient glow */}
                                 <div className={cn(
-                                    "absolute inset-0 bg-gradient-to-br pointer-events-none opacity-40",
+                                    "absolute inset-0 bg-gradient-to-br pointer-events-none opacity-40 transition-none",
                                     uc.glow, "to-transparent"
                                 )} />
 
