@@ -145,7 +145,7 @@ export function BackendChoice() {
                             onMouseEnter={() => setHovered(opt.id)}
                             onMouseLeave={() => setHovered(null)}
                             className={cn(
-                                "relative flex flex-col rounded-xl border bg-card overflow-hidden transition-all duration-300",
+                                "relative flex flex-col rounded-xl border bg-card overflow-hidden transition-[ring] duration-300",
                                 opt.border,
                                 hovered === opt.id && `ring-1 ${opt.ring}`
                             )}

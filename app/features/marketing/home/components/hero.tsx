@@ -68,7 +68,7 @@ export function Hero() {
                         {STACK_PILLS.map((pill) => (
                             <div
                                 key={pill.label}
-                                className="group relative flex items-center justify-center w-20 h-20 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-all duration-500 hover:border-white/30 hover:bg-white/[0.08] hover:-translate-y-2 hover:shadow-[0_15px_30px_-10px_rgba(255,255,255,0.15)]"
+                                className="group relative flex items-center justify-center w-20 h-20 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-[transform,shadow,border-color] duration-500 hover:border-white/30 hover:bg-white/[0.08] hover:-translate-y-2 hover:shadow-[0_15px_30px_-10px_rgba(255,255,255,0.15)]"
                             >
                                 {/* Inner Glow Background */}
                                 <div className={cn(

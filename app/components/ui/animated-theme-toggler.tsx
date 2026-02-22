@@ -76,7 +76,7 @@ export const AnimatedThemeToggler = ({
           ],
         },
         {
-          duration: 800,
+          duration: 400,
           easing: "cubic-bezier(0.76, 0, 0.24, 1)",
           pseudoElement: "::view-transition-new(root)",
         }

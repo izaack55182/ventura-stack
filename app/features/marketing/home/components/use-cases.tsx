@@ -268,7 +268,7 @@ export function UseCases() {
                             transition={{ duration: 0.5, delay: i * 0.1 }}
                             className={cn(
                                 "group relative overflow-hidden rounded-2xl border border-border bg-card",
-                                "hover:shadow-md transition-all duration-300",
+                                "hover:shadow-md transition-[box-shadow] duration-300",
                                 uc.className
                             )}
                         >

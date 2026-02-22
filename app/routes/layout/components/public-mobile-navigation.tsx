@@ -59,12 +59,12 @@ export function MobileNavigation() {
                                     key={item.label}
                                     to={item.href}
                                     onClick={() => setOpen(false)}
-                                    className="flex items-center gap-4 px-4 py-4 rounded-2xl group transition-all duration-300 hover:bg-foreground/[0.03] active:scale-[0.98] border border-transparent hover:border-border/10"
+                                    className="flex items-center gap-4 px-4 py-4 rounded-2xl group hover:bg-foreground/[0.03] active:scale-[0.98] border border-transparent hover:border-border/10"
                                 >
-                                    <div className="size-10 rounded-xl bg-muted/50 flex items-center justify-center group-hover:bg-sky-500/10 group-hover:text-sky-400 transition-all duration-300">
+                                    <div className="size-10 rounded-xl bg-muted/50 flex items-center justify-center group-hover:bg-sky-500/10 group-hover:text-sky-400">
                                         <Icon name={item.icon} className="size-5 transition-transform duration-300 group-hover:scale-110" />
                                     </div>
-                                    <span className="font-bold text-lg tracking-tight group-hover:text-foreground transition-colors">{item.label}</span>
+                                    <span className="font-bold text-lg tracking-tight group-hover:text-foreground">{item.label}</span>
                                 </Link>
                             ))}
                         </div>
