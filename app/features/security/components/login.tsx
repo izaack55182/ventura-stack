@@ -14,9 +14,11 @@ export default function Login() {
 	return (
 		<div className="space-y-6">
 			<div className="space-y-2 text-center">
-				<h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
-				<p className="text-sm text-muted-foreground">
-					Enter your email to sign in to your account
+				<h1 className="text-3xl font-extrabold tracking-tight text-foreground">
+					Bienvenido
+				</h1>
+				<p className="text-sm text-muted-foreground/80">
+					Ingresa tus credenciales para acceder al stack
 				</p>
 			</div>
 
