@@ -12,7 +12,7 @@ export function getErrorMessage(error: unknown) {
 	) {
 		return error.message
 	}
-	// biome-ignore lint/suspicious/noConsole: <explanation>
+	// biome-ignore lint/suspicious/noConsole: Log errors to console for debugging
 	console.error('Unable to get error message for error', error)
 	return 'Unknown Error'
 }
@@ -66,4 +66,47 @@ export function combineHeaders(...headers: Array<ResponseInit['headers'] | null 
 		}
 	}
 	return combined
+}
+/**
+ * Helper utility to generate standardized SEO meta tags.
+ */
+export function getMeta({
+	title,
+	description,
+	origin,
+	image = '/social-preview.png',
+	noIndex = false,
+}: {
+	title?: string
+	description?: string
+	origin?: string
+	image?: string
+	noIndex?: boolean
+}) {
+	const siteName = 'Codenity Stack'
+	const fullTitle = title ? `${title} - ${siteName}` : siteName
+	const fullDescription =
+		description ??
+		'The most advanced full-stack web development framework built with React Router, Bun, and Hono.'
+	const imageUrl = image.startsWith('http') ? image : `${origin}${image}`
+
+	const meta = [
+		{ title: fullTitle },
+		{ name: 'description', content: fullDescription },
+		{ property: 'og:site_name', content: siteName },
+		{ property: 'og:title', content: fullTitle },
+		{ property: 'og:description', content: fullDescription },
+		{ property: 'og:image', content: imageUrl },
+		{ property: 'og:type', content: 'website' },
+		{ name: 'twitter:card', content: 'summary_large_image' },
+		{ name: 'twitter:title', content: fullTitle },
+		{ name: 'twitter:description', content: fullDescription },
+		{ name: 'twitter:image', content: imageUrl },
+	]
+
+	if (noIndex) {
+		meta.push({ name: 'robots', content: 'noindex, nofollow' })
+	}
+
+	return meta
 }

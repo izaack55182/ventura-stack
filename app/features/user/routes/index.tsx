@@ -3,10 +3,17 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/ui/icon'
-import { cn } from '@/lib/misc'
+import { cn, createDomain, getMeta } from '@/lib/misc'
+
+export async function loader({ request }: { request: Request }) {
+	const origin = createDomain(request)
+	return { origin }
+}
+
 export default function Users() {
 	return (
 		<div className="space-y-8 p-6 lg:p-8">
+			{/* ... Rest of your component */}
 			<div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
 				<div className="space-y-2">
 					<h1 className="text-4xl font-extrabold tracking-tight text-foreground lg:text-5xl">
@@ -128,10 +135,13 @@ export default function Users() {
 	)
 }
 
-export const meta: MetaFunction = () => {
-	return [
-		{ title: 'Usuarios - Codenity' },
-		{ name: 'description', content: 'Administración de usuarios en Codenity Stack.' },
-		{ name: 'robots', content: 'noindex, nofollow' },
-	]
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
+
+	return getMeta({
+		title: 'Usuarios',
+		description: 'Administración de usuarios en Codenity Stack.',
+		origin,
+		noIndex: true,
+	})
 }

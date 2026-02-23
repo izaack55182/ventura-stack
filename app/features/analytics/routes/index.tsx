@@ -2,11 +2,18 @@ import type { MetaFunction } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Icon, type IconName } from '@/components/ui/icon'
+import { createDomain, getMeta } from '@/lib/misc'
 import { cn } from '@/lib/utils'
+
+export async function loader({ request }: { request: Request }) {
+	const origin = createDomain(request)
+	return { origin }
+}
 
 export default function Analytics() {
 	return (
 		<div className="space-y-8 p-6 lg:p-8">
+			{/* ... Rest of your component */}
 			<div className="space-y-2">
 				<h1 className="text-4xl font-extrabold tracking-tight text-foreground lg:text-5xl">
 					Analytics
@@ -91,10 +98,13 @@ export default function Analytics() {
 	)
 }
 
-export const meta: MetaFunction = () => {
-	return [
-		{ title: 'Analytics - Codenity' },
-		{ name: 'description', content: 'Métricas y rendimiento en Codenity Stack.' },
-		{ name: 'robots', content: 'noindex, nofollow' },
-	]
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
+
+	return getMeta({
+		title: 'Analytics',
+		description: 'Métricas y rendimiento en Codenity Stack.',
+		origin,
+		noIndex: true,
+	})
 }

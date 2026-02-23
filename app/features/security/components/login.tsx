@@ -1,11 +1,20 @@
 import { Form, Link, type MetaFunction } from 'react-router'
+import { createDomain, getMeta } from '@/lib/misc'
 
-export const meta: MetaFunction = () => {
-	return [
-		{ title: 'Acceso - Codenity' },
-		{ name: 'description', content: 'Ingresa a tu cuenta de Codenity Stack.' },
-		{ name: 'robots', content: 'noindex, nofollow' },
-	]
+export async function loader({ request }: { request: Request }) {
+	const origin = createDomain(request)
+	return { origin }
+}
+
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
+
+	return getMeta({
+		title: 'Acceso',
+		description: 'Ingresa a tu cuenta de Codenity Stack.',
+		origin,
+		noIndex: true,
+	})
 }
 
 // The 'action' function is automatically picked up by the file-system router

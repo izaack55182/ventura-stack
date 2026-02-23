@@ -8,10 +8,12 @@ import {
 	ScrollRestoration,
 	useRouteLoaderData,
 } from 'react-router'
+// UTILS
 import { ClientHintCheck, getHints } from '@/lib/client-hints'
 import { type Theme, ThemeSchema } from '@/lib/theme'
 import { getTheme, setTheme } from '@/lib/theme.server'
-// Assets e imports de estilos
+import { createDomain, getMeta } from '@/lib/misc'
+// CORE
 import type { Route } from './+types/root'
 import fontStyleSheetUrl from './styles/font.css?url'
 import tailwindStyleSheetUrl from './styles/tailwind.css?url'
@@ -20,29 +22,11 @@ import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png?url'
 import faviconAssetUrl from '/favicons/favicon.png'
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
-	const theme = data?.theme ?? 'light'
-	return [
-		{ title: 'Codenity Stack' },
-		{
-			name: 'description',
-			content:
-				'The most advanced full-stack web development framework built with React Router, Bun, and Hono.',
-		},
-		{
-			name: 'keywords',
-			content: 'react, react-router, bun, hono, cloudflare, fullstack, precision-engineering',
-		},
-		{ name: 'author', content: 'Codenity Team' },
-		{ name: 'theme-color', content: theme === 'dark' ? '#09090b' : '#ffffff' },
-		// Open Graph
-		{ property: 'og:type', content: 'website' },
-		{ property: 'og:site_name', content: 'Codenity Stack' },
-		{ property: 'og:image', content: 'https://codenity-stack.pages.dev/social-preview.png' },
-		// Twitter
-		{ name: 'twitter:card', content: 'summary_large_image' },
-		{ name: 'twitter:site', content: '@codenity' },
-		{ name: 'twitter:image', content: 'https://codenity-stack.pages.dev/social-preview.png' },
-	]
+	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
+
+	return getMeta({
+		origin,
+	})
 }
 
 export const links: Route.LinksFunction = () => {
@@ -74,6 +58,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 	// If system, use hints. If no hints, default to light.
 	const theme = userSelectedTheme === 'system' ? (hints.theme ?? 'light') : userSelectedTheme
+	const origin = createDomain(request)
 
 	return {
 		requestInfo: {
@@ -81,6 +66,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 			userPrefs: { theme: userSelectedTheme },
 		},
 		theme,
+		origin,
 	}
 }
 

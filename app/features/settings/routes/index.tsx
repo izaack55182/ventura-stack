@@ -2,11 +2,17 @@ import type { MetaFunction } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Icon, type IconName } from '@/components/ui/icon'
-import { Separator } from '@/components/ui/separator'
+import { createDomain, getMeta } from '@/lib/misc'
+
+export async function loader({ request }: { request: Request }) {
+	const origin = createDomain(request)
+	return { origin }
+}
 
 export default function Settings() {
 	return (
 		<div className="space-y-8 p-6 lg:p-8">
+			{/* ... Rest of your component */}
 			<div className="space-y-2">
 				<h1 className="text-4xl font-extrabold tracking-tight text-foreground lg:text-5xl">
 					Configuración
@@ -92,10 +98,13 @@ export default function Settings() {
 	)
 }
 
-export const meta: MetaFunction = () => {
-	return [
-		{ title: 'Configuración - Codenity' },
-		{ name: 'description', content: 'Administra tus preferencias en Codenity Stack.' },
-		{ name: 'robots', content: 'noindex, nofollow' },
-	]
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
+
+	return getMeta({
+		title: 'Configuración',
+		description: 'Administra tus preferencias en Codenity Stack.',
+		origin,
+		noIndex: true,
+	})
 }
