@@ -1,3 +1,13 @@
+import type { MetaFunction } from 'react-router'
+
+export const meta: MetaFunction = () => {
+	return [
+		{ title: 'Contabilidad - Codenity' },
+		{ name: 'description', content: 'Gestión financiera en Codenity Stack.' },
+		{ name: 'robots', content: 'noindex, nofollow' },
+	]
+}
+
 export default function Accounting() {
 	return (
 		<div className="p-6">

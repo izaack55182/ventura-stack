@@ -1,4 +1,12 @@
-import { Form, Link } from 'react-router'
+import { Form, Link, type MetaFunction } from 'react-router'
+
+export const meta: MetaFunction = () => {
+	return [
+		{ title: 'Acceso - Codenity' },
+		{ name: 'description', content: 'Ingresa a tu cuenta de Codenity Stack.' },
+		{ name: 'robots', content: 'noindex, nofollow' },
+	]
+}
 
 // The 'action' function is automatically picked up by the file-system router
 export async function action({ request }: { request: Request }) {

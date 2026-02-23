@@ -1,3 +1,4 @@
+import type { MetaFunction } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -125,4 +126,12 @@ export default function Users() {
 			</Card>
 		</div>
 	)
+}
+
+export const meta: MetaFunction = () => {
+	return [
+		{ title: 'Usuarios - Codenity' },
+		{ name: 'description', content: 'Administración de usuarios en Codenity Stack.' },
+		{ name: 'robots', content: 'noindex, nofollow' },
+	]
 }

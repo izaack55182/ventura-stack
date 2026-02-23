@@ -1,6 +1,8 @@
+import type { MetaFunction } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Icon } from '@/components/ui/icon'
+import { Icon, type IconName } from '@/components/ui/icon'
+import { cn } from '@/lib/utils'
 
 export default function Analytics() {
 	return (
@@ -46,7 +48,7 @@ export default function Analytics() {
 							<CardTitle className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
 								{stat.label}
 							</CardTitle>
-							<Icon name={stat.icon as any} className={cn('size-4', stat.color)} />
+							<Icon name={stat.icon as IconName} className={cn('size-4', stat.color)} />
 						</CardHeader>
 						<CardContent>
 							<div className="text-2xl font-bold">{stat.value}</div>
@@ -89,6 +91,10 @@ export default function Analytics() {
 	)
 }
 
-function cn(...classes: any[]) {
-	return classes.filter(Boolean).join(' ')
+export const meta: MetaFunction = () => {
+	return [
+		{ title: 'Analytics - Codenity' },
+		{ name: 'description', content: 'Métricas y rendimiento en Codenity Stack.' },
+		{ name: 'robots', content: 'noindex, nofollow' },
+	]
 }

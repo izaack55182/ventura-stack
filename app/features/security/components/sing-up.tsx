@@ -1,4 +1,12 @@
-import { Link } from 'react-router'
+import { Link, type MetaFunction } from 'react-router'
+
+export const meta: MetaFunction = () => {
+	return [
+		{ title: 'Registro - Codenity' },
+		{ name: 'description', content: 'Crea tu cuenta en Codenity Stack.' },
+		{ name: 'robots', content: 'noindex, nofollow' },
+	]
+}
 
 export default function Register() {
 	return (

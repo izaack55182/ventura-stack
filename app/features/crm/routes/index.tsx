@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/badge'
+import type { MetaFunction } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/ui/icon'
@@ -84,4 +84,12 @@ export default function Customers() {
 			</Card>
 		</div>
 	)
+}
+
+export const meta: MetaFunction = () => {
+	return [
+		{ title: 'CRM - Codenity' },
+		{ name: 'description', content: 'Gestión de clientes en Codenity Stack.' },
+		{ name: 'robots', content: 'noindex, nofollow' },
+	]
 }

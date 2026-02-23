@@ -2,6 +2,7 @@ import {
 	isRouteErrorResponse,
 	Links,
 	Meta,
+	type MetaFunction,
 	Outlet,
 	Scripts,
 	ScrollRestoration,
@@ -11,24 +12,54 @@ import { ClientHintCheck, getHints } from '@/lib/client-hints'
 import { type Theme, ThemeSchema } from '@/lib/theme'
 import { getTheme, setTheme } from '@/lib/theme.server'
 // Assets e imports de estilos
-import faviconAssetUrl from '/favicons/favicon.ico?url'
 import type { Route } from './+types/root'
 import fontStyleSheetUrl from './styles/font.css?url'
 import tailwindStyleSheetUrl from './styles/tailwind.css?url'
+
+import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png?url'
+import faviconAssetUrl from '/favicons/favicon.png'
+
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+	const theme = data?.theme ?? 'light'
+	return [
+		{ title: 'Codenity Stack' },
+		{
+			name: 'description',
+			content:
+				'The most advanced full-stack web development framework built with React Router, Bun, and Hono.',
+		},
+		{
+			name: 'keywords',
+			content: 'react, react-router, bun, hono, cloudflare, fullstack, precision-engineering',
+		},
+		{ name: 'author', content: 'Codenity Team' },
+		{ name: 'theme-color', content: theme === 'dark' ? '#09090b' : '#ffffff' },
+		// Open Graph
+		{ property: 'og:type', content: 'website' },
+		{ property: 'og:site_name', content: 'Codenity Stack' },
+		// Twitter
+		{ name: 'twitter:card', content: 'summary_large_image' },
+		{ name: 'twitter:site', content: '@codenity' },
+	]
+}
 
 export const links: Route.LinksFunction = () => {
 	return [
 		{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
 		{ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' as const },
+
+		{ rel: 'icon', href: '/favicons/favicon.ico', sizes: '48x48' },
+		{ rel: 'icon', href: '/favicons/favicon.ico', sizes: '48x48' },
 		{
 			rel: 'preload',
 			href: '/fonts/jakarta/PlusJakartaText-Regular.otf',
 			as: 'font',
 			type: 'font/otf',
 			crossOrigin: 'anonymous' as const,
-		} as const,
-		{ rel: 'preload', as: 'image', href: faviconAssetUrl },
-		{ rel: 'icon', href: '/favicons/favicon.ico', sizes: '48x48' },
+		},
+
+		{ rel: 'apple-touch-icon', href: appleTouchIconAssetUrl },
+		{ rel: 'manifest', href: '/site.webmanifest', crossOrigin: 'use-credentials' } as const,
 		{ rel: 'icon', type: 'image/svg+xml', href: faviconAssetUrl },
 		{ rel: 'stylesheet', href: tailwindStyleSheetUrl },
 		{ rel: 'stylesheet', href: fontStyleSheetUrl },

@@ -13,7 +13,7 @@ export function Hero() {
 			<RetroGrid className="opacity-40 transition-none hidden md:block" />
 			<div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background z-[1] transition-none" />
 
-			<div className="relative z-10 flex flex-col items-center gap-6 max-w-6xl mx-auto">
+			<div className="relative z-10 flex flex-col items-center gap-6 lg:gap-8 max-w-7xl mx-auto">
 				{/* Version badge */}
 				<Badge
 					variant="secondary"
@@ -53,14 +53,14 @@ export function Hero() {
 				</div>
 
 				{/* Stack icons - Vibrant & Larger */}
-				<div className="flex flex-col items-center gap-6 mt-12">
+				<div className="flex flex-col items-center gap-6 lg:gap-12 mt-12 lg:mt-18">
 					<span
 						className="text-[22px] font-mono italic text-muted-foreground/60"
 						style={{ fontVariationSettings: '"CASL" 1, "CRSV" 1' }}
 					>
 						Creado con:
 					</span>
-					<div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 px-4 max-w-4xl">
+					<div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 lg:gap-16 px-4 max-w-5xl">
 						{STACK_PILLS.map((pill) => (
 							<div
 								key={pill.label}

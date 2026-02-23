@@ -1,8 +1,8 @@
+import type { MetaFunction } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Icon } from '@/components/ui/icon'
+import { Icon, type IconName } from '@/components/ui/icon'
 import { Separator } from '@/components/ui/separator'
-import { cn } from '@/lib/utils'
 
 export default function Settings() {
 	return (
@@ -28,14 +28,13 @@ export default function Settings() {
 						<Button
 							key={i}
 							variant={item.active ? 'secondary' : 'ghost'}
-							className={cn(
-								'w-full justify-start gap-3 h-10 px-3',
+							className={
 								item.active
-									? 'bg-primary/10 text-primary hover:bg-primary/15'
-									: 'text-muted-foreground'
-							)}
+									? 'w-full justify-start gap-3 h-10 px-3 bg-primary/10 text-primary hover:bg-primary/15'
+									: 'w-full justify-start gap-3 h-10 px-3 text-muted-foreground'
+							}
 						>
-							<Icon name={item.icon as any} className="size-4" />
+							<Icon name={item.icon as IconName} className="size-4" />
 							{item.label}
 						</Button>
 					))}
@@ -64,17 +63,17 @@ export default function Settings() {
 
 							<div className="grid gap-4 md:grid-cols-2">
 								<div className="space-y-2">
-									<label className="text-xs font-bold uppercase tracking-wider text-muted-foreground/70">
+									<div className="text-xs font-bold uppercase tracking-wider text-muted-foreground/70">
 										Nombre Completo
-									</label>
+									</div>
 									<div className="h-10 px-3 bg-muted/50 border border-border rounded-lg flex items-center text-sm font-medium">
 										Izaack
 									</div>
 								</div>
 								<div className="space-y-2">
-									<label className="text-xs font-bold uppercase tracking-wider text-muted-foreground/70">
+									<div className="text-xs font-bold uppercase tracking-wider text-muted-foreground/70">
 										Correo Electrónico
-									</label>
+									</div>
 									<div className="h-10 px-3 bg-muted/50 border border-border rounded-lg flex items-center text-sm font-medium">
 										izaack@codenity.com
 									</div>
@@ -91,4 +90,12 @@ export default function Settings() {
 			</div>
 		</div>
 	)
+}
+
+export const meta: MetaFunction = () => {
+	return [
+		{ title: 'Configuración - Codenity' },
+		{ name: 'description', content: 'Administra tus preferencias en Codenity Stack.' },
+		{ name: 'robots', content: 'noindex, nofollow' },
+	]
 }
