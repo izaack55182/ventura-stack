@@ -1,15 +1,11 @@
-import { Link } from "react-router";
+import { Link } from 'react-router'
 
 export default function Register() {
 	return (
 		<div className="space-y-6">
 			<div className="space-y-2 text-center">
-				<h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-					Crear cuenta
-				</h1>
-				<p className="text-sm text-muted-foreground/80">
-					Empieza a construir tu visión hoy mismo
-				</p>
+				<h1 className="text-3xl font-extrabold tracking-tight text-foreground">Crear cuenta</h1>
+				<p className="text-sm text-muted-foreground/80">Empieza a construir tu visión hoy mismo</p>
 			</div>
 
 			<form className="space-y-4">
@@ -49,14 +45,11 @@ export default function Register() {
 			</form>
 
 			<div className="text-center text-sm text-muted-foreground">
-				Already have an account?{" "}
-				<Link
-					to="/login"
-					className="underline underline-offset-4 hover:text-primary"
-				>
+				Already have an account?{' '}
+				<Link to="/login" className="underline underline-offset-4 hover:text-primary">
 					Sign in
 				</Link>
 			</div>
 		</div>
-	);
+	)
 }

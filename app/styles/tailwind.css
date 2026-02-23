@@ -356,3 +356,9 @@
 	background-position: 0 0;
 	background-repeat: no-repeat;
 }
+
+/* ── Global Suppression ── */
+.no-transitions * {
+	transition: none !important;
+	animation-duration: 0.01ms !important;
+}

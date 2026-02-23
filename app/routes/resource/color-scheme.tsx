@@ -1,14 +1,14 @@
 // CORE
-import { data, href, useFetchers } from 'react-router'
-import type { Route } from '@/rr/routes/resource/+types/color-scheme'
 
-// UTILS
-import { setTheme } from '@/lib/theme.server'
-import { ThemeSchema } from "@/lib/theme";
+import { parseWithZod } from '@conform-to/zod'
+import { data, href, useFetchers } from 'react-router'
+import { z } from 'zod'
 import { useHints } from '@/lib/client-hints'
 import { useRequestInfo } from '@/lib/request-info'
-import { parseWithZod } from '@conform-to/zod'
-import { z } from 'zod'
+import { ThemeSchema } from '@/lib/theme'
+// UTILS
+import { setTheme } from '@/lib/theme.server'
+import type { Route } from '@/rr/routes/resource/+types/color-scheme'
 
 export async function action({ request }: Route.ActionArgs) {
 	const formData = await request.formData()
@@ -30,7 +30,7 @@ export async function action({ request }: Route.ActionArgs) {
 	const { theme } = submission.value
 
 	return data(null, {
-		headers: { 'set-cookie': await setTheme(theme) }
+		headers: { 'set-cookie': await setTheme(theme) },
 	})
 }
 

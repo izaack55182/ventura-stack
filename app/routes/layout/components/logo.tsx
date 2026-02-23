@@ -1,13 +1,12 @@
 // CORE
-import { Link } from 'react-router'
 
 // UTILS
 import { cva } from 'class-variance-authority'
+import { Link } from 'react-router'
 import { cn } from '@/lib/misc'
-
+import type { Theme } from '@/lib/theme'
 // COMPONENTS
 import { useColorScheme } from '@/routes/resource/color-scheme'
-import { type Theme } from "@/lib/theme";
 
 type LogoProps = {
 	redirect?: string
@@ -38,11 +37,12 @@ export default function Logo({ redirect, className, variant, alt, theme }: LogoP
 		<Link to={redirect ? redirect : '/'}>
 			<img
 				decoding="sync"
-				className={cn(logoVariants({ variant }), "transition-none", className)}
+				className={cn(logoVariants({ variant }), 'transition-none', className)}
 				alt={alt ? alt : 'Codenity Logo'}
 				src={`/images/logo/codenity-${logoVariant}-${themeSuffix}.svg`}
+				width={variant === 'icon' ? 28 : 160}
+				height={variant === 'icon' ? 28 : 40}
 			/>
 		</Link>
 	)
 }
-

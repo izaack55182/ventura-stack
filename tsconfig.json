@@ -1,17 +1,8 @@
 {
 	"compilerOptions": {
 		// Environment setup & latest features
-		"lib": [
-			"ESNext",
-			"DOM",
-			"DOM.Iterable"
-		],
-		"types": [
-			"vite/client",
-			"@react-router/cloudflare",
-			"@types/react",
-			"@types/react-dom"
-		],
+		"lib": ["ESNext", "DOM", "DOM.Iterable"],
+		"types": ["vite/client", "@react-router/cloudflare", "@types/react", "@types/react-dom"],
 		"target": "ESNext",
 		"module": "Preserve",
 		"moduleDetection": "force",
@@ -33,20 +24,11 @@
 		"noUnusedParameters": false,
 		"noPropertyAccessFromIndexSignature": false,
 		"baseUrl": ".",
-		"rootDirs": [
-			".",
-			"./.react-router/types"
-		],
+		"rootDirs": [".", "./.react-router/types"],
 		"paths": {
-			"@/*": [
-				"./app/*"
-			],
-			"@/icon-name": [
-				"./app/components/ui/icons/types.ts"
-			],
-			"@/rr/*": [
-				"./.react-router/types/app/*"
-			]
+			"@/*": ["./app/*"],
+			"@/icon-name": ["./app/components/ui/icons/types.ts"],
+			"@/rr/*": ["./.react-router/types/app/*"]
 		}
 	},
 	"include": [
@@ -58,7 +40,5 @@
 		"**/.client/**/*",
 		".react-router/types/**/*"
 	],
-	"exclude": [
-		"functions"
-	]
+	"exclude": ["functions"]
 }

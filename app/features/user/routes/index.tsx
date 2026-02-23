@@ -1,8 +1,8 @@
-import { Icon } from "@/components/ui/icon";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { cn } from "@/lib/misc";
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Icon } from '@/components/ui/icon'
+import { cn } from '@/lib/misc'
 export default function Users() {
 	return (
 		<div className="space-y-8 p-6 lg:p-8">
@@ -50,9 +50,19 @@ export default function Users() {
 							</thead>
 							<tbody>
 								{[
-									{ name: "Izaack", email: "izaack@codenity.com", role: "Admin", status: "Active" },
-									{ name: "John Doe", email: "john@example.com", role: "Manager", status: "Active" },
-									{ name: "Sarah Smith", email: "sarah@example.com", role: "Member", status: "Inactive" },
+									{ name: 'Izaack', email: 'izaack@codenity.com', role: 'Admin', status: 'Active' },
+									{
+										name: 'John Doe',
+										email: 'john@example.com',
+										role: 'Manager',
+										status: 'Active',
+									},
+									{
+										name: 'Sarah Smith',
+										email: 'sarah@example.com',
+										role: 'Member',
+										status: 'Inactive',
+									},
 								].map((user, i) => (
 									<tr
 										key={i}
@@ -68,25 +78,40 @@ export default function Users() {
 										</td>
 										<td className="px-6 py-4 align-middle text-muted-foreground">{user.email}</td>
 										<td className="px-6 py-4 align-middle">
-											<Badge variant="outline" className="font-medium px-2 py-0 border-primary/20 text-primary bg-primary/5">
+											<Badge
+												variant="outline"
+												className="font-medium px-2 py-0 border-primary/20 text-primary bg-primary/5"
+											>
 												{user.role}
 											</Badge>
 										</td>
 										<td className="px-6 py-4 align-middle">
 											<div className="flex items-center gap-2">
-												<div className={cn(
-													"size-2 rounded-full",
-													user.status === "Active" ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" : "bg-muted-foreground/30"
-												)} />
+												<div
+													className={cn(
+														'size-2 rounded-full',
+														user.status === 'Active'
+															? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]'
+															: 'bg-muted-foreground/30'
+													)}
+												/>
 												<span className="text-xs font-medium">{user.status}</span>
 											</div>
 										</td>
 										<td className="px-6 py-4 align-middle text-right">
 											<div className="flex items-center justify-end gap-2">
-												<Button variant="ghost" size="icon" className="size-8 opacity-0 group-hover:opacity-100 transition-all text-muted-foreground hover:text-primary hover:bg-primary/10">
+												<Button
+													variant="ghost"
+													size="icon"
+													className="size-8 opacity-0 group-hover:opacity-100 transition-all text-muted-foreground hover:text-primary hover:bg-primary/10"
+												>
 													<Icon name="layout-dashboard" className="size-4" />
 												</Button>
-												<Button variant="ghost" size="icon" className="size-8 opacity-0 group-hover:opacity-100 transition-all text-muted-foreground hover:text-destructive hover:bg-destructive/10">
+												<Button
+													variant="ghost"
+													size="icon"
+													className="size-8 opacity-0 group-hover:opacity-100 transition-all text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+												>
 													<Icon name="x" className="size-4" />
 												</Button>
 											</div>
@@ -99,5 +124,5 @@ export default function Users() {
 				</CardContent>
 			</Card>
 		</div>
-	);
+	)
 }

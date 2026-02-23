@@ -1,22 +1,20 @@
-import { Form, Link } from "react-router";
+import { Form, Link } from 'react-router'
 
 // The 'action' function is automatically picked up by the file-system router
 export async function action({ request }: { request: Request }) {
-	const formData = await request.formData();
-	const data = Object.fromEntries(formData.entries());
-	console.log("Login form submitted with:", data);
+	const formData = await request.formData()
+	const data = Object.fromEntries(formData.entries())
+	console.log('Login form submitted with:', data)
 	// Here you would typically handle authentication, e.g., call an API
 	// For now, we'll just log the data.
-	return null;
+	return null
 }
 
 export default function Login() {
 	return (
 		<div className="space-y-6">
 			<div className="space-y-2 text-center">
-				<h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-					Bienvenido
-				</h1>
+				<h1 className="text-3xl font-extrabold tracking-tight text-foreground">Bienvenido</h1>
 				<p className="text-sm text-muted-foreground/80">
 					Ingresa tus credenciales para acceder al stack
 				</p>
@@ -69,14 +67,11 @@ export default function Login() {
 			</Form>
 
 			<div className="text-center text-sm text-muted-foreground">
-				Don&apos;t have an account?{" "}
-				<Link
-					to="/register"
-					className="underline underline-offset-4 hover:text-primary"
-				>
+				Don&apos;t have an account?{' '}
+				<Link to="/register" className="underline underline-offset-4 hover:text-primary">
 					Sign up
 				</Link>
 			</div>
 		</div>
-	);
+	)
 }

@@ -1,4 +1,4 @@
-import { type CacheControlValue, parse, format } from '@tusbar/cache-control'
+import { type CacheControlValue, format, parse } from '@tusbar/cache-control'
 import type { HeadersArgs } from 'react-router'
 /**
  * A utility for handling route headers, merging common use-case headers.

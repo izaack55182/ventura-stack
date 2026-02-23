@@ -1,5 +1,3 @@
 import { route } from '@react-router/dev/routes'
 
-export const crmRoutes = [
-    route('customers', 'features/crm/routes/index.tsx'),
-]
+export const crmRoutes = [route('customers', 'features/crm/routes/index.tsx')]
