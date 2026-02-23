@@ -181,10 +181,10 @@ export function Features() {
     const activeFeature = FEATURES[activeIndex];
 
     return (
-        <section id="features" className="w-full px-4 py-24 bg-background overflow-hidden">
+        <section id="features" className="w-full px-4 py-12 md:py-24 bg-background overflow-hidden">
             <div className="mx-auto max-w-7xl">
                 {/* Section header */}
-                <div className="mb-20 flex flex-col items-center gap-4 text-center">
+                <div className="mb-12 md:mb-20 flex flex-col items-center gap-4 text-center">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}

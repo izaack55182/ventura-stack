@@ -218,8 +218,8 @@ const VISUALS = [<MarketingVisual />, <SaaSVisual />, <EcommerceVisual />, <Dash
 
 export function UseCases() {
     return (
-        <section id="use-cases" className="w-full px-4 py-24 bg-background border-t border-border overflow-hidden">
-            <div className="mx-auto max-w-6xl flex flex-col gap-16">
+        <section id="use-cases" className="w-full px-4 py-12 md:py-24 bg-background border-t border-border overflow-hidden">
+            <div className="mx-auto max-w-6xl flex flex-col gap-12 md:gap-16">
 
                 {/* Header */}
                 <div className="grid md:grid-cols-2 gap-8 items-end">

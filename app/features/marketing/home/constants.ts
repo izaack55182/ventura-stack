@@ -1,21 +1,5 @@
-import { Icon } from "@/components/ui/icon";
 import type { IconName } from "@/components/ui/icons/types";
 
-export interface ServiceItem {
-    number: string;
-    title: string;
-    description: string;
-    icon: IconName;
-    iconImage?: string;
-    accent: string;
-    border: string;
-    glow: string;
-    dot: string;
-    tag: string;
-    tagStyle: string;
-    features: string[];
-    cta: string;
-}
 
 
 export const STACK_PILLS = [
@@ -61,7 +45,7 @@ export const FEATURES = [
     },
     {
         title: "PostgreSQL",
-        desc: "El estándar para datos relacionales Enterprise. Compatibilidad total para integraciones con Java Spring.",
+        desc: "El estándar para datos relacionales Enterprise. Compatibilidad total para integraciones con Spring Boot.",
         hoverColor: "#336791", // Postgres Blue
     },
     {
@@ -106,14 +90,24 @@ export const REQUEST_FLOW_STEPS = [
     { label: "Render Final", sub: "Página hidratada e interactiva", color: "bg-emerald-500/10 border-emerald-500/30", textColor: "text-emerald-400" },
 ];
 
-export const DX_ITEMS = [
-    { icon: <Icon name="zap" className="size-3.5 text-foreground" />, label: "HMR ultra-sónico" },
-    { icon: <Icon name="code" className="size-3.5 text-foreground" />, label: "Tipado E2E nativo" },
-    { icon: <Icon name="layers" className="size-3.5 text-foreground" />, label: "File-based Routing" },
-    { icon: <Icon name="git-branch" className="size-3.5 text-foreground" />, label: "Edge-ready CD/CI" },
+export type DXItem = {
+    icon: IconName;
+    label: string;
+};
+export const DX_ITEMS: DXItem[] = [
+    { icon: "zap", label: "HMR ultra-sónico" },
+    { icon: "code", label: "Tipado E2E nativo" },
+    { icon: "layers", label: "File-based Routing" },
+    { icon: "git-branch", label: "Edge-ready CD/CI" },
 ];
 
-export const MINI_METRICS = [
+export type MiniMetric = {
+    label: string;
+    value: string;
+    change: string;
+};
+
+export const MINI_METRICS: MiniMetric[] = [
     { label: "Req / seg", value: "142k", change: "+12%" },
     { label: "Latencia P99", value: "1.4ms", change: "-0.3ms" },
     { label: "Ubicaciones Edge", value: "310", change: "+5" },
@@ -224,30 +218,30 @@ export const BACKEND_OPTIONS = [
         dot: "bg-orange-400",
     },
     {
-        id: "java",
+        id: "spring",
         tag: "Robust & Solid",
-        name: "Java Spring",
-        logoSrc: "/images/brands/java.svg",
-        logoColor: "text-sky-500",
-        shadowColor: "rgba(14, 165, 233, 0.5)",
+        name: "Spring Boot",
+        logoSrc: "/images/brands/spring.svg",
+        logoColor: "text-emerald-500",
+        shadowColor: "rgba(16, 185, 129, 0.5)",
         tagline: "Ecosistema maduro.\nEscala Enterprise.",
         description:
-            "Integra servicios Java corporativos existentes como el núcleo de tu aplicación. Codenity Stack actúa como una capa de Edge ultra-rápida mientras Java maneja procesos de negocio complejos.",
+            "Integra la potencia de Spring Boot como el núcleo de tu aplicación. Codenity Stack actúa como una capa de Edge ultra-rápida mientras Spring maneja procesos de negocio complejos y persistencia robusta.",
         highlights: [
             "Spring Boot / Quarkus",
-            "Patrones Enterprise",
-            "Soporte LTS Industrial",
+            "Inyección de Dependencias",
+            "Soporte LTS Enterprise",
             "Seguridad de nivel Bancario",
             "Arquitectura Distribuida",
-            "Integración Legacy fluida",
+            "Integraciones Robustas",
         ],
         badge: "Enterprise",
-        badgeStyle: "bg-sky-500/10 text-sky-400 border-sky-500/20",
-        accent: "text-sky-400",
-        border: "border-sky-400/20",
-        ring: "ring-sky-400/30",
-        glow: "from-sky-500/5",
-        dot: "bg-sky-400",
+        badgeStyle: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+        accent: "text-emerald-400",
+        border: "border-emerald-400/20",
+        ring: "ring-emerald-400/30",
+        glow: "from-emerald-500/5",
+        dot: "bg-emerald-400",
     },
 ];
 
@@ -287,12 +281,12 @@ export const DATABASE_OPTIONS = [
         shadowColor: "rgba(51, 103, 145, 0.5)",
         tagline: "El estándar del mundo.\nFiabilidad total.",
         description:
-            "El motor relacional de código abierto más avanzado. Perfecto para modelos de datos complejos, sistemas transaccionales masivos y compatibilidad con Java/Spring.",
+            "El motor relacional de código abierto más avanzado. Perfecto para modelos de datos complejos, sistemas transaccionales masivos y compatibilidad con Spring Boot.",
         highlights: [
             "ACID Compliant",
             "Ecosistema masivo",
             "Extensiones (PostGIS)",
-            "Integración Java Spring",
+            "Integración Spring Boot",
             "Complex Queries",
             "Row Level Security",
         ],
@@ -306,6 +300,21 @@ export const DATABASE_OPTIONS = [
     },
 ];
 
+export type ServiceItem = {
+    number: string;
+    title: string;
+    description: string;
+    icon: string;
+    iconImage: string;
+    accent: string;
+    border: string;
+    glow: string;
+    dot: string;
+    tag: string;
+    tagStyle: string;
+    features: string[];
+    cta: string;
+};
 
 export const SERVICES: ServiceItem[] = [
     {

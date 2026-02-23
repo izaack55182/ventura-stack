@@ -2,16 +2,12 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RetroGrid } from "@/components/ui/retro-grid";
-import { cn } from "@/lib/utils";
 import { STACK_PILLS } from "../constants";
 import { useColorScheme } from "@/routes/resource/color-scheme";
 import { Icon } from "@/components/ui/icon";
-import { motion } from "motion/react";
 
 export function Hero() {
     const theme = useColorScheme();
-
-
     return (
         <section className="relative flex min-h-svh w-full flex-col items-center justify-center pb-6 px-4 text-center overflow-hidden">
 
@@ -19,7 +15,7 @@ export function Hero() {
             <RetroGrid className="opacity-40 transition-none hidden md:block" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background z-[1] transition-none" />
 
-            <div className="relative z-10 flex flex-col items-center gap-8 max-w-6xl mx-auto">
+            <div className="relative z-10 flex flex-col items-center gap-6 max-w-6xl mx-auto">
 
                 {/* Version badge */}
                 <Badge
@@ -32,14 +28,14 @@ export function Hero() {
                 </Badge>
 
                 {/* Headline */}
-                <h1 className="text-5xl md:text-7xl lg:text-[110px] font-black tracking-tighter leading-[0.9] text-foreground">
+                <h1 className="text-5xl md:text-6xl lg:text-[90px] font-black tracking-tighter leading-[0.9] text-foreground">
                     Crea <span className="text-sky-400">experiencias</span>
                     <br />
                     digitales de <span className="text-emerald-400">alto nivel.</span>
                 </h1>
 
                 {/* Subtext */}
-                <p className="max-w-3xl text-base md:text-xl text-muted-foreground leading-relaxed">
+                <p className="max-w-3xl text-base md:text-lg text-muted-foreground leading-relaxed">
                     Impulsado por el open-source <span className="text-foreground font-black tracking-tight underline decoration-sky-400/30 decoration-2 underline-offset-4">Codenity Stack</span>.
                     Potenciado por herramientas modernas para convertir tu visión en una realidad global e instantánea.
                 </p>

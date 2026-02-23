@@ -4,11 +4,12 @@ import {
     TypingAnimation,
     AnimatedSpan,
 } from "@/components/ui/terminal";
+import { Icon } from "@/components/ui/icon";
 import { DX_ITEMS } from "../constants";
 
 export function TerminalSection() {
     return (
-        <section id="terminal" className="w-full border-t border-border px-4 py-24">
+        <section id="terminal" className="w-full border-t border-border px-4 py-12 md:py-24">
             <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -16,7 +17,7 @@ export function TerminalSection() {
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="mx-auto max-w-6xl"
             >
-                <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                     {/* Terminal */}
                     <Terminal className="shadow-2xl order-last md:order-first bg-card">
                         <TypingAnimation className="text-muted-foreground">
@@ -86,7 +87,7 @@ export function TerminalSection() {
                         <div className="grid grid-cols-2 gap-3 mt-2">
                             {DX_ITEMS.map((item) => (
                                 <div key={item.label} className="flex items-center gap-2 text-xs text-muted-foreground">
-                                    <span className="text-emerald-400">{item.icon}</span>
+                                    <Icon name={item.icon} className="size-3.5 text-emerald-400" />
                                     {item.label}
                                 </div>
                             ))}

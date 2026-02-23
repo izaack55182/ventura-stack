@@ -109,8 +109,8 @@ export function DatabaseChoice() {
     const [hovered, setHovered] = useState<string | null>(null);
 
     return (
-        <section id="database" className="w-full border-t border-border px-4 py-24 bg-background/50">
-            <div className="mx-auto max-w-6xl flex flex-col gap-16">
+        <section id="database" className="w-full border-t border-border px-4 py-12 md:py-24 bg-background/50">
+            <div className="mx-auto max-w-6xl flex flex-col gap-12 md:gap-16">
 
                 {/* Header */}
                 <div className="flex flex-col gap-4 max-w-xl mx-auto text-center items-center">
@@ -187,12 +187,12 @@ export function DatabaseChoice() {
                                 </div>
 
                                 {/* Large Neon Logo (CSS Filter trick for coloring svgs if they are white/black, or just using styling) */}
-                                <div className="absolute top-10 right-2 md:right-10 pointer-events-none opacity-20 md:opacity-100">
+                                <div className="absolute top-10 right-2 md:right-10 pointer-events-none opacity-80 md:opacity-100">
                                     {/* Using a placeholder div if image fails, but presuming paths exist or will act as placeholders */}
                                     <img
                                         src={opt.logoSrc}
                                         alt={opt.name}
-                                        className="w-24 h-24 md:w-32 md:h-32 object-contain transition-all duration-500 dark:invert"
+                                        className="w-20 h-20 md:w-32 md:h-32 object-contain transition-all duration-500"
                                         style={{
                                             filter: `drop-shadow(0 0 15px ${opt.shadowColor})`
                                         }}

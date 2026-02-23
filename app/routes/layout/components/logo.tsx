@@ -37,8 +37,8 @@ export default function Logo({ redirect, className, variant, alt, theme }: LogoP
 	return (
 		<Link to={redirect ? redirect : '/'}>
 			<img
-				loading="lazy"
-				className={cn(logoVariants({ variant }), className)}
+				decoding="sync"
+				className={cn(logoVariants({ variant }), "transition-none", className)}
 				alt={alt ? alt : 'Codenity Logo'}
 				src={`/images/logo/codenity-${logoVariant}-${themeSuffix}.svg`}
 			/>

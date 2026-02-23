@@ -95,8 +95,8 @@ export function BackendChoice() {
     const [hovered, setHovered] = useState<string | null>(null);
 
     return (
-        <section id="backend" className="w-full border-t border-border px-4 py-24 bg-background">
-            <div className="mx-auto max-w-6xl flex flex-col gap-16">
+        <section id="backend" className="w-full border-t border-border px-4 py-12 md:py-24 bg-background">
+            <div className="mx-auto max-w-6xl flex flex-col gap-12 md:gap-16">
 
                 {/* Header */}
                 <div className="flex flex-col gap-4 max-w-xl">
@@ -129,7 +129,7 @@ export function BackendChoice() {
                         transition={{ duration: 0.5, delay: 0.15 }}
                     >
                         Elige el backend que mejor se adapte a tu equipo. Empieza ligero con Hono
-                        en el edge, o integra tus servicios de Java existentes para cargas de trabajo empresariales.
+                        en el edge, o integra tus servicios de Spring Boot existentes para cargas de trabajo empresariales.
                     </motion.p>
                 </div>
 
@@ -157,7 +157,7 @@ export function BackendChoice() {
                             <ShineBorder
                                 className="opacity-50 z-0"
                                 borderWidth={2}
-                                shineColor={opt.id === "hono" ? ["#F97316", "#FB923C"] : ["#0EA5E9", "#38BDF8"]}
+                                shineColor={opt.id === "hono" ? ["#F97316", "#FB923C"] : ["#10B981", "#34D399"]}
                             />
 
                             {/* Top: text */}
@@ -173,11 +173,11 @@ export function BackendChoice() {
                                 </div>
 
                                 {/* Large Neon Logo */}
-                                <div className="absolute top-10 right-2 md:right-10 pointer-events-none">
+                                <div className="absolute top-10 right-2 md:right-10 pointer-events-none opacity-80 md:opacity-100">
                                     <img
                                         src={opt.logoSrc}
                                         alt={opt.name}
-                                        className="w-32 h-32 object-contain transition-all duration-500 dark:invert"
+                                        className="w-24 h-24 md:w-32 md:h-32 object-contain transition-all duration-500"
                                         style={{
                                             filter: `drop-shadow(0 0 15px ${opt.shadowColor}) drop-shadow(0 0 30px ${opt.shadowColor})`
                                         }}

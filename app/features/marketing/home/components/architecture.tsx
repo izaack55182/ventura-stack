@@ -5,9 +5,9 @@ import { EdgeActivity } from "./edge-activity";
 
 export function Architecture() {
     return (
-        <section id="architecture" className="w-full border-t border-border bg-background px-4 py-32 overflow-hidden">
+        <section id="architecture" className="w-full border-t border-border bg-background px-4 py-12 md:py-32 overflow-hidden">
             <div className="mx-auto max-w-6xl">
-                <div className="grid md:grid-cols-2 gap-12 items-stretch min-h-[500px]">
+                <div className="grid md:grid-cols-2 gap-12 md:gap-12 items-stretch md:min-h-[500px]">
                     {/* Left: copy */}
                     <div className="flex flex-col gap-4 z-10">
                         <div className="space-y-3">

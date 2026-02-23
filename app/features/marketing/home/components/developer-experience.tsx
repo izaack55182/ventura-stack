@@ -68,7 +68,7 @@ const NeonLogo = memo(function NeonLogo() {
 
 export function DeveloperExperience() {
     return (
-        <section id="developer-experience" className="relative w-full bg-white dark:bg-[#020202] py-20 lg:py-32 overflow-hidden border-t border-black/5 dark:border-white/5 transition-none">
+        <section id="developer-experience" className="relative w-full bg-white dark:bg-[#020202] py-12 md:py-24 lg:py-32 overflow-hidden border-t border-black/5 dark:border-white/5 transition-none">
             {/* Ambient Background - Reddish tint */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.05),transparent_60%)] pointer-events-none transition-none" />
 

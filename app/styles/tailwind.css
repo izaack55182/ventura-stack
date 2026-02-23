@@ -100,6 +100,43 @@
 	}
 }
 
+@layer base {
+	:root {
+		--rise-height: 200px;
+	}
+}
+
+@keyframes float-light {
+	0% {
+		transform: translateY(0px);
+		opacity: 0;
+	}
+
+	8% {
+		opacity: 1;
+	}
+
+	25% {
+		transform: translateY(calc(var(--effective-rise) * -1));
+		opacity: 1;
+	}
+
+	75% {
+		transform: translateY(calc(var(--effective-rise) * -1));
+		opacity: 1;
+	}
+
+	90% {
+		transform: translateY(calc(var(--effective-rise) * -1));
+		opacity: 0;
+	}
+
+	100% {
+		transform: translateY(0px);
+		opacity: 0;
+	}
+}
+
 /* SHINE BORDER ANIMATION */
 @utility animate-shine {
 	animation: shine var(--duration) infinite linear;
