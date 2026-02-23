@@ -37,9 +37,11 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
 		// Open Graph
 		{ property: 'og:type', content: 'website' },
 		{ property: 'og:site_name', content: 'Codenity Stack' },
+		{ property: 'og:image', content: 'https://codenity-stack.pages.dev/social-preview.png' },
 		// Twitter
 		{ name: 'twitter:card', content: 'summary_large_image' },
 		{ name: 'twitter:site', content: '@codenity' },
+		{ name: 'twitter:image', content: 'https://codenity-stack.pages.dev/social-preview.png' },
 	]
 }
 

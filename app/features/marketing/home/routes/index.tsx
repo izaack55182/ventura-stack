@@ -25,7 +25,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
 		// Open Graph
 		{ property: 'og:title', content: title },
 		{ property: 'og:description', content: description },
-		{ property: 'og:url', content: 'https://codenity.stack' }, // Replace with real URL
+		{ property: 'og:url', content: 'https://codenity-stack.pages.dev/' }, // Replace with real URL
 		// Twitter
 		{ name: 'twitter:title', content: title },
 		{ name: 'twitter:description', content: description },
