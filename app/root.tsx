@@ -97,10 +97,15 @@ function Document({
 									var match = document.cookie.match(/(?:^|;\\s*)kb-color-scheme=([^;]+)/);
 									if (!match) return;
 									var val = decodeURIComponent(match[1]);
-									if (val === 'dark' || val === 'light') {
-										document.documentElement.classList.remove('light', 'dark');
-										document.documentElement.classList.add(val);
-									}
+									if (val !== 'dark' && val !== 'light') return;
+									var current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+									if (val === current) return;
+									document.documentElement.style.visibility = 'hidden';
+									document.documentElement.classList.remove('light', 'dark');
+									document.documentElement.classList.add(val);
+									requestAnimationFrame(function() {
+										document.documentElement.style.visibility = '';
+									});
 								} catch (e) {}
 							}
 							syncTheme();
