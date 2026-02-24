@@ -1,7 +1,6 @@
 import { NavLink } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/misc'
 import Logo from './logo'
 

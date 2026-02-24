@@ -1,25 +1,29 @@
-// app/components/color-scheme-switch.tsx
 import { useFetcher } from 'react-router'
+import { useColorScheme, useOptimisticColorScheme } from '@/routes/resource/color-scheme'
 import { AnimatedThemeToggler } from './ui/animated-theme-toggler'
 
-type ColorSchemeSwitchProps = {
-	preferredTheme: 'light' | 'dark'
-}
-
-export function ColorSchemeSwitch({ preferredTheme }: ColorSchemeSwitchProps) {
+export function ColorSchemeSwitch() {
 	const fetcher = useFetcher()
 
-	// Optimistic UI: si el fetcher está enviando, usamos ese valor instantáneamente
-	const optimisticTheme = fetcher.formData?.get('theme') as string | undefined
-	const currentTheme = optimisticTheme ?? preferredTheme
-	const isDark = currentTheme === 'dark'
+	const colorScheme = useColorScheme()
+	const optimisticMode = useOptimisticColorScheme()
 
-	const onToggle = (newIsDark: boolean) => {
+	const mode = optimisticMode ?? colorScheme
+	const isDark = mode === 'dark'
+
+	const handleToggle = (newIsDark: boolean) => {
 		fetcher.submit(
-			{ theme: newIsDark ? 'dark' : 'light' },
-			{ action: '/resource/color-scheme', method: 'POST' }
+			{ colorScheme: newIsDark ? 'dark' : 'light' },
+			{
+				action: '/r/color-scheme',
+				method: 'POST',
+			}
 		)
 	}
 
-	return <AnimatedThemeToggler isDark={isDark} onToggle={onToggle} />
+	return (
+		<div className="flex items-center justify-center">
+			<AnimatedThemeToggler isDark={isDark} onToggle={handleToggle} />
+		</div>
+	)
 }

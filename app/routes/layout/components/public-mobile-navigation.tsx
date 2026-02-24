@@ -3,13 +3,11 @@ import { Link } from 'react-router'
 import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { useColorScheme } from '@/routes/resource/color-scheme'
+import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '@/components/ui/sheet'
 
 import Logo from './logo'
 
 export function MobileNavigation() {
-	const theme = useColorScheme()
 	const [open, setOpen] = useState(false)
 
 	const menuItems = [
@@ -82,7 +80,7 @@ export function MobileNavigation() {
 								</span>
 								<span className="font-bold text-sm text-foreground/80">Apariencia</span>
 							</div>
-							<ColorSchemeSwitch preferredTheme={theme} />
+							<ColorSchemeSwitch />
 						</div>
 					</div>
 				</SheetContent>

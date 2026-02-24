@@ -1,78 +1,65 @@
-// CORE
-
-import { parseWithZod } from '@conform-to/zod'
+// app/routes/resource/color-scheme.tsx
 import { data, href, useFetchers } from 'react-router'
+import { parseWithZod } from '@conform-to/zod'
 import { z } from 'zod'
-import { useHints } from '@/lib/client-hints'
-import { useRequestInfo } from '@/lib/request-info'
-import { ThemeSchema } from '@/lib/theme'
-// UTILS
-import { setTheme } from '@/lib/theme.server'
-import type { Route } from '@/rr/routes/resource/+types/color-scheme'
 
+// IMPORTANTE: Importamos cada cosa de su archivo respectivo
+import { ThemeSchema } from '@/lib/theme'
+import { setColorScheme } from '@/lib/color-scheme.server'
+import { useHints } from '@/lib/client-hints'
+import { useRequestInfo } from '@/lib/request-info' // Asegurate de que esto exista en tu proyecto
+import type { Route } from './+types/color-scheme' // O la ruta que te genere tu rr typegen
+
+// 1. SOLUCIÓN AL ERROR DE GET: Un loader vacío
+export async function loader() {
+	return data(null, { status: 404 })
+}
+
+// 2. EL ACTION QUE GUARDA EL TEMA
 export async function action({ request }: Route.ActionArgs) {
 	const formData = await request.formData()
 	const submission = parseWithZod(formData, {
 		schema: z.object({
-			theme: ThemeSchema,
+			colorScheme: ThemeSchema, // Usamos el esquema neutral
 		}),
 	})
 
 	if (submission.status !== 'success') {
 		return data(
 			{ result: submission.reply() },
-			{
-				status: submission.status === 'error' ? 400 : 200,
-			}
+			{ status: submission.status === 'error' ? 400 : 200 }
 		)
 	}
 
-	const { theme } = submission.value
+	const { colorScheme } = submission.value
 
-	return data(null, {
-		headers: { 'set-cookie': await setTheme(theme) },
-	})
+	return data(null, { headers: { 'set-cookie': await setColorScheme(colorScheme) } })
 }
 
-/**
- * @returns the user's theme preference, or the client hint theme if the user
- * has not set a preference.
- */
+// 3. LOS HOOKS (Se mantienen igual)
+
 export function useColorScheme() {
 	const hints = useHints()
 	const requestInfo = useRequestInfo()
 	const optimisticMode = useOptimisticColorScheme()
 
 	if (optimisticMode) {
-		return optimisticMode
+		return optimisticMode === 'system' ? (hints?.theme ?? 'light') : optimisticMode
 	}
 
-	const themePreference = requestInfo.userPrefs.theme ?? 'system'
-
-	if (themePreference === 'system') {
-		return hints.theme ?? 'light'
-	}
-
-	return themePreference
+	return requestInfo?.userPrefs?.colorScheme ?? hints?.theme ?? 'light'
 }
 
-/**
- * If the user's changing their color scheme mode preference, this will return the
- * value it's being changed to.
- */
 export function useOptimisticColorScheme() {
 	const fetchers = useFetchers()
-	const themeFetcher = fetchers.find((f) => f.formAction === href('/resource/color-scheme'))
+	const themeFetcher = fetchers.find((f) => f.formAction === href('/r/color-scheme'))
 
 	if (themeFetcher?.formData) {
 		const submission = parseWithZod(themeFetcher.formData, {
-			schema: z.object({
-				theme: ThemeSchema,
-			}),
+			schema: z.object({ colorScheme: ThemeSchema }),
 		})
-
 		if (submission.status === 'success') {
-			return submission.value.theme
+			return submission.value.colorScheme
 		}
 	}
 }

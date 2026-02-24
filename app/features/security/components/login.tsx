@@ -21,9 +21,6 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
 export async function action({ request }: { request: Request }) {
 	const formData = await request.formData()
 	const data = Object.fromEntries(formData.entries())
-	console.log('Login form submitted with:', data)
-	// Here you would typically handle authentication, e.g., call an API
-	// For now, we'll just log the data.
 	return null
 }
 

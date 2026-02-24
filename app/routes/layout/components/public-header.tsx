@@ -1,4 +1,3 @@
-// app/layouts/public-header.tsx
 import { Link } from 'react-router'
 import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
 import { buttonVariants } from '@/components/ui/button'
@@ -7,17 +6,10 @@ import { Icon } from '@/components/ui/icon'
 import { Separator } from '@/components/ui/separator'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/misc'
-import { useColorScheme } from '@/routes/resource/color-scheme'
 import Logo from './logo'
 import { MobileNavigation } from './public-mobile-navigation'
 
 export function Header() {
-	const theme = useColorScheme()
-	const logoSrc =
-		theme === 'dark'
-			? '/images/logo/codenity-long-dark.svg'
-			: '/images/logo/codenity-long-light.svg'
-
 	return (
 		<header className="fixed top-0 w-full z-50 pointer-events-none">
 			{/* --- DESKTOP DOCK --- */}
@@ -156,17 +148,18 @@ export function Header() {
 							<DockIcon>
 								<Tooltip>
 									<TooltipTrigger asChild>
-										<div
+										<Link
+											to="/login"
 											className={cn(
 												buttonVariants({ variant: 'ghost', size: 'icon' }),
-												'rounded-full size-10 opacity-50 cursor-not-allowed'
+												'rounded-full size-10'
 											)}
 										>
-											<Icon name="layout-dashboard" size="md" className="text-muted-foreground" />
-										</div>
+											<Icon name="layout-dashboard" size="md" className="text-foreground" />
+										</Link>
 									</TooltipTrigger>
 									<TooltipContent side="bottom">
-										<p>Próximamente</p>
+										<p>Dashboard</p>
 									</TooltipContent>
 								</Tooltip>
 							</DockIcon>
@@ -178,7 +171,7 @@ export function Header() {
 								<Tooltip>
 									<TooltipTrigger asChild>
 										<div className="size-full flex items-center justify-center">
-											<ColorSchemeSwitch preferredTheme={theme} />
+											<ColorSchemeSwitch />
 										</div>
 									</TooltipTrigger>
 									<TooltipContent side="bottom">

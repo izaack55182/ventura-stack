@@ -1,5 +1,4 @@
 import {
-	isRouteErrorResponse,
 	Links,
 	Meta,
 	type MetaFunction,
@@ -7,34 +6,41 @@ import {
 	Scripts,
 	ScrollRestoration,
 	useRouteLoaderData,
+	data, // <-- AÑADIDO: Importante para el loader en v7
 } from 'react-router'
+
 // UTILS
 import { ClientHintCheck, getHints } from '@/lib/client-hints'
-import { type Theme, ThemeSchema } from '@/lib/theme'
-import { getTheme, setTheme } from '@/lib/theme.server'
+// ❌ IMPORTANTE: Eliminé ThemeSchema y setColorScheme de aquí porque ya no van en Root.
+import { type Theme } from '@/lib/theme'
+import { getColorScheme } from '@/lib/color-scheme.server'
 import { createDomain, getMeta } from '@/lib/misc'
+
+// COMPONENTS
+import { EpicProgress } from './components/epic-progress'
+import { GeneralErrorBoundary } from './components/error-boundary'
+import { href as iconsHref } from './components/ui/icon'
+
+// ROUTES
+import { useColorScheme } from './routes/resource/color-scheme'
+
 // CORE
 import type { Route } from './+types/root'
 import fontStyleSheetUrl from './styles/font.css?url'
 import tailwindStyleSheetUrl from './styles/tailwind.css?url'
-
 import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png?url'
 import faviconAssetUrl from '/favicons/favicon.png'
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
 	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
-
-	return getMeta({
-		origin,
-	})
+	return getMeta({ origin })
 }
 
 export const links: Route.LinksFunction = () => {
 	return [
+		{ rel: 'preload', href: iconsHref, as: 'image' },
 		{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
 		{ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' as const },
-
-		{ rel: 'icon', href: '/favicons/favicon.ico', sizes: '48x48' },
 		{ rel: 'icon', href: '/favicons/favicon.ico', sizes: '48x48' },
 		{
 			rel: 'preload',
@@ -43,7 +49,6 @@ export const links: Route.LinksFunction = () => {
 			type: 'font/otf',
 			crossOrigin: 'anonymous' as const,
 		},
-
 		{ rel: 'apple-touch-icon', href: appleTouchIconAssetUrl },
 		{ rel: 'manifest', href: '/site.webmanifest', crossOrigin: 'use-credentials' } as const,
 		{ rel: 'icon', type: 'image/svg+xml', href: faviconAssetUrl },
@@ -54,54 +59,92 @@ export const links: Route.LinksFunction = () => {
 
 export async function loader({ request }: Route.LoaderArgs) {
 	const hints = getHints(request)
-	const userSelectedTheme = await getTheme(request)
+	const userSelectedTheme = await getColorScheme(request)
 
 	// If system, use hints. If no hints, default to light.
 	const theme = userSelectedTheme === 'system' ? (hints.theme ?? 'light') : userSelectedTheme
 	const origin = createDomain(request)
 
-	return {
+	// ✅ CORREGIDO: Se debe retornar dentro de data()
+	return data({
 		requestInfo: {
 			hints,
-			userPrefs: { theme: userSelectedTheme },
+			userPrefs: { colorScheme: theme }, // Pasamos localmente el tema ya decidido
 		},
 		theme,
 		origin,
-	}
+		ENV: {
+			ALLOW_INDEXING:
+				(typeof process !== 'undefined' ? process.env.ALLOW_INDEXING : undefined) || 'true',
+		},
+	})
 }
 
-export async function action({ request }: Route.ActionArgs) {
-	const formData = await request.formData()
-	const result = ThemeSchema.safeParse(formData.get('theme'))
+// ❌ ATENCIÓN: BORRÉ LA FUNCIÓN [action](cci:1://file:///c:/Users/Ing.Izaack/Desktop/tedi-stack/app/routes/resource/color-scheme.tsx:18:0-42:1) DE AQUÍ.
+// Esa función SOLO debe existir en el archivo [app/routes/resource/color-scheme.tsx](cci:7://file:///c:/Users/Ing.Izaack/Desktop/tedi-stack/app/routes/resource/color-scheme.tsx:0:0-0:0)
+// porque ahí es hacia dónde apunta el `<fetcher.Form action="/r/color-scheme">`
 
-	if (!result.success) {
-		return new Response(JSON.stringify({ error: 'Invalid theme' }), { status: 400 })
-	}
-
-	const theme = result.data as Theme
-	const headers = new Headers()
-	headers.append('Set-Cookie', await setTheme(theme))
-
-	return new Response(null, { headers })
-}
-
-export function Layout({ children }: { children: React.ReactNode }) {
-	// Obtenemos los datos del loader de manera segura
-	const data = useRouteLoaderData('root') as Route.ComponentProps['loaderData'] | undefined
-	const theme = data?.theme ?? 'light'
+/**
+ * Wrapper for the entire HTML document.
+ */
+function Document({
+	children,
+	nonce,
+	colorScheme,
+	env = {},
+	allowIndexing = true,
+}: {
+	children: React.ReactNode
+	nonce?: string
+	colorScheme?: Theme | string
+	env?: Record<string, string | undefined>
+	allowIndexing?: boolean
+}) {
+	const localTheme = useColorScheme()
+	const resolvedColorScheme = colorScheme ?? localTheme
 
 	return (
-		<html lang="en" className={theme}>
+		<html lang="es" className={resolvedColorScheme} suppressHydrationWarning={true}>
 			<head>
+				<ClientHintCheck nonce={nonce} />
+				<script
+					nonce={nonce}
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: Pre-hydration theme sync
+					dangerouslySetInnerHTML={{
+						__html: `
+						(function() {
+							try {
+								var match = document.cookie.match(/(?:^|;\\s*)kb-color-scheme=([^;]*)/g);
+								if (!match) return;
+								var combined = match.map(function(m){ return decodeURIComponent(m.split('=')[1] || '') }).join(' ');
+								var theme = null;
+								if (combined.includes('ImRhcmsi') || combined.includes('dark')) theme = 'dark';
+								else if (combined.includes('ImxpZ2h0Ig') || combined.includes('light')) theme = 'light';
+								
+								if (theme) {
+									document.documentElement.classList.remove('light', 'dark');
+									document.documentElement.classList.add(theme);
+								}
+							} catch (e) {}
+						})();
+						`,
+					}}
+				/>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<Meta />
+				{allowIndexing ? null : <meta name="robots" content="noindex, nofollow" />}
 				<Links />
-				{/* REEMPLAZO: El script manual desaparece y entra el de Epic Stack */}
-				<ClientHintCheck />
 			</head>
 			<body className="bg-background text-foreground">
 				{children}
+				<script
+					nonce={nonce}
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
+					dangerouslySetInnerHTML={{
+						__html: `window.ENV = ${JSON.stringify(env)}`,
+					}}
+				/>
 				<ScrollRestoration />
 				<Scripts />
 			</body>
@@ -109,35 +152,43 @@ export function Layout({ children }: { children: React.ReactNode }) {
 	)
 }
 
-export default function App() {
-	return <Outlet />
-}
+export default function App({ loaderData }: Route.ComponentProps) {
+	let { ENV, requestInfo } = loaderData || {}
 
-// ... Mantén tu ErrorBoundary igual
+	// Fallback to route loader data if loaderData is missing
+	const routeData = useRouteLoaderData('root') as Route.ComponentProps['loaderData']
+	if (!ENV && routeData?.ENV) ENV = routeData.ENV
+	if (!requestInfo && routeData?.requestInfo) requestInfo = routeData.requestInfo
 
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-	let message = 'Oops!'
-	let details = 'An unexpected error occurred.'
-	let stack: string | undefined
-
-	if (isRouteErrorResponse(error)) {
-		message = error.status === 404 ? '404' : 'Error'
-		details =
-			error.status === 404 ? 'The requested page could not be found.' : error.statusText || details
-	} else if (import.meta.env.DEV && error && error instanceof Error) {
-		details = error.message
-		stack = error.stack
-	}
+	const colorScheme = useColorScheme()
+	const allowIndexing = ENV?.ALLOW_INDEXING !== 'false'
+	const nonce = undefined
 
 	return (
-		<main className="pt-16 p-4 container mx-auto">
-			<h1>{message}</h1>
-			<p>{details}</p>
-			{stack && (
-				<pre className="w-full p-4 overflow-x-auto">
-					<code>{stack}</code>
-				</pre>
-			)}
-		</main>
+		<Document nonce={nonce} env={ENV} colorScheme={colorScheme} allowIndexing={allowIndexing}>
+			<Outlet />
+			<EpicProgress />
+		</Document>
+	)
+}
+
+export function Layout({ children }: { children: React.ReactNode }) {
+	return children
+}
+
+export function ErrorBoundary() {
+	return (
+		<Document>
+			<GeneralErrorBoundary
+				statusHandlers={{
+					404: () => (
+						<div className="flex flex-col items-center gap-4">
+							<h1 className="text-9xl font-black text-primary/20">404</h1>
+							<p className="text-xl font-medium">Página no encontrada</p>
+						</div>
+					),
+				}}
+			/>
+		</Document>
 	)
 }

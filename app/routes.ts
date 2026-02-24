@@ -33,7 +33,9 @@ export default [
 	]),
 
 	// 4. RESOURCE ROUTES
-	route('resource/color-scheme', 'routes/resource/color-scheme.tsx'),
+	...prefix('r', [
+		route('color-scheme', 'routes/resource/color-scheme.tsx'),
+	]),
 
 	// 5. SYSTEM / ERRORS
 	route('404', 'routes/404.tsx'),

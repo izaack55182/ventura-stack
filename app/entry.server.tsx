@@ -1,7 +1,9 @@
 import { isbot } from 'isbot'
-import { renderToReadableStream } from 'react-dom/server'
+import { renderToReadableStream } from 'react-dom/server' /* O react-dom/server.bun dependiendo de tu runtime */
 import type { AppLoadContext, EntryContext } from 'react-router'
 import { ServerRouter } from 'react-router'
+
+const MODE = process.env.NODE_ENV ?? 'development'
 
 export default async function handleRequest(
 	request: Request,
@@ -10,26 +12,46 @@ export default async function handleRequest(
 	routerContext: EntryContext,
 	loadContext: AppLoadContext
 ) {
-	const body = await renderToReadableStream(
+	const userAgent = request.headers.get('user-agent')
+	const isBot = isbot(userAgent || '')
+
+	// Opcional de Epic Stack: Puedes inyectar Profiling en producción para depurar rendimiento
+	if (MODE === 'production') {
+		responseHeaders.append('Document-Policy', 'js-profiling')
+	}
+
+	let didError = false
+
+	const stream = await renderToReadableStream(
 		<ServerRouter context={routerContext} url={request.url} />,
 		{
 			signal: request.signal,
 			onError(error: unknown) {
 				// Log streaming rendering errors from inside the shell
 				console.error(error)
-				responseStatusCode = 500
+				didError = true
 			},
 		}
 	)
 
-	if (isbot(request.headers.get('user-agent') || '')) {
-		await body.allReady
+	// Para bots (SEO) o modo SPA, espera a que todo el contenido esté listo antes de enviar
+	if (isBot) {
+		await stream.allReady
+	} else {
+		// Para usuarios reales, empezamos a mandar fragmentos del HTML de inmediato (Streaming)
+		// Esto hace que la página cargue muchísimo más rápido
+		responseHeaders.set('Transfer-Encoding', 'chunked')
 	}
 
-	responseHeaders.set('Content-Type', 'text/html')
-	responseHeaders.set('Cache-Control', 'public, max-age=3600, s-maxage=3600')
-	return new Response(body, {
+	responseHeaders.set('Content-Type', 'text/html; charset=utf-8')
+
+	// ❌ NUNCA forzamos Cache-Control en el HTML maestro como lo hacías antes
+	// ✅ Si quieres caché a nivel de CDN que no rompa el tema, TEDI/Epic hacen esto:
+	// responseHeaders.set('Cache-Control', 's-maxage=1, stale-while-revalidate=59')
+	// responseHeaders.append('Vary', 'Cookie')
+
+	return new Response(stream, {
 		headers: responseHeaders,
-		status: responseStatusCode,
+		status: didError ? 500 : responseStatusCode,
 	})
 }
