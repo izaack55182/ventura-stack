@@ -18,9 +18,10 @@ const envSchema = z.object({
 type ServerEnv = z.infer<typeof envSchema>
 let env: ServerEnv
 
-export function initEnv() {
-	// biome-ignore lint/nursery/noProcessEnv: This should be the only place to use process.env directly
-	const parsed = envSchema.safeParse(process.env)
+export function initEnv(runtimeEnv?: unknown) {
+	// biome-ignore lint/nursery/noProcessEnv: This is the only place to use process.env directly
+	const source = runtimeEnv || (typeof process !== 'undefined' ? process.env : {})
+	const parsed = envSchema.safeParse(source)
 
 	if (parsed.success === false) {
 		// biome-ignore lint/suspicious/noConsole: We want this to be logged

@@ -1,10 +1,8 @@
 import { getServerEnv } from '@/lib/env.server'
 
-const env = getServerEnv()
+const getMode = () => getServerEnv().NODE_ENV ?? 'development'
+const getAllowIndexing = () => getServerEnv().ALLOW_INDEXING !== 'false'
+const getIsDev = () => getMode() === 'development'
+const getIsProd = () => getMode() === 'production'
 
-const MODE = env.NODE_ENV ?? 'development'
-const ALLOW_INDEXING = env.ALLOW_INDEXING !== 'false'
-const IS_DEV = MODE === 'development'
-const IS_PROD = MODE === 'production'
-
-export { IS_PROD, IS_DEV, ALLOW_INDEXING }
+export { getIsProd as IS_PROD, getIsDev as IS_DEV, getAllowIndexing as ALLOW_INDEXING }

@@ -40,6 +40,17 @@ app.use('*', rateLimitMiddleware)
 
 app.use('*', poweredBy({ serverName: 'CODENITY' }))
 
+// No indexing if configured
+if (!ALLOW_INDEXING()) {
+	app.use(
+		'*',
+		createMiddleware(async (c, next) => {
+			c.header('X-Robots-Tag', 'noindex, nofollow')
+			await next()
+		})
+	)
+}
+
 // Export load context for adapter
 export { getLoadContext }
 export default app

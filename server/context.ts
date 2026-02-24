@@ -1,9 +1,9 @@
 import { type Context } from 'hono'
-import { getClientEnv, getServerEnv } from '../app/lib/env.server'
+import { getClientEnv, getServerEnv, initEnv } from '../app/lib/env.server'
 
 export const getLoadContext = async (c: Context) => {
-	// get the server environment
-	const env = getServerEnv()
+	// initialize the server environment with Cloudflare env
+	const env = initEnv(c.env)
 
 	return {
 		isProductionDeployment: env.APP_ENV === 'production',
