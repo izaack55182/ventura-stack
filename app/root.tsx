@@ -87,25 +87,32 @@ function Document({
 	return (
 		<html lang="es" className={colorScheme} suppressHydrationWarning={true}>
 			<head>
-				<ClientHintCheck nonce={nonce} />
 				<script
 					nonce={nonce}
 					dangerouslySetInnerHTML={{
 						__html: `
 						(function() {
-							try {
-								var match = document.cookie.match(/(?:^|;\\s*)kb-color-scheme=([^;]+)/);
-								if (!match) return;
-								var val = decodeURIComponent(match[1]);
-								if (val === 'dark' || val === 'light') {
-									document.documentElement.classList.remove('light', 'dark');
-									document.documentElement.classList.add(val);
-								}
-							} catch (e) {}
+							function syncTheme() {
+								try {
+									var match = document.cookie.match(/(?:^|;\\s*)kb-color-scheme=([^;]+)/);
+									if (!match) return;
+									var val = decodeURIComponent(match[1]);
+									if (val === 'dark' || val === 'light') {
+										document.documentElement.classList.remove('light', 'dark');
+										document.documentElement.classList.add(val);
+									}
+								} catch (e) {}
+							}
+							syncTheme();
+							window.addEventListener('pageshow', syncTheme);
+							document.addEventListener('visibilitychange', function() {
+								if (!document.hidden) syncTheme();
+							});
 						})();
 						`,
 					}}
 				/>
+				<ClientHintCheck nonce={nonce} />
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<Meta />
