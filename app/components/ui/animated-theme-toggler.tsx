@@ -46,6 +46,12 @@ export const AnimatedThemeToggler = ({
 			document.documentElement.classList.add('no-transitions')
 
 			const transition = document.startViewTransition(() => {
+				// Cambio directo del DOM para que startViewTransition capture
+				// la diferencia visual y pueda animar. Sin esto no hay animación.
+				document.documentElement.classList.remove('dark', 'light')
+				document.documentElement.classList.add(newIsDark ? 'dark' : 'light')
+
+				// Persistir el cambio vía fetcher + cookie
 				flushSync(() => {
 					onToggle(newIsDark)
 				})
