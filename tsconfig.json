@@ -9,6 +9,7 @@
 		".react-router/types/**/*"
 	],
 	"exclude": [
+		"functions",
 		"@epic-web/config/typescript"
 	],
 	"compilerOptions": {
