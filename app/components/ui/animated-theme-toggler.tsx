@@ -18,6 +18,8 @@ export const AnimatedThemeToggler = ({
 	const buttonRef = useRef<HTMLButtonElement>(null)
 	const isTransitioning = useRef(false)
 
+	console.log('[TOGGLER RENDER] isDark:', isDark, '| html class:', typeof document !== 'undefined' ? document.documentElement.className : 'SSR')
+
 	useEffect(() => {
 		if (typeof document !== 'undefined' && 'startViewTransition' in document) {
 			document.documentElement.style.viewTransitionName = 'root'
@@ -25,38 +27,50 @@ export const AnimatedThemeToggler = ({
 	}, [])
 
 	const toggleTheme = useCallback(async () => {
-		if (isTransitioning.current) return
+		console.log('[TOGGLER CLICK] isDark:', isDark, '| isTransitioning:', isTransitioning.current, '| html class:', document.documentElement.className)
+
+		if (isTransitioning.current) {
+			console.log('[TOGGLER CLICK] BLOCKED — already transitioning')
+			return
+		}
 
 		const newIsDark = !isDark
+		const newTheme = newIsDark ? 'dark' : 'light'
+		console.log('[TOGGLER CLICK] newIsDark:', newIsDark, '| newTheme:', newTheme)
 
+		// Si no hay soporte para View Transitions o reduced motion, toggle simple
 		if (
 			!buttonRef.current ||
 			!document.startViewTransition ||
 			window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		) {
+			console.log('[TOGGLER] No View Transitions — doing simple toggle')
+			document.documentElement.classList.remove('dark', 'light')
+			document.documentElement.classList.add(newTheme)
 			onToggle(newIsDark)
 			return
 		}
 
 		isTransitioning.current = true
+		console.log('[TOGGLER] Starting View Transition...')
 
 		try {
-			// Suppress all transitions while capturing the state
 			document.documentElement.classList.add('no-transitions')
 
 			const transition = document.startViewTransition(() => {
-				// We manually toggle the class on the HTML element so the browser
-				// can capture the "new state" screenshot for the animation.
-				// IMPORTANT: our system uses BOTH 'dark' AND 'light' classes on <html>
+				console.log('[TOGGLER VT] Inside startViewTransition callback — updating DOM')
 				document.documentElement.classList.remove('dark', 'light')
-				document.documentElement.classList.add(newIsDark ? 'dark' : 'light')
+				document.documentElement.classList.add(newTheme)
 
 				flushSync(() => {
+					console.log('[TOGGLER VT] flushSync — calling onToggle(' + newIsDark + ')')
 					onToggle(newIsDark)
 				})
+				console.log('[TOGGLER VT] After flushSync — html class:', document.documentElement.className)
 			})
 
 			await transition.ready
+			console.log('[TOGGLER VT] transition.ready')
 
 			const { top, left, width, height } = buttonRef.current.getBoundingClientRect()
 			const x = left + width / 2
@@ -77,11 +91,16 @@ export const AnimatedThemeToggler = ({
 			)
 
 			await transition.finished
-		} catch {
+			console.log('[TOGGLER VT] transition.finished — html class:', document.documentElement.className)
+		} catch (err) {
+			console.error('[TOGGLER VT] ERROR:', err)
+			document.documentElement.classList.remove('dark', 'light')
+			document.documentElement.classList.add(newTheme)
 			onToggle(newIsDark)
 		} finally {
 			document.documentElement.classList.remove('no-transitions')
 			isTransitioning.current = false
+			console.log('[TOGGLER] DONE — isTransitioning reset to false, html class:', document.documentElement.className)
 		}
 	}, [isDark, onToggle])
 

@@ -1,31 +1,20 @@
 // app/lib/color-scheme.server.ts
-// Enfoque Epic Stack: cookie simple sin firma, sin dependencia de secretos
 import * as cookie from 'cookie'
-import { ThemeSchema } from './theme'
+import { ThemeSchema, type Theme } from './theme'
 
 const COOKIE_NAME = 'kb-color-scheme'
 
-// Convierte el tipo Theme de Zod a los valores válidos
-type ColorScheme = 'light' | 'dark' | 'system'
-
-export function getColorScheme(request: Request): ColorScheme {
+export function getColorScheme(request: Request): Theme {
 	const cookieHeader = request.headers.get('Cookie')
-	if (!cookieHeader) return 'system'
+	if (!cookieHeader) return 'light'
 
 	const parsed = cookie.parse(cookieHeader)[COOKIE_NAME]
 	const result = ThemeSchema.safeParse(parsed)
 
-	return result.success ? result.data : 'system'
+	return result.success ? result.data : 'light'
 }
 
-export function setColorScheme(colorScheme: ColorScheme) {
-	if (colorScheme === 'system') {
-		// Borra la cookie
-		return cookie.serialize(COOKIE_NAME, '', {
-			path: '/',
-			maxAge: -1,
-		})
-	}
+export function setColorScheme(colorScheme: Theme): string {
 	return cookie.serialize(COOKIE_NAME, colorScheme, {
 		path: '/',
 		sameSite: 'lax',

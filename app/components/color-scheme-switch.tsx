@@ -1,19 +1,20 @@
 import { useFetcher } from 'react-router'
-import { useColorScheme, useOptimisticColorScheme } from '@/routes/resource/color-scheme'
-import { AnimatedThemeToggler } from './ui/animated-theme-toggler'
+import { useColorScheme } from '@/routes/resource/color-scheme'
+import { Button } from './ui/button'
+import { Icon } from './ui/icon'
 
 export function ColorSchemeSwitch() {
 	const fetcher = useFetcher()
-
 	const colorScheme = useColorScheme()
-	const optimisticMode = useOptimisticColorScheme()
+	const isDark = colorScheme === 'dark'
 
-	const mode = optimisticMode ?? colorScheme
-	const isDark = mode === 'dark'
+	const handleClick = () => {
+		const newScheme = isDark ? 'light' : 'dark'
 
-	const handleToggle = (newIsDark: boolean) => {
+		// Solo enviamos el fetcher — React se encarga de actualizar <html className>
+		// vía Document → colorScheme prop → useColorScheme() → optimistic/cookie/server
 		fetcher.submit(
-			{ colorScheme: newIsDark ? 'dark' : 'light' },
+			{ colorScheme: newScheme },
 			{
 				action: '/resource/color-scheme',
 				method: 'POST',
@@ -22,8 +23,18 @@ export function ColorSchemeSwitch() {
 	}
 
 	return (
-		<div className="flex items-center justify-center">
-			<AnimatedThemeToggler isDark={isDark} onToggle={handleToggle} />
-		</div>
+		<Button
+			variant="ghost"
+			size="icon"
+			className="rounded-full"
+			onClick={handleClick}
+		>
+			{isDark ? (
+				<Icon name="sun" className="h-5 w-5" />
+			) : (
+				<Icon name="moon" className="h-5 w-5" />
+			)}
+			<span className="sr-only">Toggle theme</span>
+		</Button>
 	)
 }

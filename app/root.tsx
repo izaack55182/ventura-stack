@@ -51,10 +51,7 @@ export const links: Route.LinksFunction = () => {
 
 export async function loader({ request }: Route.LoaderArgs) {
 	const hints = getHints(request)
-	const userSelectedTheme = getColorScheme(request)
-
-	// If system, use hints. If no hints, default to light.
-	const theme = userSelectedTheme === 'system' ? (hints.theme ?? 'light') : userSelectedTheme
+	const theme = getColorScheme(request) // Siempre retorna 'dark' o 'light', nunca 'system'
 	const origin = createDomain(request)
 
 	return data({

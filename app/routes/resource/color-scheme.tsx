@@ -1,27 +1,25 @@
 // app/routes/resource/color-scheme.tsx
 import { data, href, useFetchers } from 'react-router'
-import type { Route } from './+types/color-scheme' // O la ruta que te genere tu rr typegen
+import type { Route } from './+types/color-scheme'
 
 import { parseWithZod } from '@conform-to/zod'
 import { z } from 'zod'
 
-// IMPORTANTE: Importamos cada cosa de su archivo respectivo
 import { ThemeSchema } from '@/lib/theme'
 import { setColorScheme } from '@/lib/color-scheme.server'
-import { useOptionalHints } from '@/lib/client-hints'
 import { useOptionalRequestInfo } from '@/lib/request-info'
 
-// 1. SOLUCIÓN AL ERROR DE GET: Un loader vacío
+// Loader vacío para evitar errores en GET
 export async function loader() {
 	return data(null, { status: 404 })
 }
 
-// 2. EL ACTION QUE GUARDA EL TEMA
+// Action que guarda el tema en la cookie
 export async function action({ request }: Route.ActionArgs) {
 	const formData = await request.formData()
 	const submission = parseWithZod(formData, {
 		schema: z.object({
-			colorScheme: ThemeSchema, // Usamos el esquema neutral
+			colorScheme: ThemeSchema,
 		}),
 	})
 
@@ -33,27 +31,45 @@ export async function action({ request }: Route.ActionArgs) {
 	}
 
 	const { colorScheme } = submission.value
-
 	return data(null, { headers: { 'set-cookie': setColorScheme(colorScheme) } })
 }
 
-// 3. LOS HOOKS (Se mantienen igual)
-
-export function useColorScheme() {
-	const hints = useOptionalHints()
-	const requestInfo = useOptionalRequestInfo()
-	const optimisticMode = useOptimisticColorScheme()
-
-	if (optimisticMode) {
-		return optimisticMode === 'system' ? (hints?.theme ?? 'light') : optimisticMode
-	}
-
-	return requestInfo?.userPrefs?.colorScheme ?? hints?.theme ?? 'light'
+/**
+ * Lee la cookie directamente del browser.
+ * Cubre el gap entre:
+ *   - El fetcher completando (optimistic mode desaparece)
+ *   - El root loader revalidándose (requestInfo se actualiza)
+ * Durante ese gap, document.cookie YA tiene el valor correcto
+ * porque el browser procesó el Set-Cookie de la respuesta del POST.
+ */
+function getClientCookie(): 'dark' | 'light' | undefined {
+	if (typeof document === 'undefined') return undefined
+	const match = document.cookie.match(/(?:^|;\s*)kb-color-scheme=([^;]+)/)
+	if (!match || !match[1]) return undefined
+	const val = decodeURIComponent(match[1])
+	if (val === 'dark' || val === 'light') return val
+	return undefined
 }
 
+/**
+ * Hook principal para obtener el color scheme actual.
+ * Prioridad: optimistic > cookie del browser > requestInfo del server > 'light'
+ */
+export function useColorScheme() {
+	const requestInfo = useOptionalRequestInfo()
+	const optimisticMode = useOptimisticColorScheme()
+	const clientCookie = getClientCookie()
+
+	return optimisticMode ?? clientCookie ?? requestInfo?.userPrefs?.colorScheme ?? 'light'
+}
+
+/**
+ * Lee el valor optimista del fetcher mientras el submit está en progreso.
+ */
 export function useOptimisticColorScheme() {
 	const fetchers = useFetchers()
-	const themeFetcher = fetchers.find((f) => f.formAction === href('/resource/color-scheme'))
+	const expectedAction = href('/resource/color-scheme')
+	const themeFetcher = fetchers.find((f) => f.formAction === expectedAction)
 
 	if (themeFetcher?.formData) {
 		const submission = parseWithZod(themeFetcher.formData, {
@@ -63,4 +79,6 @@ export function useOptimisticColorScheme() {
 			return submission.value.colorScheme
 		}
 	}
+
+	return undefined
 }
