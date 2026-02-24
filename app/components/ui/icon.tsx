@@ -6,7 +6,7 @@ import type { IconName } from '@/components/ui/icons/types'
 import { cn } from '@/lib/misc'
 
 // ASSETS
-import href from './icons/sprite.svg'
+const href = '/icons/sprite.svg'
 
 const sizeClassName = {
 	font: 'size-[1em]',

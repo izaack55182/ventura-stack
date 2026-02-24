@@ -1,5 +1,5 @@
-import type { Context } from 'hono'
-import { getClientEnv, getServerEnv } from '@/lib/env.server'
+import { type Context } from 'hono'
+import { getClientEnv, getServerEnv } from '../app/lib/env.server'
 
 export const getLoadContext = async (c: Context) => {
 	// get the server environment

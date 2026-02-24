@@ -6,7 +6,7 @@ import {
 	Scripts,
 	ScrollRestoration,
 	useRouteLoaderData,
-	data, // <-- AÑADIDO: Importante para el loader en v7
+	data,
 } from 'react-router'
 
 // UTILS
@@ -18,7 +18,7 @@ import { createDomain, getMeta } from '@/lib/misc'
 // COMPONENTS
 import { EpicProgress } from './components/epic-progress'
 import { GeneralErrorBoundary } from './components/error-boundary'
-import { href as iconsHref } from './components/ui/icon'
+const iconsHref = '/icons/sprite.svg'
 
 // ROUTES
 import { useColorScheme } from './routes/resource/color-scheme'
@@ -57,11 +57,10 @@ export async function loader({ request }: Route.LoaderArgs) {
 	const theme = userSelectedTheme === 'system' ? (hints.theme ?? 'light') : userSelectedTheme
 	const origin = createDomain(request)
 
-	// ✅ CORREGIDO: Se debe retornar dentro de data()
 	return data({
 		requestInfo: {
 			hints,
-			userPrefs: { colorScheme: theme }, // Pasamos localmente el tema ya decidido
+			userPrefs: { colorScheme: theme },
 		},
 		theme,
 		origin,

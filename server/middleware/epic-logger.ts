@@ -52,8 +52,8 @@ export const epicLogger = (logger?: { logName?: string }) =>
 		const emotion = getEmotion(status)
 		const formattedDuration = formatDuration(duration)
 
-		// biome-ignore lint/suspicious/noConsole: <explanation>
+		const contentType = c.res.headers.get('Content-Type') || 'unknown'
 		console.log(
-			`${colors.magenta}[${emotion}]${colors.reset} ${methodStyled} ${url} ${statusStyled} (${formattedDuration})`
+			`${colors.magenta}[${emotion}]${colors.reset} ${methodStyled} ${url} ${statusStyled} (${formattedDuration}) [${contentType}]`
 		)
 	})
