@@ -1,13 +1,13 @@
-// app/lib/color-scheme.server.ts
 import { createCookie } from 'react-router'
-import { ThemeSchema } from './theme' 
+import { ThemeSchema } from './theme'
+import { getServerEnv } from './env.server'
 
 // 1. Creamos una cookie nativa de React Router sin envolverla
 const themeCookie = createCookie('kb-color-scheme', {
 	path: '/',
 	sameSite: 'lax',
 	httpOnly: false,
-	secrets: ['super-secret'], 
+	secrets: [getServerEnv().COOKIE_SECRET],
 })
 
 export async function getColorScheme(request: Request) {
@@ -15,9 +15,9 @@ export async function getColorScheme(request: Request) {
 	const cookieString = request.headers.get('Cookie')
 	const rawValue = await themeCookie.parse(cookieString)
 
-    // 3. Usamos Zod NOSOTROS MISMOS para validarlo a la fuerza. 
+	// 3. Usamos Zod NOSOTROS MISMOS para validarlo a la fuerza. 
 	// Si alguien manipuló la cookie y le puso "amarillo", safeParse lo botará y 
-    // usará el default ("system") configurado en ThemeSchema.
+	// usará el default ("system") configurado en ThemeSchema.
 	const result = ThemeSchema.safeParse(rawValue)
 
 	return result.success ? result.data : 'system'

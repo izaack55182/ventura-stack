@@ -11,7 +11,6 @@ import {
 
 // UTILS
 import { ClientHintCheck, getHints } from '@/lib/client-hints'
-// ❌ IMPORTANTE: Eliminé ThemeSchema y setColorScheme de aquí porque ya no van en Root.
 import { type Theme } from '@/lib/theme'
 import { getColorScheme } from '@/lib/color-scheme.server'
 import { createDomain, getMeta } from '@/lib/misc'
@@ -28,7 +27,7 @@ import { useColorScheme } from './routes/resource/color-scheme'
 import type { Route } from './+types/root'
 import fontStyleSheetUrl from './styles/font.css?url'
 import tailwindStyleSheetUrl from './styles/tailwind.css?url'
-import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png?url'
+import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png'
 import faviconAssetUrl from '/favicons/favicon.png'
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
@@ -42,13 +41,6 @@ export const links: Route.LinksFunction = () => {
 		{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
 		{ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' as const },
 		{ rel: 'icon', href: '/favicons/favicon.ico', sizes: '48x48' },
-		{
-			rel: 'preload',
-			href: '/fonts/jakarta/PlusJakartaText-Regular.otf',
-			as: 'font',
-			type: 'font/otf',
-			crossOrigin: 'anonymous' as const,
-		},
 		{ rel: 'apple-touch-icon', href: appleTouchIconAssetUrl },
 		{ rel: 'manifest', href: '/site.webmanifest', crossOrigin: 'use-credentials' } as const,
 		{ rel: 'icon', type: 'image/svg+xml', href: faviconAssetUrl },
@@ -80,10 +72,6 @@ export async function loader({ request }: Route.LoaderArgs) {
 	})
 }
 
-// ❌ ATENCIÓN: BORRÉ LA FUNCIÓN [action](cci:1://file:///c:/Users/Ing.Izaack/Desktop/tedi-stack/app/routes/resource/color-scheme.tsx:18:0-42:1) DE AQUÍ.
-// Esa función SOLO debe existir en el archivo [app/routes/resource/color-scheme.tsx](cci:7://file:///c:/Users/Ing.Izaack/Desktop/tedi-stack/app/routes/resource/color-scheme.tsx:0:0-0:0)
-// porque ahí es hacia dónde apunta el `<fetcher.Form action="/r/color-scheme">`
-
 /**
  * Wrapper for the entire HTML document.
  */
@@ -100,8 +88,9 @@ function Document({
 	env?: Record<string, string | undefined>
 	allowIndexing?: boolean
 }) {
-	const localTheme = useColorScheme()
-	const resolvedColorScheme = colorScheme ?? localTheme
+	// Only call hook if colorScheme isn't provided (prevents hook failure in ErrorBoundary)
+	const localTheme = colorScheme ? undefined : useColorScheme()
+	const resolvedColorScheme = colorScheme ?? localTheme ?? 'light'
 
 	return (
 		<html lang="es" className={resolvedColorScheme} suppressHydrationWarning={true}>
@@ -109,7 +98,6 @@ function Document({
 				<ClientHintCheck nonce={nonce} />
 				<script
 					nonce={nonce}
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: Pre-hydration theme sync
 					dangerouslySetInnerHTML={{
 						__html: `
 						(function() {
@@ -178,7 +166,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export function ErrorBoundary() {
 	return (
-		<Document>
+		<Document colorScheme="light">
 			<GeneralErrorBoundary
 				statusHandlers={{
 					404: () => (

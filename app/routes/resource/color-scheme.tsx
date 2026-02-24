@@ -1,14 +1,15 @@
 // app/routes/resource/color-scheme.tsx
 import { data, href, useFetchers } from 'react-router'
+import type { Route } from './+types/color-scheme' // O la ruta que te genere tu rr typegen
+
 import { parseWithZod } from '@conform-to/zod'
 import { z } from 'zod'
 
 // IMPORTANTE: Importamos cada cosa de su archivo respectivo
 import { ThemeSchema } from '@/lib/theme'
 import { setColorScheme } from '@/lib/color-scheme.server'
-import { useHints } from '@/lib/client-hints'
-import { useRequestInfo } from '@/lib/request-info' // Asegurate de que esto exista en tu proyecto
-import type { Route } from './+types/color-scheme' // O la ruta que te genere tu rr typegen
+import { useOptionalHints } from '@/lib/client-hints'
+import { useOptionalRequestInfo } from '@/lib/request-info'
 
 // 1. SOLUCIÓN AL ERROR DE GET: Un loader vacío
 export async function loader() {
@@ -39,8 +40,8 @@ export async function action({ request }: Route.ActionArgs) {
 // 3. LOS HOOKS (Se mantienen igual)
 
 export function useColorScheme() {
-	const hints = useHints()
-	const requestInfo = useRequestInfo()
+	const hints = useOptionalHints()
+	const requestInfo = useOptionalRequestInfo()
 	const optimisticMode = useOptimisticColorScheme()
 
 	if (optimisticMode) {
@@ -52,7 +53,7 @@ export function useColorScheme() {
 
 export function useOptimisticColorScheme() {
 	const fetchers = useFetchers()
-	const themeFetcher = fetchers.find((f) => f.formAction === href('/r/color-scheme'))
+	const themeFetcher = fetchers.find((f) => f.formAction === href('/resource/color-scheme'))
 
 	if (themeFetcher?.formData) {
 		const submission = parseWithZod(themeFetcher.formData, {

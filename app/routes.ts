@@ -33,7 +33,7 @@ export default [
 	]),
 
 	// 4. RESOURCE ROUTES
-	...prefix('r', [
+	...prefix('resource', [
 		route('color-scheme', 'routes/resource/color-scheme.tsx'),
 	]),
 

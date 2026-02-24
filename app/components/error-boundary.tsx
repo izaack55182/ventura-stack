@@ -4,9 +4,6 @@ import { type ErrorResponse, isRouteErrorResponse, useParams, useRouteError } fr
 // UTILS
 import { getErrorMessage } from '@/lib/misc'
 
-// TODO: Add Sentry integration
-// import { captureException } from '@sentry/react-router'
-
 type StatusHandler = (info: {
 	error: ErrorResponse
 	params: Record<string, string | undefined>
@@ -15,7 +12,7 @@ type StatusHandler = (info: {
 export function GeneralErrorBoundary({
 	defaultStatusHandler = ({ error }) => (
 		<p>
-			{error.status} {error.data}
+			{(error as any)?.status} {(error as any)?.data}
 		</p>
 	),
 	statusHandlers,
@@ -26,7 +23,10 @@ export function GeneralErrorBoundary({
 	unexpectedErrorHandler?: (error: unknown) => ReactElement | null
 }) {
 	const error = useRouteError()
-	const params = useParams()
+	let params = {}
+	try {
+		params = useParams()
+	} catch (e) { }
 	const isResponse = isRouteErrorResponse(error)
 
 	if (typeof document !== 'undefined') {
@@ -34,18 +34,13 @@ export function GeneralErrorBoundary({
 		console.error(error)
 	}
 
-	// useEffect(() => {
-	// 	if (isResponse) return
-	// 	captureException(error)
-	// }, [error, isResponse])
-
 	return (
 		<div className="container flex items-center justify-center p-20 text-h2 min-h-[400px]">
 			{isResponse
 				? (statusHandlers?.[error.status] ?? defaultStatusHandler)({
-						error,
-						params,
-					})
+					error,
+					params,
+				})
 				: unexpectedErrorHandler(error)}
 		</div>
 	)

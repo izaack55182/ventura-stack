@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { iconsSpritesheet } from 'vite-plugin-icons-spritesheet'
 import tsconfigPaths from 'vite-tsconfig-paths'
+import { reactRouterHonoServer } from 'react-router-hono-server/dev'
 
 export default defineConfig({
 	plugins: [
@@ -18,6 +19,16 @@ export default defineConfig({
 			withTypes: true,
 			formatter: 'biome',
 			iconNameTransformer: (name) => name,
+		}),
+		reactRouterHonoServer({
+			runtime: 'bun',
+			serverEntryPoint: './server',
+			dev: {
+				exclude: [
+					/^\/(other\/icons)\/.+/, // Add pattern for SVG icons in /other/icons
+					/^\/(other\/locales)\/.+/, // Add pattern for locales in /other/locales
+				],
+			},
 		}),
 	],
 })

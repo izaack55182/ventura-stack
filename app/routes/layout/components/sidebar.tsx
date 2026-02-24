@@ -1,101 +1,149 @@
-import { NavLink } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { NavLink, useLocation } from 'react-router'
 import { Icon } from '@/components/ui/icon'
-import { cn } from '@/lib/misc'
-import Logo from './logo'
+import type { IconName } from '@/components/ui/icons/types'
+import {
+	Sidebar,
+	SidebarContent,
+	SidebarFooter,
+	SidebarGroup,
+	SidebarGroupLabel,
+	SidebarGroupContent,
+	SidebarHeader,
+	SidebarMenu,
+	SidebarMenuButton,
+	SidebarMenuItem,
+	SidebarMenuSub,
+	SidebarMenuSubButton,
+	SidebarMenuSubItem,
+} from '@/components/ui/sidebar'
+import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
+import { cn } from '@/lib/utils'
 
 interface NavItem {
 	label: string
 	href: string
-	icon: string
+	icon: IconName
+	items?: { label: string; href: string }[]
 }
 
-const NAV_SECTIONS = [
+const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
 	{
-		title: 'Overview',
+		title: 'Application',
 		items: [
 			{ label: 'Dashboard', href: '/c/dashboard', icon: 'layout-dashboard' },
-			{ label: 'Analytics', href: '/c/analytics', icon: 'bar-chart-3' },
-		],
-	},
-	{
-		title: 'Management',
-		items: [
-			{ label: 'Usuarios', href: '/c/users', icon: 'users' },
-			{ label: 'Clientes', href: '/c/customers', icon: 'contact-2' },
+			{ label: 'Customers', href: '/c/customers', icon: 'users' },
+			{ label: 'Users', href: '/c/users', icon: 'shield' },
+			{ label: 'Accounting', href: '/c/accounting', icon: 'calculator' },
+			{ label: 'Analytics', href: '/c/analytics', icon: 'chart-spline' },
 		],
 	},
 	{
 		title: 'System',
 		items: [
-			{ label: 'Configuración', href: '/c/settings', icon: 'settings' },
-			{ label: 'Ayuda', href: '/c/help', icon: 'help-circle' },
-		],
-	},
+			{ label: 'Settings', href: '/c/settings', icon: 'settings' },
+		]
+	}
 ]
 
-export default function Sidebar() {
+export default function AppSidebar({ className, ...props }: React.ComponentProps<typeof Sidebar>) {
+	const location = useLocation()
+
 	return (
-		<aside className="w-64 border-r border-border bg-card/10 backdrop-blur-xl flex flex-col h-full overflow-hidden shrink-0">
-			{/* Header / Logo */}
-			<div className="h-16 flex items-center px-6 border-b border-border/50">
-				<Logo variant="long" className="w-28" redirect="/c/dashboard" />
-			</div>
+		<Sidebar className={className} variant="inset" {...props}>
+			<SidebarHeader>
+				<SidebarMenu>
+					<SidebarMenuItem>
+						<SidebarMenuButton size="lg" className="hover:bg-transparent cursor-pointer h-12 px-0 rounded-md">
+							<div className="size-7 rounded-md bg-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
+								<Icon name="layers" className="size-4 text-white" />
+							</div>
+							<div className="flex flex-col gap-0 leading-none overflow-hidden ml-2">
+								<span className="font-semibold text-[14.5px] text-foreground truncate">Acme Inc</span>
+								<span className="text-[12px] text-muted-foreground truncate">Enterprise</span>
+							</div>
+							<Icon name="chevron-down" className="ml-auto size-4 text-muted-foreground/70 shrink-0" />
+						</SidebarMenuButton>
+					</SidebarMenuItem>
+				</SidebarMenu>
+			</SidebarHeader>
 
-			{/* Navigation Sections */}
-			<div className="flex-1 overflow-y-auto p-4 space-y-6 scrollbar-none">
+			<SidebarContent>
 				{NAV_SECTIONS.map((section) => (
-					<div key={section.title} className="space-y-2">
-						<h4 className="px-3 text-[10px] font-mono uppercase tracking-[2px] text-muted-foreground/50">
-							{section.title}
-						</h4>
-						<div className="space-y-1">
-							{section.items.map((item) => (
-								<NavLink
-									key={item.href}
-									to={item.href}
-									end={item.href === '/c/dashboard'}
-									className={({ isActive }) =>
-										cn(
-											'flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all ring-offset-background',
-											isActive
-												? 'bg-primary/10 text-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]'
-												: 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-										)
-									}
-								>
-									<Icon name={item.icon as any} className="size-4 shrink-0" />
-									{item.label}
-								</NavLink>
-							))}
-						</div>
-					</div>
-				))}
-			</div>
+					<SidebarGroup key={section.title} className="group-data-[collapsible=icon]:hidden">
+						<SidebarGroupLabel className="text-[13px] font-medium text-muted-foreground/50 px-0 h-8 mt-2 mb-1">{section.title}</SidebarGroupLabel>
+						<SidebarGroupContent>
+							<SidebarMenu className="gap-2.5">
+								{section.items.map((item) => {
+									const isActive = location.pathname.startsWith(item.href) && (item.href !== '/' || location.pathname === '/')
+									return (
+										<SidebarMenuItem key={item.href}>
+											<SidebarMenuButton
+												asChild
+												isActive={isActive}
+												tooltip={item.label}
+												className={cn(
+													"h-[30px] px-0 hover:bg-transparent hover:text-foreground hover:opacity-100 data-[active=true]:bg-transparent transition-all",
+													isActive
+														? "font-medium text-foreground opacity-100"
+														: "text-muted-foreground font-normal opacity-80"
+												)}
+											>
+												<NavLink to={item.href}>
+													<div className={cn("flex items-center justify-center size-6 rounded-md mr-1.5 transition-colors", isActive ? "text-primary" : "text-muted-foreground/70 group-hover:text-foreground")}>
+														<Icon
+															name={item.icon}
+															className="size-4"
+														/>
+													</div>
+													<span className="text-[14.5px] leading-tight">{item.label}</span>
+												</NavLink>
+											</SidebarMenuButton>
 
-			{/* Footer / User Profile */}
-			<div className="p-4 border-t border-border/50 bg-muted/5">
-				<div className="flex items-center gap-3 px-2 py-2">
-					<div className="size-8 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 border border-primary/20 flex items-center justify-center text-xs font-bold text-primary">
-						IZ
-					</div>
-					<div className="flex-1 min-w-0">
-						<p className="text-sm font-semibold truncate leading-none mb-1 text-foreground">
-							Izaack
-						</p>
-						<p className="text-[10px] text-muted-foreground truncate leading-none uppercase tracking-tighter">
-							Admin Pro
-						</p>
-					</div>
-					<Button
-						variant="ghost"
-						size="icon"
-						className="size-8 text-muted-foreground hover:text-destructive transition-colors"
-					>
-						<Icon name="log-out" className="size-4" />
-					</Button>
-				</div>
-			</div>
-		</aside>
+											{item.items && (
+												<SidebarMenuSub>
+													{item.items.map((sub) => {
+														const isSubActive = location.pathname.includes(sub.href)
+														return (
+															<SidebarMenuSubItem key={sub.href}>
+																<SidebarMenuSubButton asChild isActive={isSubActive}>
+																	<NavLink to={sub.href}>
+																		<span>{sub.label}</span>
+																	</NavLink>
+																</SidebarMenuSubButton>
+															</SidebarMenuSubItem>
+														)
+													})}
+												</SidebarMenuSub>
+											)}
+										</SidebarMenuItem>
+									)
+								})}
+							</SidebarMenu>
+						</SidebarGroupContent>
+					</SidebarGroup>
+				))}
+			</SidebarContent>
+
+			<SidebarFooter>
+				<SidebarMenu>
+					<SidebarMenuItem className="flex items-center gap-2 pt-2 border-t border-sidebar-border/30">
+						<SidebarMenuButton size="lg" className="flex-1 px-0 hover:bg-transparent data-[state=open]:bg-transparent transition-colors cursor-pointer">
+							<div className="size-8 rounded-full overflow-hidden border border-primary/20 bg-primary/10 flex items-center justify-center shrink-0">
+								<img src="https://ui.shadcn.com/avatars/shadcn.jpg" alt="User" />
+							</div>
+							<div className="flex flex-col gap-0.5 leading-none overflow-hidden text-left ml-2">
+								<span className="font-semibold text-[14.5px] truncate text-foreground">shadcn</span>
+								<span className="text-xs text-muted-foreground truncate">m@example.com</span>
+							</div>
+							<Icon name="chevrons-up-down" className="ml-auto size-4 text-muted-foreground shrink-0" />
+						</SidebarMenuButton>
+
+						<div className="shrink-0 flex items-center justify-center pl-2">
+							<ColorSchemeSwitch />
+						</div>
+					</SidebarMenuItem>
+				</SidebarMenu>
+			</SidebarFooter>
+		</Sidebar>
 	)
 }

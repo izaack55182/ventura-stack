@@ -208,6 +208,7 @@ export function DatabaseChoice() {
 									<img
 										src={opt.logoSrc}
 										alt={opt.name}
+										loading="lazy"
 										className="w-20 h-20 md:w-32 md:h-32 object-contain transition-all duration-500"
 										style={{
 											filter: `drop-shadow(0 0 15px ${opt.shadowColor})`,

@@ -197,6 +197,7 @@ export function BackendChoice() {
 									<img
 										src={opt.logoSrc}
 										alt={opt.name}
+										loading="lazy"
 										className="w-24 h-24 md:w-32 md:h-32 object-contain transition-all duration-500"
 										style={{
 											filter: `drop-shadow(0 0 15px ${opt.shadowColor}) drop-shadow(0 0 30px ${opt.shadowColor})`,

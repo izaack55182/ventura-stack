@@ -45,11 +45,6 @@ export default async function handleRequest(
 
 	responseHeaders.set('Content-Type', 'text/html; charset=utf-8')
 
-	// ❌ NUNCA forzamos Cache-Control en el HTML maestro como lo hacías antes
-	// ✅ Si quieres caché a nivel de CDN que no rompa el tema, TEDI/Epic hacen esto:
-	// responseHeaders.set('Cache-Control', 's-maxage=1, stale-while-revalidate=59')
-	// responseHeaders.append('Vary', 'Cookie')
-
 	return new Response(stream, {
 		headers: responseHeaders,
 		status: didError ? 500 : responseStatusCode,

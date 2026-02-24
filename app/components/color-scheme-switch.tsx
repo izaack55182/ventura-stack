@@ -15,7 +15,7 @@ export function ColorSchemeSwitch() {
 		fetcher.submit(
 			{ colorScheme: newIsDark ? 'dark' : 'light' },
 			{
-				action: '/r/color-scheme',
+				action: '/resource/color-scheme',
 				method: 'POST',
 			}
 		)

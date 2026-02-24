@@ -44,7 +44,7 @@ const NeonLogo = memo(function NeonLogo() {
 									'drop-shadow(0 0 20px rgba(239,68,68,0.4))',
 								],
 							}}
-							transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+							transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
 							src="/images/brands/reactrouter.svg"
 							alt="React Router"
 							className="h-40 w-40 sm:h-64 sm:w-64 object-contain"
@@ -126,7 +126,7 @@ export function DeveloperExperience() {
 								<span className="text-[10px] font-black text-red-500 uppercase tracking-[2px]">
 									React Router 7
 								</span>
-								<div className="text-6xl lg:text-8xl font-black text-red-500 drop-shadow-[0_0_30px_rgba(239,68,68,0.5)]">
+								<div className="text-6xl lg:text-8xl font-black text-red-500 md:drop-shadow-[0_0_30px_rgba(239,68,68,0.5)]">
 									85ms
 								</div>
 							</div>
