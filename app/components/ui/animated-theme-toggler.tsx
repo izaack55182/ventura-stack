@@ -42,10 +42,10 @@ export const AnimatedThemeToggler = ({
 		isTransitioning.current = true
 
 		try {
+			// Suprimir CSS transitions para evitar el pantallazo blanco
+			document.documentElement.classList.add('no-transitions')
+
 			const transition = document.startViewTransition(() => {
-				// flushSync fuerza a React a re-renderizar sincrónicamente,
-				// actualizando <html className={theme}> DENTRO del callback
-				// para que la View Transition capture el cambio del DOM.
 				flushSync(() => {
 					onToggle(newIsDark)
 				})
@@ -77,9 +77,9 @@ export const AnimatedThemeToggler = ({
 
 			await transition.finished
 		} catch {
-			// Fallback: si la transición falla, toggle sin animación
 			onToggle(newIsDark)
 		} finally {
+			document.documentElement.classList.remove('no-transitions')
 			isTransitioning.current = false
 		}
 	}, [isDark, onToggle])

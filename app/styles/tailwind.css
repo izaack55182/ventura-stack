@@ -310,14 +310,16 @@
 	}
 }
 
-::view-transition-old(root),
+/* La vista vieja se queda estática (sin fade-out) mientras el círculo crece */
+::view-transition-old(root) {
+	animation: none;
+	z-index: 1;
+}
+
+/* La vista nueva se expande por encima con la animación de clip */
 ::view-transition-new(root) {
 	animation: none;
 	mix-blend-mode: normal;
-}
-
-/* Asegura que el nuevo tema esté por encima mientras crece el círculo */
-::view-transition-new(root) {
 	z-index: 9999;
 }
 
