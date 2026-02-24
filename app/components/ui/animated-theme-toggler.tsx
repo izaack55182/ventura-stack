@@ -18,8 +18,6 @@ export const AnimatedThemeToggler = ({
 	const buttonRef = useRef<HTMLButtonElement>(null)
 	const isTransitioning = useRef(false)
 
-	console.log('[TOGGLER RENDER] isDark:', isDark, '| html class:', typeof document !== 'undefined' ? document.documentElement.className : 'SSR')
-
 	useEffect(() => {
 		if (typeof document !== 'undefined' && 'startViewTransition' in document) {
 			document.documentElement.style.viewTransitionName = 'root'
@@ -27,51 +25,35 @@ export const AnimatedThemeToggler = ({
 	}, [])
 
 	const toggleTheme = useCallback(async () => {
-		console.log('[TOGGLER CLICK] isDark:', isDark, '| isTransitioning:', isTransitioning.current, '| html class:', document.documentElement.className)
-
-		if (isTransitioning.current) {
-			console.log('[TOGGLER CLICK] BLOCKED — already transitioning')
-			return
-		}
+		if (isTransitioning.current) return
 
 		const newIsDark = !isDark
-		const newTheme = newIsDark ? 'dark' : 'light'
-		console.log('[TOGGLER CLICK] newIsDark:', newIsDark, '| newTheme:', newTheme)
 
-		// Si no hay soporte para View Transitions o reduced motion, toggle simple
+		// Sin soporte para View Transitions o con reduced motion → toggle simple
 		if (
 			!buttonRef.current ||
 			!document.startViewTransition ||
 			window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		) {
-			console.log('[TOGGLER] No View Transitions — doing simple toggle')
-			document.documentElement.classList.remove('dark', 'light')
-			document.documentElement.classList.add(newTheme)
 			onToggle(newIsDark)
 			return
 		}
 
 		isTransitioning.current = true
-		console.log('[TOGGLER] Starting View Transition...')
 
 		try {
-			document.documentElement.classList.add('no-transitions')
-
 			const transition = document.startViewTransition(() => {
-				console.log('[TOGGLER VT] Inside startViewTransition callback — updating DOM')
-				document.documentElement.classList.remove('dark', 'light')
-				document.documentElement.classList.add(newTheme)
-
+				// flushSync fuerza a React a re-renderizar sincrónicamente,
+				// actualizando <html className={theme}> DENTRO del callback
+				// para que la View Transition capture el cambio del DOM.
 				flushSync(() => {
-					console.log('[TOGGLER VT] flushSync — calling onToggle(' + newIsDark + ')')
 					onToggle(newIsDark)
 				})
-				console.log('[TOGGLER VT] After flushSync — html class:', document.documentElement.className)
 			})
 
 			await transition.ready
-			console.log('[TOGGLER VT] transition.ready')
 
+			// Animación circular desde el botón
 			const { top, left, width, height } = buttonRef.current.getBoundingClientRect()
 			const x = left + width / 2
 			const y = top + height / 2
@@ -81,7 +63,10 @@ export const AnimatedThemeToggler = ({
 
 			document.documentElement.animate(
 				{
-					clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`],
+					clipPath: [
+						`circle(0px at ${x}px ${y}px)`,
+						`circle(${maxRadius}px at ${x}px ${y}px)`,
+					],
 				},
 				{
 					duration: 400,
@@ -91,16 +76,11 @@ export const AnimatedThemeToggler = ({
 			)
 
 			await transition.finished
-			console.log('[TOGGLER VT] transition.finished — html class:', document.documentElement.className)
-		} catch (err) {
-			console.error('[TOGGLER VT] ERROR:', err)
-			document.documentElement.classList.remove('dark', 'light')
-			document.documentElement.classList.add(newTheme)
+		} catch {
+			// Fallback: si la transición falla, toggle sin animación
 			onToggle(newIsDark)
 		} finally {
-			document.documentElement.classList.remove('no-transitions')
 			isTransitioning.current = false
-			console.log('[TOGGLER] DONE — isTransitioning reset to false, html class:', document.documentElement.className)
 		}
 	}, [isDark, onToggle])
 
