@@ -53,6 +53,8 @@
 		"badge": "^1.0.3",
 		"class-variance-authority": "^0.7.1",
 		"cobe": "^0.6.5",
+		"codenity-stack": ".",
+		"cookie": "^1.1.1",
 		"dotted-map": "^2.2.3",
 		"hono": "^4.12.2",
 		"hono-rate-limiter": "^0.5.3",

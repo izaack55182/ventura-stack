@@ -45,14 +45,11 @@ export const AnimatedThemeToggler = ({
 			document.documentElement.classList.add('no-transitions')
 
 			const transition = document.startViewTransition(() => {
-				// --- CRITICAL FIX FOR VIEW TRANSITIONS ---
 				// We manually toggle the class on the HTML element so the browser
 				// can capture the "new state" screenshot for the animation.
-				if (newIsDark) {
-					document.documentElement.classList.add('dark')
-				} else {
-					document.documentElement.classList.remove('dark')
-				}
+				// IMPORTANT: our system uses BOTH 'dark' AND 'light' classes on <html>
+				document.documentElement.classList.remove('dark', 'light')
+				document.documentElement.classList.add(newIsDark ? 'dark' : 'light')
 
 				flushSync(() => {
 					onToggle(newIsDark)

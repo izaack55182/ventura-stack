@@ -34,7 +34,7 @@ export async function action({ request }: Route.ActionArgs) {
 
 	const { colorScheme } = submission.value
 
-	return data(null, { headers: { 'set-cookie': await setColorScheme(colorScheme) } })
+	return data(null, { headers: { 'set-cookie': setColorScheme(colorScheme) } })
 }
 
 // 3. LOS HOOKS (Se mantienen igual)

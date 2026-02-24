@@ -51,7 +51,7 @@ export const links: Route.LinksFunction = () => {
 
 export async function loader({ request }: Route.LoaderArgs) {
 	const hints = getHints(request)
-	const userSelectedTheme = await getColorScheme(request)
+	const userSelectedTheme = getColorScheme(request)
 
 	// If system, use hints. If no hints, default to light.
 	const theme = userSelectedTheme === 'system' ? (hints.theme ?? 'light') : userSelectedTheme
@@ -83,16 +83,12 @@ function Document({
 }: {
 	children: React.ReactNode
 	nonce?: string
-	colorScheme?: Theme | string
+	colorScheme: string  // requerida — siempre pásala desde App o ErrorBoundary
 	env?: Record<string, string | undefined>
 	allowIndexing?: boolean
 }) {
-	// Only call hook if colorScheme isn't provided (prevents hook failure in ErrorBoundary)
-	const localTheme = colorScheme ? undefined : useColorScheme()
-	const resolvedColorScheme = colorScheme ?? localTheme ?? 'light'
-
 	return (
-		<html lang="es" className={resolvedColorScheme} suppressHydrationWarning={true}>
+		<html lang="es" className={colorScheme} suppressHydrationWarning={true}>
 			<head>
 				<ClientHintCheck nonce={nonce} />
 				<script
@@ -101,16 +97,12 @@ function Document({
 						__html: `
 						(function() {
 							try {
-								var match = document.cookie.match(/(?:^|;\s*)kb-color-scheme=([^;]+)/);
+								var match = document.cookie.match(/(?:^|;\\s*)kb-color-scheme=([^;]+)/);
 								if (!match) return;
 								var val = decodeURIComponent(match[1]);
-								var theme = null;
-								if (val.includes('"dark"') || val === 'dark') theme = 'dark';
-								else if (val.includes('"light"') || val === 'light') theme = 'light';
-								
-								if (theme) {
+								if (val === 'dark' || val === 'light') {
 									document.documentElement.classList.remove('light', 'dark');
-									document.documentElement.classList.add(theme);
+									document.documentElement.classList.add(val);
 								}
 							} catch (e) {}
 						})();
@@ -139,14 +131,9 @@ function Document({
 	)
 }
 
+
 export default function App({ loaderData }: Route.ComponentProps) {
-	let { ENV, requestInfo } = loaderData || {}
-
-	// Fallback to route loader data if loaderData is missing
-	const routeData = useRouteLoaderData('root') as Route.ComponentProps['loaderData']
-	if (!ENV && routeData?.ENV) ENV = routeData.ENV
-	if (!requestInfo && routeData?.requestInfo) requestInfo = routeData.requestInfo
-
+	const { ENV } = loaderData
 	const colorScheme = useColorScheme()
 	const allowIndexing = ENV?.ALLOW_INDEXING !== 'false'
 	const nonce = undefined
