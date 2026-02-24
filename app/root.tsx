@@ -1,4 +1,4 @@
-import {
+﻿import {
 	Links,
 	Meta,
 	type MetaFunction,
@@ -101,12 +101,12 @@ function Document({
 						__html: `
 						(function() {
 							try {
-								var match = document.cookie.match(/(?:^|;\\s*)kb-color-scheme=([^;]*)/g);
+								var match = document.cookie.match(/(?:^|;\s*)kb-color-scheme=([^;]+)/);
 								if (!match) return;
-								var combined = match.map(function(m){ return decodeURIComponent(m.split('=')[1] || '') }).join(' ');
+								var val = decodeURIComponent(match[1]);
 								var theme = null;
-								if (combined.includes('ImRhcmsi') || combined.includes('dark')) theme = 'dark';
-								else if (combined.includes('ImxpZ2h0Ig') || combined.includes('light')) theme = 'light';
+								if (val.includes('"dark"') || val === 'dark') theme = 'dark';
+								else if (val.includes('"light"') || val === 'light') theme = 'light';
 								
 								if (theme) {
 									document.documentElement.classList.remove('light', 'dark');

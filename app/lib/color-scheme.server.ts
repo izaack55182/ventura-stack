@@ -8,6 +8,7 @@ function getThemeCookie() {
 		path: '/',
 		sameSite: 'lax',
 		httpOnly: false,
+		maxAge: 60 * 60 * 24 * 365, // 1 año — cookie persistente, no de sesión
 		secrets: [getServerEnv().COOKIE_SECRET],
 	})
 }
