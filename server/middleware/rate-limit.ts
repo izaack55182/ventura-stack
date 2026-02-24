@@ -7,8 +7,12 @@ import { IS_PROD } from '../utils/misc'
 // When running tests or running in development, we want to effectively disable
 // rate limiting because playwright tests are very fast and we don't want to
 // have to wait for the rate limit to reset between tests.
-// biome-ignore lint/nursery/noProcessEnv: <explanation>
-const maxMultiple = !IS_PROD || process.env.PLAYWRIGHT_TEST_BASE_URL ? 10_000 : 1
+const getMaxMultiple = () => {
+	const isPlaywright = typeof process !== 'undefined' && !!process.env.PLAYWRIGHT_TEST_BASE_URL
+	return !IS_PROD() || isPlaywright ? 10_000 : 1
+}
+
+const maxMultiple = getMaxMultiple()
 
 type RateLimit = Parameters<typeof rateLimiter>[0]
 
