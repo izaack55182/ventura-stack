@@ -27,20 +27,31 @@ const rateLimitDefault: RateLimit = {
 	// specific header such as cf-connecting-ip
 }
 
-const strongestRateLimit = rateLimiter({
-	...rateLimitDefault,
-	limit: 10 * maxMultiple,
-})
-
-const strongRateLimit = rateLimiter({
-	...rateLimitDefault,
-	limit: 100 * maxMultiple,
-})
-
-const generalRateLimit = rateLimiter(rateLimitDefault)
+let strongestRateLimit: ReturnType<typeof rateLimiter>
+let strongRateLimit: ReturnType<typeof rateLimiter>
+let generalRateLimit: ReturnType<typeof rateLimiter>
 
 // Middleware pour gérer les limitations
 export const rateLimitMiddleware = createMiddleware(async (c, next) => {
+	const maxMultiple = getMaxMultiple()
+
+	if (!generalRateLimit) {
+		generalRateLimit = rateLimiter(rateLimitDefault)
+	}
+
+	if (!strongRateLimit) {
+		strongRateLimit = rateLimiter({
+			...rateLimitDefault,
+			limit: 100 * maxMultiple,
+		})
+	}
+
+	if (!strongestRateLimit) {
+		strongestRateLimit = rateLimiter({
+			...rateLimitDefault,
+			limit: 10 * maxMultiple,
+		})
+	}
 	const path = c.req.url
 	const method = c.req.method
 
