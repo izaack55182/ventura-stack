@@ -3,16 +3,15 @@
 // UTILS
 import { cva } from 'class-variance-authority'
 import { Link } from 'react-router'
-import { cn } from '@/lib/misc'
-import type { Theme } from '@/lib/theme'
+import { cn } from '@/utils/misc'
 // COMPONENTS
-import { useColorScheme } from '@/routes/resource/color-scheme'
+import { useTheme, type ColorScheme } from '@/routes/resource/color-scheme'
 
 type LogoProps = {
 	redirect?: string
 	className?: string
 	variant: 'long' | 'icon'
-	theme?: Theme
+	theme?: ColorScheme
 	alt?: string
 }
 
@@ -26,7 +25,7 @@ export const logoVariants = cva('', {
 })
 
 export default function Logo({ redirect, className, variant, alt, theme }: LogoProps) {
-	const preferredColorScheme = useColorScheme()
+	const preferredColorScheme = useTheme()
 	const finalTheme = theme ?? preferredColorScheme
 
 	// Fallback to 'long' if 'icon' assets are missing

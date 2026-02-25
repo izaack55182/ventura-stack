@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { useState } from 'react'
 import { ShineBorder } from '@/components/ui/shine-border'
 import { Terminal } from '@/components/ui/terminal'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 import { DATABASE_OPTIONS } from '../constants'
 
 // ── Code snippets ─────────────────────────────────────────────────────────────

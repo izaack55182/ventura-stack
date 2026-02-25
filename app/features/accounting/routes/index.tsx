@@ -1,5 +1,5 @@
 import type { MetaFunction } from 'react-router'
-import { createDomain, getMeta } from '@/lib/misc'
+import { createDomain, getMeta } from '@/utils/misc'
 
 export async function loader({ request }: { request: Request }) {
 	const origin = createDomain(request)

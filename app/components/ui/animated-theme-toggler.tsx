@@ -2,20 +2,16 @@ import { useCallback, useEffect, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
-interface AnimatedThemeTogglerProps {
-	isDark: boolean
-	onToggle: (newIsDark: boolean) => void
+interface AnimatedThemeSwitcherProps {
+	colorScheme: 'light' | 'dark' | 'system'
+	resolvedTheme: 'light' | 'dark'
+	onChange: (newScheme: 'light' | 'dark' | 'system') => void
 	className?: string
 }
 
-export const AnimatedThemeToggler = ({
-	className,
-	isDark,
-	onToggle,
-}: AnimatedThemeTogglerProps) => {
-	const buttonRef = useRef<HTMLButtonElement>(null)
+function useThemeTransition(resolvedTheme: 'light' | 'dark', onChange: (newScheme: 'light' | 'dark' | 'system') => void) {
 	const isTransitioning = useRef(false)
 
 	useEffect(() => {
@@ -24,48 +20,44 @@ export const AnimatedThemeToggler = ({
 		}
 	}, [])
 
-	const toggleTheme = useCallback(async () => {
+	const handleThemeChange = useCallback(async (newScheme: 'light' | 'dark' | 'system', e: React.MouseEvent) => {
 		if (isTransitioning.current) return
 
-		const newIsDark = !isDark
+		const newResolvedTheme = newScheme === 'system'
+			? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+			: newScheme
 
-		// Sin soporte para View Transitions o con reduced motion → toggle simple
+		const isChangingTheme = newResolvedTheme !== resolvedTheme
+
 		if (
-			!buttonRef.current ||
+			!isChangingTheme ||
 			!document.startViewTransition ||
 			window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		) {
-			onToggle(newIsDark)
+			onChange(newScheme)
 			return
 		}
 
 		isTransitioning.current = true
 
 		try {
-			// Suprimir CSS transitions para evitar el pantallazo blanco
 			document.documentElement.classList.add('no-transitions')
 
 			const transition = document.startViewTransition(() => {
-				// Cambio directo del DOM para que startViewTransition capture
-				// la diferencia visual y pueda animar. Sin esto no hay animación.
 				document.documentElement.classList.remove('dark', 'light')
-				document.documentElement.classList.add(newIsDark ? 'dark' : 'light')
-
-				// Persistir el cambio vía fetcher + cookie
+				document.documentElement.classList.add(newResolvedTheme)
 				flushSync(() => {
-					onToggle(newIsDark)
+					onChange(newScheme)
 				})
 			})
 
 			await transition.ready
 
-			// Animación circular desde el botón
-			const { top, left, width, height } = buttonRef.current.getBoundingClientRect()
-			const x = left + width / 2
-			const y = top + height / 2
-			const right = window.innerWidth - left
-			const bottom = window.innerHeight - top
-			const maxRadius = Math.hypot(Math.max(left, right), Math.max(top, bottom))
+			const x = e.clientX ?? window.innerWidth / 2
+			const y = e.clientY ?? window.innerHeight / 2
+			const right = window.innerWidth - x
+			const bottom = window.innerHeight - y
+			const maxRadius = Math.hypot(Math.max(x, right), Math.max(y, bottom))
 
 			document.documentElement.animate(
 				{
@@ -83,20 +75,31 @@ export const AnimatedThemeToggler = ({
 
 			await transition.finished
 		} catch {
-			onToggle(newIsDark)
+			onChange(newScheme)
 		} finally {
 			document.documentElement.classList.remove('no-transitions')
 			isTransitioning.current = false
 		}
-	}, [isDark, onToggle])
+	}, [resolvedTheme, onChange])
+
+	return handleThemeChange
+}
+
+export const ThemeToggleButton = ({
+	colorScheme,
+	resolvedTheme,
+	onChange,
+	className,
+}: AnimatedThemeSwitcherProps) => {
+	const handleThemeChange = useThemeTransition(resolvedTheme, onChange)
+	const isDark = resolvedTheme === 'dark'
 
 	return (
 		<Button
-			ref={buttonRef}
-			onClick={toggleTheme}
-			variant="ghost"
+			variant={colorScheme !== 'system' ? 'secondary' : 'ghost'}
 			size="icon"
-			className={cn('rounded-full', className)}
+			className={cn('rounded-full relative size-10', className)}
+			onClick={(e) => handleThemeChange(isDark ? 'light' : 'dark', e)}
 		>
 			<Icon
 				name="sun"
@@ -114,5 +117,49 @@ export const AnimatedThemeToggler = ({
 			/>
 			<span className="sr-only">Toggle theme</span>
 		</Button>
+	)
+}
+
+export const ThemeSystemButton = ({
+	colorScheme,
+	resolvedTheme,
+	onChange,
+	className,
+}: AnimatedThemeSwitcherProps) => {
+	const handleThemeChange = useThemeTransition(resolvedTheme, onChange)
+
+	return (
+		<Button
+			variant={colorScheme === 'system' ? 'secondary' : 'ghost'}
+			size="icon"
+			className={cn('rounded-full size-10', className)}
+			onClick={(e) => handleThemeChange('system', e)}
+		>
+			<Icon name="laptop" className="h-5 w-5" />
+			<span className="sr-only">System theme</span>
+		</Button>
+	)
+}
+
+// Componente completo (por si se necesita fuera del dock)
+export const AnimatedThemeSwitcher = ({
+	colorScheme,
+	resolvedTheme,
+	onChange,
+	className,
+}: AnimatedThemeSwitcherProps) => {
+	return (
+		<div className={cn('flex items-center gap-1', className)}>
+			<ThemeToggleButton
+				colorScheme={colorScheme}
+				resolvedTheme={resolvedTheme}
+				onChange={onChange}
+			/>
+			<ThemeSystemButton
+				colorScheme={colorScheme}
+				resolvedTheme={resolvedTheme}
+				onChange={onChange}
+			/>
+		</div>
 	)
 }

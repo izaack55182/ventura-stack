@@ -1,5 +1,5 @@
 import { generateSitemapIndex } from '@forge42/seo-tools/sitemap'
-import { createDomain } from '@/lib/misc'
+import { createDomain } from '@/utils/misc'
 import type { Route } from '@/rr/features/marketing/seo/routes/+types/sitemap'
 
 export const loader = async ({ request }: Route.LoaderArgs) => {

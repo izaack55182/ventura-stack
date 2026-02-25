@@ -18,6 +18,7 @@ export const iconNames = [
 	'log-out',
 	'layout-dashboard',
 	'layers',
+	'laptop',
 	'info',
 	'house',
 	'globe',

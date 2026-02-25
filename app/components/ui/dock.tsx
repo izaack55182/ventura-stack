@@ -4,7 +4,7 @@ import { type MotionValue, motion, useMotionValue, useSpring, useTransform } fro
 import type { PropsWithChildren } from 'react'
 import React, { useRef } from 'react'
 
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 export interface DockProps extends VariantProps<typeof dockVariants> {
 	className?: string
@@ -12,17 +12,18 @@ export interface DockProps extends VariantProps<typeof dockVariants> {
 	iconMagnification?: number
 	disableMagnification?: boolean
 	iconDistance?: number
+	gap?: number
 	direction?: 'top' | 'middle' | 'bottom'
 	children: React.ReactNode
 }
 
-const DEFAULT_SIZE = 40
-const DEFAULT_MAGNIFICATION = 60
+const DEFAULT_SIZE = 32
+const DEFAULT_MAGNIFICATION = 48
 const DEFAULT_DISTANCE = 140
 const DEFAULT_DISABLEMAGNIFICATION = false
 
 const dockVariants = cva(
-	'supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 mx-auto mt-8 flex h-[58px] w-max items-center justify-center gap-2 rounded-2xl border p-2 backdrop-blur-md'
+	'supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 mx-auto mt-8 flex h-[58px] w-max items-center justify-center rounded-2xl border px-4 py-2 backdrop-blur-md'
 )
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
@@ -34,6 +35,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
 			iconMagnification = DEFAULT_MAGNIFICATION,
 			disableMagnification = DEFAULT_DISABLEMAGNIFICATION,
 			iconDistance = DEFAULT_DISTANCE,
+			gap = 8,
 			direction = 'middle',
 			...props
 		},
@@ -63,6 +65,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
 				onMouseMove={(e) => mouseX.set(e.pageX)}
 				onMouseLeave={() => mouseX.set(Infinity)}
 				{...props}
+				style={{ gap }}
 				className={cn(dockVariants({ className }), {
 					'items-start': direction === 'top',
 					'items-center': direction === 'middle',
@@ -74,7 +77,6 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
 		)
 	}
 )
-
 Dock.displayName = 'Dock'
 
 export interface DockIconProps
@@ -100,7 +102,7 @@ const DockIcon = ({
 	...props
 }: DockIconProps) => {
 	const ref = useRef<HTMLDivElement>(null)
-	const padding = Math.max(6, size * 0.2)
+	const padding = 0
 	const defaultMouseX = useMotionValue(Infinity)
 
 	const distanceCalc = useTransform(mouseX ?? defaultMouseX, (val: number) => {

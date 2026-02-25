@@ -3,7 +3,7 @@ import type { SVGProps } from 'react'
 // TYPES
 import type { IconName } from '@/components/ui/icons/types'
 // UTILS
-import { cn } from '@/lib/misc'
+import { cn } from '@/utils/misc'
 
 // ASSETS
 const href = '/icons/sprite.svg'

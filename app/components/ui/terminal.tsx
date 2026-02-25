@@ -4,7 +4,7 @@ import type { MotionProps } from 'motion/react'
 import { motion, useInView } from 'motion/react'
 import { Children, createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 interface SequenceContextValue {
 	completeItem: (index: number) => void

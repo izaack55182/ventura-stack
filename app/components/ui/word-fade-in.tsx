@@ -1,6 +1,6 @@
 import { motion, type Variants } from 'framer-motion'
 
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 interface WordFadeInProps {
 	words: string

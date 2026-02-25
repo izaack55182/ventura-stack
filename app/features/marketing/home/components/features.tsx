@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from '@/utils/misc'
 import { motion } from "motion/react";
 import { Icon } from "@/components/ui/icon";
 import { FEATURES, STACK_COMPARISON_STATS } from "../constants";

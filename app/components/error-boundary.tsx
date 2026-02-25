@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { type ErrorResponse, isRouteErrorResponse, useParams, useRouteError } from 'react-router'
 
 // UTILS
-import { getErrorMessage } from '@/lib/misc'
+import { getErrorMessage } from '@/utils/misc'
 
 type StatusHandler = (info: {
 	error: ErrorResponse

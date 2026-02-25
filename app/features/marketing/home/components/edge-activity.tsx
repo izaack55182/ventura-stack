@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 import { LIGHTS, TOWERS } from '../constants'
 

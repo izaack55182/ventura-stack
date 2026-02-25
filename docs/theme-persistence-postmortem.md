@@ -22,7 +22,7 @@ Dashboard (light)   ← el servidor no puede leer la cookie → reset
 
 ### Bug 1 — Cookie firmada sin `maxAge` (cookie de sesión)
 
-**Archivo:** `app/lib/color-scheme.server.ts`
+**Archivo:** `/utils/color-scheme.server.ts`
 
 ```ts
 // ❌ ANTES — sin maxAge = cookie de sesión (se borra al cerrar el tab)

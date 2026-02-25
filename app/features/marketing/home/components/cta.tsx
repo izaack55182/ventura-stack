@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 const STATS = [
 	{ value: '310+', label: 'Edge locations' },

@@ -2,11 +2,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { RetroGrid } from '@/components/ui/retro-grid'
-import { useColorScheme } from '@/routes/resource/color-scheme'
 import { STACK_PILLS } from '../constants'
 
 export function Hero() {
-	const theme = useColorScheme()
 	return (
 		<section className="relative flex min-h-svh w-full flex-col items-center justify-center pb-6 px-4 text-center overflow-hidden">
 			{/* Background grid - Hidden on mobile to prevent GPU flicker */}

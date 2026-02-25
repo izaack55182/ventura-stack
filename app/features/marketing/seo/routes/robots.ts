@@ -1,5 +1,5 @@
 import { generateRobotsTxt } from '@forge42/seo-tools/robots'
-import { createDomain } from '@/lib/misc'
+import { createDomain } from '@/utils/misc'
 import type { Route } from '@/rr/features/marketing/seo/routes/+types/robots'
 
 export async function loader({ request }: Route.LoaderArgs) {

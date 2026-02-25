@@ -1,4 +1,4 @@
-import { getServerEnv } from '@/lib/env.server'
+import { getServerEnv } from '@/utils/env.server'
 
 const getMode = () => getServerEnv().NODE_ENV ?? 'development'
 const getAllowIndexing = () => getServerEnv().ALLOW_INDEXING !== 'false'

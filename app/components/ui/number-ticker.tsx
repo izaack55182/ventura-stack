@@ -2,7 +2,7 @@ import { useInView, useMotionValue, useSpring } from 'motion/react'
 import type { ComponentPropsWithoutRef } from 'react'
 import { useEffect, useRef } from 'react'
 
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 interface NumberTickerProps extends ComponentPropsWithoutRef<'span'> {
 	value: number

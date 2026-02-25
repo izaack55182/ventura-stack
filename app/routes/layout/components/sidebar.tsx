@@ -17,7 +17,7 @@ import {
 	SidebarMenuSubItem,
 } from '@/components/ui/sidebar'
 import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 interface NavItem {
 	label: string

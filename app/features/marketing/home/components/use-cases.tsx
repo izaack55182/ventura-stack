@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { MorphingText } from '@/components/ui/morphing-text'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 import { DASHBOARD_BARS, ECOMMERCE_PRODUCTS, USE_CASES_DATA } from '../constants'
 
 // ── Visuals ───────────────────────────────────────────────────────────────────

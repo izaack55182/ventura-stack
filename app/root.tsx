@@ -5,15 +5,13 @@
 	Outlet,
 	Scripts,
 	ScrollRestoration,
-	useRouteLoaderData,
 	data,
 } from 'react-router'
 
 // UTILS
-import { ClientHintCheck, getHints } from '@/lib/client-hints'
-import { type Theme } from '@/lib/theme'
-import { getColorScheme } from '@/lib/color-scheme.server'
-import { createDomain, getMeta } from '@/lib/misc'
+import { ClientHintCheck, getHints } from '@/utils/client-hints'
+import { getColorScheme } from '@/utils/color-scheme.server'
+import { createDomain, getMeta } from '@/utils/misc'
 
 // COMPONENTS
 import { EpicProgress } from './components/epic-progress'
@@ -21,7 +19,7 @@ import { GeneralErrorBoundary } from './components/error-boundary'
 const iconsHref = '/icons/sprite.svg'
 
 // ROUTES
-import { useColorScheme } from './routes/resource/color-scheme'
+import { useTheme } from './routes/resource/color-scheme'
 
 // CORE
 import type { Route } from './+types/root'
@@ -51,13 +49,16 @@ export const links: Route.LinksFunction = () => {
 
 export async function loader({ request }: Route.LoaderArgs) {
 	const hints = getHints(request)
-	const theme = getColorScheme(request) // Siempre retorna 'dark' o 'light', nunca 'system'
+	const colorScheme = await getColorScheme(request)
 	const origin = createDomain(request)
+
+	// Resuelve 'system' → tema real usando el hint del OS
+	const theme = colorScheme === 'system' ? hints.theme : colorScheme
 
 	return data({
 		requestInfo: {
 			hints,
-			userPrefs: { colorScheme: theme },
+			userPrefs: { colorScheme },
 		},
 		theme,
 		origin,
@@ -87,40 +88,10 @@ function Document({
 	return (
 		<html lang="es" className={colorScheme} suppressHydrationWarning={true}>
 			<head>
-				<script
-					nonce={nonce}
-					dangerouslySetInnerHTML={{
-						__html: `
-						(function() {
-							function syncTheme() {
-								try {
-									var match = document.cookie.match(/(?:^|;\\s*)kb-color-scheme=([^;]+)/);
-									if (!match) return;
-									var val = decodeURIComponent(match[1]);
-									if (val !== 'dark' && val !== 'light') return;
-									var current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-									if (val === current) return;
-									document.documentElement.style.visibility = 'hidden';
-									document.documentElement.classList.remove('light', 'dark');
-									document.documentElement.classList.add(val);
-									requestAnimationFrame(function() {
-										document.documentElement.style.visibility = '';
-									});
-								} catch (e) {}
-							}
-							syncTheme();
-							window.addEventListener('pageshow', syncTheme);
-							document.addEventListener('visibilitychange', function() {
-								if (!document.hidden) syncTheme();
-							});
-						})();
-						`,
-					}}
-				/>
 				<ClientHintCheck nonce={nonce} />
+				<Meta />
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
-				<Meta />
 				{allowIndexing ? null : <meta name="robots" content="noindex, nofollow" />}
 				<Links />
 			</head>
@@ -133,8 +104,8 @@ function Document({
 						__html: `window.ENV = ${JSON.stringify(env)}`,
 					}}
 				/>
-				<ScrollRestoration />
-				<Scripts />
+				<ScrollRestoration nonce={nonce} />
+				<Scripts nonce={nonce} />
 			</body>
 		</html>
 	)
@@ -143,12 +114,12 @@ function Document({
 
 export default function App({ loaderData }: Route.ComponentProps) {
 	const { ENV } = loaderData
-	const colorScheme = useColorScheme()
+	const theme = useTheme()
 	const allowIndexing = ENV?.ALLOW_INDEXING !== 'false'
 	const nonce = undefined
 
 	return (
-		<Document nonce={nonce} env={ENV} colorScheme={colorScheme} allowIndexing={allowIndexing}>
+		<Document nonce={nonce} env={ENV} colorScheme={theme} allowIndexing={allowIndexing}>
 			<Outlet />
 			<EpicProgress />
 		</Document>
@@ -158,20 +129,4 @@ export default function App({ loaderData }: Route.ComponentProps) {
 export function Layout({ children }: { children: React.ReactNode }) {
 	return children
 }
-
-export function ErrorBoundary() {
-	return (
-		<Document colorScheme="light">
-			<GeneralErrorBoundary
-				statusHandlers={{
-					404: () => (
-						<div className="flex flex-col items-center gap-4">
-							<h1 className="text-9xl font-black text-primary/20">404</h1>
-							<p className="text-xl font-medium">Página no encontrada</p>
-						</div>
-					),
-				}}
-			/>
-		</Document>
-	)
-}
+export const ErrorBoundary = GeneralErrorBoundary

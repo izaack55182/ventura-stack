@@ -16,6 +16,7 @@ export const iconNames = [
 	'moon',
 	'menu',
 	'log-out',
+	'laptop',
 	'layout-dashboard',
 	'layers',
 	'info',

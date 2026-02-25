@@ -2,8 +2,8 @@ import type { MetaFunction } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Icon, type IconName } from '@/components/ui/icon'
-import { createDomain, getMeta } from '@/lib/misc'
-import { cn } from '@/lib/utils'
+import { createDomain, getMeta } from '@/utils/misc'
+import { cn } from '@/utils/misc'
 
 export async function loader({ request }: { request: Request }) {
 	const origin = createDomain(request)

@@ -1,11 +1,11 @@
 import { Link } from 'react-router'
-import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
+import { ColorSchemeSwitchManual, ColorSchemeSwitchSystem } from '@/components/color-scheme-switch'
 import { buttonVariants } from '@/components/ui/button'
 import { Dock, DockIcon } from '@/components/ui/dock'
 import { Icon } from '@/components/ui/icon'
 import { Separator } from '@/components/ui/separator'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { cn } from '@/lib/misc'
+import { cn } from '@/utils/misc'
 import Logo from './logo'
 import { MobileNavigation } from './public-mobile-navigation'
 
@@ -18,7 +18,8 @@ export function Header() {
 					<TooltipProvider>
 						<Dock
 							direction="middle"
-							className="bg-background/60 backdrop-blur-xl border border-border/40 shadow-2xl rounded-full px-3"
+							gap={6}
+							className="bg-background/60 backdrop-blur-xl border border-border/40 shadow-2xl rounded-full px-4"
 						>
 							{/* --- HOME --- */}
 							<DockIcon>
@@ -40,8 +41,7 @@ export function Header() {
 								</Tooltip>
 							</DockIcon>
 
-							<Separator orientation="vertical" className="h-6 mx-1" />
-
+							<Separator orientation="vertical" className="h-6 self-center" />
 							{/* --- DX --- */}
 							<DockIcon>
 								<Tooltip>
@@ -142,8 +142,7 @@ export function Header() {
 								</Tooltip>
 							</DockIcon>
 
-							<Separator orientation="vertical" className="h-6 mx-1" />
-
+							<Separator orientation="vertical" className="h-6 mx-2" />
 							{/* --- DASHBOARD --- */}
 							<DockIcon>
 								<Tooltip>
@@ -170,12 +169,21 @@ export function Header() {
 							<DockIcon>
 								<Tooltip>
 									<TooltipTrigger asChild>
-										<div className="size-full flex items-center justify-center">
-											<ColorSchemeSwitch />
-										</div>
+										<ColorSchemeSwitchManual />
 									</TooltipTrigger>
 									<TooltipContent side="bottom">
 										<p>Tema</p>
+									</TooltipContent>
+								</Tooltip>
+							</DockIcon>
+
+							<DockIcon>
+								<Tooltip>
+									<TooltipTrigger asChild>
+										<ColorSchemeSwitchSystem />
+									</TooltipTrigger>
+									<TooltipContent side="bottom">
+										<p>Sistema</p>
 									</TooltipContent>
 								</Tooltip>
 							</DockIcon>
@@ -184,7 +192,6 @@ export function Header() {
 				</div>
 			</div>
 
-			{/* --- MOBILE HEADER BAR --- */}
 			<div className="md:hidden flex items-center justify-between w-full h-16 px-6 bg-background/80 backdrop-blur-lg border-b border-border/10 pointer-events-auto">
 				<Logo variant="long" className="h-10 w-auto" />
 				<MobileNavigation />

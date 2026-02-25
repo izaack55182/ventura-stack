@@ -1,7 +1,7 @@
 import { useNavigation } from 'react-router'
 import { Progress } from './ui/progress-bar'
 import { useEffect, useState } from 'react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 /**
  * Standard progress bar component that appears during navigation.

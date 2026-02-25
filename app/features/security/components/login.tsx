@@ -1,5 +1,6 @@
 import { Form, Link, type MetaFunction } from 'react-router'
-import { createDomain, getMeta } from '@/lib/misc'
+import { createDomain, getMeta } from '@/utils/misc'
+import { Button } from '@/components/ui/button'
 
 export async function loader({ request }: { request: Request }) {
 	const origin = createDomain(request)
@@ -72,12 +73,14 @@ export default function Login() {
 						className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 					/>
 				</div>
-				<button
+				<Button
 					type="submit"
+					variant="default"
+					size="lg"
 					className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full"
 				>
-					Sign In
-				</button>
+					<Link to="/c/dashboard">Sign In</Link>
+				</Button>
 			</Form>
 
 			<div className="text-center text-sm text-muted-foreground">

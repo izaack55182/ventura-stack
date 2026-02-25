@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/misc'
 
 const BentoGrid = ({ children, className }: { children: ReactNode; className?: string }) => {
 	return (

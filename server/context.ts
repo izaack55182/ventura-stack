@@ -1,5 +1,5 @@
 import { type Context } from 'hono'
-import { getClientEnv, getServerEnv, initEnv } from '../app/lib/env.server'
+import { getClientEnv, getServerEnv, initEnv } from '@/utils/env.server'
 
 export const getLoadContext = async (c: Context) => {
 	// initialize the server environment with Cloudflare env
