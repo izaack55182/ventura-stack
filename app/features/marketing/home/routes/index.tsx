@@ -4,7 +4,9 @@ import type { MetaFunction } from 'react-router';
 import Home from '../components/home';
 
 export async function loader() {
-    return { title: "Codenity Stack - Home" };
+    return {
+        title: "Codenity Stack - Home"
+    };
 }
 
 export default function Index() {

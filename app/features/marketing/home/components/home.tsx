@@ -8,7 +8,6 @@ import { Hero } from './hero'
 import { Metrics } from './metrics'
 import { TerminalSection } from './terminal-section'
 import { UseCases } from './use-cases'
-import { Testimonials } from './testimonials'
 
 // ─── COMPONENT ───────────────────────────────────────────────────────────────
 
@@ -20,7 +19,6 @@ export default function Home() {
 			<DeveloperExperience />
 			<UseCases />
 			<Features />
-			<Testimonials />
 			<BackendChoice />
 			<DatabaseChoice />
 			<Architecture />
