@@ -5,8 +5,11 @@ import { defineConfig } from 'vite'
 import { iconsSpritesheet } from 'vite-plugin-icons-spritesheet'
 import tsconfigPaths from 'vite-tsconfig-paths'
 import serverAdapter from 'hono-react-router-adapter/vite'
-
+import path from "path";
 export default defineConfig({
+	ssr: {
+		noExternal: ['react-tweet'],
+	},
 	plugins: [
 		tailwindcss(),
 		reactRouter(),
@@ -24,4 +27,10 @@ export default defineConfig({
 			entry: 'server/index.ts',
 		}),
 	],
+	resolve: {
+    alias: {
+      // 2. Le dices a Vite que "@" significa "ve a la carpeta app"
+      "@": path.resolve(__dirname, "./app"),
+    },
+  },
 })

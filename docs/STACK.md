@@ -24,45 +24,64 @@
 ```
 codenity-stack/
 ├── app/
-│   ├── root.tsx              # Layout raíz, tema, meta tags
-│   ├── routes.ts             # Router central (importa features)
-│   ├── entry.server.tsx      # SSR entry point
+│   ├── root.tsx                    # Layout raíz, tema, meta tags, ENV
+│   ├── routes.ts                   # Router central (compone todas las features)
+│   ├── entry.server.tsx            # SSR entry point
 │   │
-│   ├── features/             # ★ Módulos de negocio
-│   │   ├── marketing/        #   Landing page, home
-│   │   ├── auth/             #   Login, registro
-│   │   └── erp/              #   Dashboard, settings, users, inventory
+│   ├── features/                   # ★ Módulos de negocio
+│   │   ├── marketing/              #   Landing page (home pública, SEO)
+│   │   ├── security/               #   Login, flujo de autenticación
+│   │   ├── core/                   #   Dashboard principal y navegación app
+│   │   ├── crm/                    #   Cliente, leads, oportunidades
+│   │   ├── user/                   #   Gestión de cuenta y perfil
+│   │   ├── settings/               #   Configuración global de la app
+│   │   ├── accounting/             #   Contabilidad y finanzas
+│   │   ├── inventory/              #   Inventario y stock
+│   │   ├── invoicing/              #   Facturación
+│   │   └── analytics/              #   KPIs, paneles analíticos
 │   │
-│   ├── layouts/              # Layouts compartidos
-│   │   ├── public-header.tsx  #   Header con Dock + navegación + tema
-│   │   └── public-layout.tsx  #   Wrapper con header + children
+│   ├── routes/
+│   │   └── layout/                 # Layouts compartidos para grupos de rutas
+│   │       ├── layout-public.tsx   #   Layout público (landing, marketing)
+│   │       ├── layout-app.tsx      #   Layout de aplicación autenticada (/c)
+│   │       └── components/         #   Header, sidebar, footer públicos, etc.
 │   │
-│   ├── components/           # Componentes globales reutilizables
-│   │   ├── ui/               #   shadcn/ui + MagicUI (genéricos)
-│   │   └── color-scheme-switch.tsx  # Toggle de tema
+│   ├── components/                 # Componentes globales reutilizables
+│   │   ├── ui/                     #   shadcn/ui + MagicUI (genéricos)
+│   │   ├── epic-progress.tsx       #   Barra de progreso global
+│   │   └── error-boundary.tsx      #   Error boundary global
 │   │
-│   ├── lib/                  # Utilidades compartidas
-│   │   ├── utils.ts          #   cn() helper (shadcn)
-│   │   ├── theme.server.ts   #   Cookie de tema (server-only)
-│   │   ├── client-hints.tsx  #   Client hints del navegador
-│   │   └── request-info.ts   #   Utilidades de request
+│   ├── utils/                      # Utilidades compartidas
+│   │   ├── env.server.ts           #   Variables de entorno
+│   │   ├── color-scheme.server.ts  #   Cookie de tema (server-only)
+│   │   ├── client-hints.tsx        #   Client hints del navegador
+│   │   ├── headers.server.ts       #   Utilidades de headers
+│   │   └── misc.ts                 #   Helpers varios (dominio, etc.)
 │   │
-│   ├── hooks/                # Custom hooks
-│   └── styles/               # CSS global
-│       ├── tailwind.css      #   Tokens, temas, View Transition CSS
-│       └── font.css          #   Tipografía (Plus Jakarta)
+│   ├── utils/hooks/                # Custom hooks
+│   │   ├── use-mobile.tsx
+│   │   └── use-reduced-motion.tsx
+│   │
+│   └── styles/                     # CSS global
+│       ├── tailwind.css            #   Tokens, temas, View Transition CSS
+│       └── font.css                #   Tipografía
 │
-├── functions/                # Cloudflare Pages Functions
-│   └── [[path]].ts           #   Catch-all handler
+├── functions/                      # Cloudflare Pages Functions
+│   └── [[path]].ts                 #   Catch-all handler (SSR con React Router)
 │
-├── public/                   # Archivos estáticos
+├── public/                         # Archivos estáticos
 │   ├── favicons/
-│   ├── fonts/
+│   ├── icons/
 │   └── images/
 │
-├── vite.config.ts            # Configuración de Vite
-├── tsconfig.json             # TypeScript config
-├── wrangler.jsonc            # Cloudflare Worker config
+├── server/                         # Lógica server-side adicional (middlewares)
+│   ├── middleware/
+│   └── index.ts
+│
+├── vite.config.ts                  # Configuración de Vite + React Router + Cloudflare
+├── tsconfig.json                   # TypeScript config (paths "@/")
+├── wrangler.jsonc                  # Cloudflare Worker config
+├── components.json                 # Configuración shadcn/ui
 └── package.json
 ```
 
@@ -70,59 +89,106 @@ codenity-stack/
 
 ## Arquitectura Modular (Features)
 
-Cada feature es un módulo independiente con sus propias rutas, componentes y lógica.
+Cada feature es un módulo independiente con sus propias rutas, componentes y lógica de dominio.
 
 ### Estructura de una Feature
 
 ```
-features/
-└── [feature-name]/
-    ├── routes.tsx            # Definición de rutas del módulo
-    ├── components/           # Componentes exclusivos de la feature
-    │   ├── layout.tsx        #   Layout específico de la feature
-    │   ├── dashboard.tsx     #   Páginas/rutas
-    │   └── ...
-    └── [sub-feature]/        # Sub-módulos opcionales
-        ├── routes/
-        └── components/
+app/
+└── features/
+    └── [feature-name]/
+        ├── routes.ts[x]         # Definición de rutas del módulo
+        ├── routes/              # (opcional) Subrutas de la feature
+        │   └── index.tsx
+        ├── components/          # Componentes exclusivos de la feature
+        │   └── ...
+        └── [sub-feature]/       # (opcional) Sub-módulos adicionales
+            ├── routes/
+            └── components/
 ```
 
-### Registro de Rutas
+### Registro de Rutas (router central)
 
-Cada feature exporta un array de rutas que se compone en `routes.ts`:
+Cada feature exporta un array de rutas que se compone en `app/routes.ts`.  
+Convenciones de URL:
+
+- `/` → rutas públicas (marketing)
+- `/c/*` → aplicación autenticada (core, crm, accounting, etc.)
+- `/r/*` → resource routes (acciones como cambio de tema)
+
+Ejemplo real simplificado de `app/routes.ts`:
 
 ```typescript
-// app/routes.ts
-import { marketingRoutes } from "./features/marketing/routes";
-import { authRoutes } from "./features/auth/routes";
-import { erpRoutes } from "./features/erp/routes";
+import { layout, prefix, type RouteConfig, route } from '@react-router/dev/routes'
+import { accountingRoutes } from './features/accounting/routes'
+import { analyticsRoutes } from './features/analytics/routes'
+import { coreRoutes } from './features/core/routes'
+import { crmRoutes } from './features/crm/routes'
+import { inventoryRoutes } from './features/inventory/routes'
+import { invoicingRoutes } from './features/invoicing/routes'
+import { marketingRoutes } from './features/marketing/routes'
+import { securityRoutes } from './features/security/routes'
+import { settingsRoutes } from './features/settings/routes'
+import { userRoutes } from './features/user/routes'
 
 export default [
-    ...marketingRoutes,
-    ...authRoutes,
-    ...erpRoutes,
-] satisfies RouteConfig;
+  // 1. PUBLIC / MARKETING
+  ...marketingRoutes,
+
+  // 2. AUTHENTICATION (SECURITY)
+  ...securityRoutes,
+
+  // 3. APPLICATION (CENTRALIZED)
+  ...prefix('c', [
+    layout('routes/layout/layout-app.tsx', [
+      ...coreRoutes,
+      ...crmRoutes,
+      ...userRoutes,
+      ...settingsRoutes,
+      ...accountingRoutes,
+      ...inventoryRoutes,
+      ...invoicingRoutes,
+      ...analyticsRoutes,
+    ]),
+  ]),
+
+  // 4. RESOURCE ROUTES
+  ...prefix('r', [
+    route('color-scheme', 'routes/resource/color-scheme.tsx'),
+  ]),
+
+  // 5. SYSTEM / ERRORS
+  route('404', 'routes/404.tsx'),
+  route('500', 'routes/500.tsx'),
+  route('*', 'routes/catch-all.tsx'),
+] satisfies RouteConfig
 ```
 
-### Ejemplo: Feature Auth
+### Ejemplo: Feature Marketing (Home pública)
 
 ```typescript
-// app/features/auth/routes.tsx
-import { layout, route } from '@react-router/dev/routes'
+// app/features/marketing/home/routes/index.tsx
+import type { MetaFunction } from 'react-router'
+import Home from '../components/home'
 
-export const authRoutes = [
-    layout('features/auth/components/layout.tsx', [
-        route('login', 'features/auth/components/login.tsx'),
-        route('register', 'features/auth/components/register.tsx'),
-    ]),
-]
+export async function loader() {
+  return { title: 'Codenity Stack - Home' }
+}
+
+export default function Index() {
+  return <Home />
+}
+
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+  return [{ title: data?.title ?? 'Codenity Stack' }]
+}
 ```
 
 ### Agregar una nueva Feature
 
-1. Crear `app/features/[nombre]/routes.tsx`
-2. Crear `app/features/[nombre]/components/`
-3. Importar y spread en `app/routes.ts`
+1. Crear `app/features/[nombre]/routes.ts[x]` exportando un array de rutas.
+2. Crear `app/features/[nombre]/components/` con los componentes específicos.
+3. Importar la nueva feature y hacer `...miNuevaFeatureRoutes` en `app/routes.ts`.
 
 ---
 

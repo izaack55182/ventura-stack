@@ -167,6 +167,13 @@ export const MINI_METRICS: MiniMetric[] = [
 	{ label: 'Tasa de Error', value: '0.01%', change: '-0.02%' },
 ]
 
+export const TESTIMONIAL_TWEETS = [
+	'1459941582912827398', // Radix UI / Performance
+	'1544460933753229312', // Jarred Sumner (Bun)
+	'1755918225265848658', // Hono JS v4
+	'1456407168291278851', // Hono JS v4
+]
+
 export const CHART_DATA = [38, 52, 45, 61, 55, 72, 68, 80, 74, 88, 82, 95]
 
 export const LIVE_ROUTES = [

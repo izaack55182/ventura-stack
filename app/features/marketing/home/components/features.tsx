@@ -180,10 +180,10 @@ export function Features() {
     const activeFeature = FEATURES[activeIndex];
 
     return (
-        <section id="features" className="w-full px-4 py-12 md:py-24 lg:py-32 bg-background overflow-hidden">
+        <section id="features" className="w-full px-4 py-12 md:py-24 lg:py-32 bg-background overflow-clip scroll-mt-32">
             <div className="mx-auto max-w-[1400px]">
                 {/* Section header */}
-                <div className="mb-12 md:mb-20 lg:mb-32 flex flex-col items-center gap-4 text-center">
+                <div className="mb-12 md:mb-20 lg:mb-24 flex flex-col items-center gap-4 text-center">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
@@ -219,14 +219,14 @@ export function Features() {
                 </div>
 
                 {/* Two Column Layout */}
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 xl:gap-32 items-center">
+                <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 xl:gap-32 items-start">
                     {/* Left: Morphing Text */}
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
-                        className="space-y-2"
+                        className="space-y-2 lg:sticky lg:top-32"
                     >
                         <div className="space-y-2">
                             <h3 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-foreground">

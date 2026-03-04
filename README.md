@@ -54,6 +54,6 @@ Este stack toma inspiración de grandes referentes del ecosistema:
 - **Hybrid Backend Architecture**: Agilidad con **Hono** para servicios rápidos y potencia de **Java** para procesos de misión crítica empresariales.
 - **Cloudflare Edge Ready**: Optimizado para despliegues globales con baja latencia.
 - **Dockerized Workflow**: Contenerización completa para asegurar que el entorno sea idéntico de desarrollo a producción.
-- **Feature-Based Architecture**: Organización modular (Marketing, ERP, Auth) para escalabilidad real.
+- **Feature-Based Architecture**: Organización modular por dominios de negocio (Marketing, Security, Core, CRM, Accounting, Inventory, Invoicing, Analytics, Settings, User) para escalabilidad real.
 - **SSR Dark Mode**: Sistema de modo oscuro basado en *Client Hints* para una UX sin parpadeos.
 - **Tailwind v4 & Magic UI**: Estilos modernos con variables CSS nativas y componentes visuales impactantes.
