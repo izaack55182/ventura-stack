@@ -2,11 +2,17 @@
 @import "tw-animate-css";
 
 /* CUSTOM DARK VARIANT */
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark {
+    &:where(.dark *, .dark) { @slot; }
+    &:where(.system *, .system) {
+        @media (prefers-color-scheme: dark) { @slot; }
+    }
+}
+
 @plugin "tailwindcss-animate";
 @plugin "tailwindcss-radix";
 
-@theme {
+@theme inline{
 	--font-sans:
 		"Plus Jakarta", "Plus Jakarta Fallback", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
 		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
@@ -353,7 +359,6 @@
 	}
 }
 
-/* ── Magic UI: AnimatedShinyText ── */
 @keyframes shimmer {
 
 	0%,
@@ -381,16 +386,9 @@
 		}
 	}
 }
-
 @utility animate-shimmer {
 	animation: shimmer 2s infinite;
 	background-size: var(--shimmer-width) 100%;
 	background-position: 0 0;
 	background-repeat: no-repeat;
-}
-
-/* ── Global Suppression ── */
-.no-transitions * {
-	transition: none !important;
-	animation-duration: 0.01ms !important;
 }

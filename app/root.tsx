@@ -23,8 +23,6 @@ import { useTheme } from './routes/resource/color-scheme'
 
 // CORE
 import type { Route } from './+types/root'
-import fontStyleSheetUrl from './styles/font.css?url'
-import tailwindStyleSheetUrl from './styles/tailwind.css?url'
 import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png'
 import faviconAssetUrl from '/favicons/favicon.png'
 
@@ -42,8 +40,8 @@ export const links: Route.LinksFunction = () => {
 		{ rel: 'apple-touch-icon', href: appleTouchIconAssetUrl },
 		{ rel: 'manifest', href: '/site.webmanifest', crossOrigin: 'use-credentials' } as const,
 		{ rel: 'icon', type: 'image/svg+xml', href: faviconAssetUrl },
-		{ rel: 'stylesheet', href: tailwindStyleSheetUrl },
-		{ rel: 'stylesheet', href: fontStyleSheetUrl },
+		{ rel: 'stylesheet', href: '/app/styles/tailwind.css' },
+		{ rel: 'stylesheet', href: '/app/styles/font.css' },
 	].filter(Boolean)
 }
 
@@ -81,7 +79,7 @@ function Document({
 }: {
 	children: React.ReactNode
 	nonce?: string
-	colorScheme: string  // requerida — siempre pásala desde App o ErrorBoundary
+	colorScheme: string // requerida — siempre pásala desde App o ErrorBoundary
 	env?: Record<string, string | undefined>
 	allowIndexing?: boolean
 }) {
@@ -110,7 +108,6 @@ function Document({
 		</html>
 	)
 }
-
 
 export default function App({ loaderData }: Route.ComponentProps) {
 	const { ENV } = loaderData
