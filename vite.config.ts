@@ -57,24 +57,19 @@ export default defineConfig({
 		serverAdapter({
 			entry: 'server/index.ts',
 			exclude: [
-				// Vite internals
-				/^\/@.+/,
+				// defaults de @hono/vite-dev-server
+				/.*\.css$/,
+				/.*\.ts$/,
+				/.*\.tsx$/,
+				/^\/@.+$/,
+				/\?t\=\d+$/,
+				/^\/favicon\.ico$/,
+				/^\/static\/.+/,
 				/^\/node_modules\/.*/,
-				/\/__vite.*/,
-				// Assets
 				'/assets/**',
 				'/src/app/**',
-				// Archivos de código que Vite sirve directamente
-				/\.tsx?$/,
-				/\.jsx?$/,
-				/\.css$/,
-				/\.svg$/,
-				/\.png$/,
-				// Vite import suffixes — original + con timestamp
 				/\?(?:inline|url|no-inline|raw|import(?:&(?:inline|url|no-inline|raw)?)?)$/,
-				/\?t=.*&url/,
-				/\?t=\d+$/,
-				/\?direct$/,
+				/\?t=\d+&url$/,
 			],
 		}),
 	],

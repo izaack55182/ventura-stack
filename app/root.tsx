@@ -34,7 +34,6 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
 }
 
 export const links: Route.LinksFunction = () => {
-	const isDev = import.meta.env.DEV
 	return [
 		{ rel: 'preload', href: iconsHref, as: 'image' },
 		{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -45,8 +44,6 @@ export const links: Route.LinksFunction = () => {
 		{ rel: 'icon', type: 'image/svg+xml', href: faviconAssetUrl },
 		{ rel: 'stylesheet', href: tailwindStyleSheetUrl },
 		{ rel: 'stylesheet', href: fontStyleSheetUrl },
-		{ rel: 'stylesheet', href: isDev ? '/app/styles/tailwind.css' : tailwindStyleSheetUrl },
-		{ rel: 'stylesheet', href: isDev ? '/app/styles/font.css' : fontStyleSheetUrl },
 	].filter(Boolean)
 }
 
