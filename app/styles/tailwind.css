@@ -344,9 +344,7 @@
 		background-repeat: no-repeat;
 	}
 }
-
 @keyframes shimmer {
-
 	0%,
 	90%,
 	100% {
@@ -392,3 +390,4 @@
 	background-position: 0 0;
 	background-repeat: no-repeat;
 }
+

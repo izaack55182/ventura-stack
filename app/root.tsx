@@ -23,6 +23,8 @@ import { useTheme } from './routes/resource/color-scheme'
 
 // CORE
 import type { Route } from './+types/root'
+import fontStyleSheetUrl from './styles/font.css?url'
+import tailwindStyleSheetUrl from './styles/tailwind.css?url'
 import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png'
 import faviconAssetUrl from '/favicons/favicon.png'
 
@@ -32,6 +34,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
 }
 
 export const links: Route.LinksFunction = () => {
+	const isDev = import.meta.env.DEV
 	return [
 		{ rel: 'preload', href: iconsHref, as: 'image' },
 		{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -40,8 +43,10 @@ export const links: Route.LinksFunction = () => {
 		{ rel: 'apple-touch-icon', href: appleTouchIconAssetUrl },
 		{ rel: 'manifest', href: '/site.webmanifest', crossOrigin: 'use-credentials' } as const,
 		{ rel: 'icon', type: 'image/svg+xml', href: faviconAssetUrl },
-		{ rel: 'stylesheet', href: '/app/styles/tailwind.css' },
-		{ rel: 'stylesheet', href: '/app/styles/font.css' },
+		{ rel: 'stylesheet', href: tailwindStyleSheetUrl },
+		{ rel: 'stylesheet', href: fontStyleSheetUrl },
+		{ rel: 'stylesheet', href: isDev ? '/app/styles/tailwind.css' : tailwindStyleSheetUrl },
+		{ rel: 'stylesheet', href: isDev ? '/app/styles/font.css' : fontStyleSheetUrl },
 	].filter(Boolean)
 }
 
