@@ -35,7 +35,6 @@ export function initEnv(runtimeEnv?: unknown) {
 	return env
 }
 export function getServerEnv() {
-	if (env) return env
 	return initEnv()
 }
 

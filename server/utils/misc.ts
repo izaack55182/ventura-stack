@@ -1,8 +1,7 @@
-import { getServerEnv } from '@/utils/env.server'
+import { initEnv } from '@/utils/env.server'
 
-const getMode = () => getServerEnv().NODE_ENV ?? 'development'
-const getAllowIndexing = () => getServerEnv().ALLOW_INDEXING !== 'false'
-const getIsDev = () => getMode() === 'development'
-const getIsProd = () => getMode() === 'production'
+const getMode = (env: ReturnType<typeof initEnv>) => env.NODE_ENV ?? 'development'
 
-export { getIsProd as IS_PROD, getIsDev as IS_DEV, getAllowIndexing as ALLOW_INDEXING }
+export const IS_PROD = (env: ReturnType<typeof initEnv>) => getMode(env) === 'production'
+export const IS_DEV = (env: ReturnType<typeof initEnv>) => getMode(env) === 'development'
+export const ALLOW_INDEXING = (env: ReturnType<typeof initEnv>) => env.ALLOW_INDEXING !== 'false'

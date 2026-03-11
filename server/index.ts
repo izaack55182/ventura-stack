@@ -8,6 +8,7 @@ import { epicLogger } from './middleware/epic-logger.ts'
 import { removeTrailingSlash } from './middleware/remove-trailing-slash.ts'
 import { secureHeadersMiddleware } from './middleware/secure-headers.ts'
 import { rateLimitMiddleware } from './middleware/rate-limit.ts'
+import { initEnv } from '@/utils/env.server.ts'
 
 const app = new Hono()
 
@@ -41,15 +42,13 @@ app.use('*', rateLimitMiddleware)
 app.use('*', poweredBy({ serverName: 'CODENITY' }))
 
 // No indexing if configured
-if (!ALLOW_INDEXING()) {
-	app.use(
-		'*',
-		createMiddleware(async (c, next) => {
-			c.header('X-Robots-Tag', 'noindex, nofollow')
-			await next()
-		})
-	)
-}
+app.use('*', createMiddleware(async (c, next) => {
+	const env = initEnv(c.env)
+	if (!ALLOW_INDEXING(env)) {
+		c.header('X-Robots-Tag', 'noindex, nofollow')
+	}
+	await next()
+}))
 
 // Export load context for adapter
 export { getLoadContext }
