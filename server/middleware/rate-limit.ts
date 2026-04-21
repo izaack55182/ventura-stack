@@ -26,7 +26,6 @@ const getRateLimitConfig = (c: Context) => {
 }
 
 export const rateLimitMiddleware = createMiddleware(async (c, next) => {
-	// ✅ Sin estado global, se crea por request
 	const { general, strong, strongest } = getRateLimitConfig(c)
 
 	const path = c.req.url

@@ -15,7 +15,6 @@ const app = new Hono()
 app.use('*', epicLogger())
 app.use(removeTrailingSlash)
 
-// SVG MIME Type Fix (Ensures icons are rendered correctly by the browser)
 app.use('*', async (c, next) => {
 	await next()
 	if (c.req.path.endsWith('.svg')) {
