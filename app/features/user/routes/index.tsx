@@ -23,7 +23,7 @@ export default function Users() {
 						Administra los usuarios del sistema, sus roles y estados de cuenta.
 					</p>
 				</div>
-				<Button className="h-11 px-6 shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95">
+				<Button size="lg" variant="outline">
 					<Icon name="users" className="size-4 mr-2" />
 					Nuevo Usuario
 				</Button>
@@ -111,14 +111,12 @@ export default function Users() {
 												<Button
 													variant="ghost"
 													size="icon"
-													className="size-8 opacity-0 group-hover:opacity-100 transition-all text-muted-foreground hover:text-primary hover:bg-primary/10"
 												>
 													<Icon name="layout-dashboard" className="size-4" />
 												</Button>
 												<Button
 													variant="ghost"
 													size="icon"
-													className="size-8 opacity-0 group-hover:opacity-100 transition-all text-muted-foreground hover:text-destructive hover:bg-destructive/10"
 												>
 													<Icon name="x" className="size-4" />
 												</Button>

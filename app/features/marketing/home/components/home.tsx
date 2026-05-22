@@ -5,7 +5,6 @@ import { DatabaseChoice } from './database-choice'
 import { DeveloperExperience } from './developer-experience'
 import { Features } from './features'
 import { Hero } from './hero'
-import { Metrics } from './metrics'
 import { TerminalSection } from './terminal-section'
 import { UseCases } from './use-cases'
 
@@ -13,9 +12,8 @@ import { UseCases } from './use-cases'
 
 export default function Home() {
 	return (
-		<div className="relative w-full flex flex-col items-center bg-background">
+		<>
 			<Hero />
-			<Metrics />
 			<DeveloperExperience />
 			<UseCases />
 			<Features />
@@ -24,6 +22,6 @@ export default function Home() {
 			<Architecture />
 			<TerminalSection />
 			<CTA />
-		</div>
+		</>
 	)
 }

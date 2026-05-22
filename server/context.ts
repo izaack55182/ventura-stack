@@ -1,24 +1,39 @@
 import { type Context } from 'hono'
-import { getClientEnv, getServerEnv, initEnv } from '@/utils/env.server'
-
+import { getClientEnv, initEnv, getServerEnv, type ServerEnv } from '@/utils/env.server'
+/**
+ * La función getLoadContext es el puente final entre Cloudflare y React Router.
+ * Aquí nos aseguramos de que el 'env' esté validado por Zod antes de pasarlo a los loaders.
+ */
 export const getLoadContext = async (c: Context) => {
-	// initialize the server environment with Cloudflare env
-	const env = initEnv(c.env)
+    const rawEnv = c.env || {}
+    const env = Object.keys(rawEnv).length > 0 ? initEnv(rawEnv) : getServerEnv()
 
-	return {
-		isProductionDeployment: env.APP_ENV === 'production',
-		env,
-		clientEnv: getClientEnv(),
-		// We do not add this to AppLoadContext type because it's not needed in the loaders, but it's used above to handle requests
-		body: c.body,
-	}
+    return {
+        isProductionDeployment: env.APP_ENV === 'production',
+        env,
+        clientEnv: getClientEnv(),
+        cloudflare: {
+            env: rawEnv,
+        },
+    }
 }
 
 interface LoadContext extends Awaited<ReturnType<typeof getLoadContext>> { }
 
 /**
- * Declare our loaders and actions context type
+ * Declaración de tipos para que TypeScript reconozca el contexto en loaders y actions
  */
+// server.ts
 declare module 'react-router' {
-	interface AppLoadContext extends Omit<LoadContext, 'body'> { }
+    interface AppLoadContext {
+        isProductionDeployment: boolean
+        env: ServerEnv
+        clientEnv: ReturnType<typeof getClientEnv>
+        cloudflare: {
+            env: {
+                DB: unknown
+                [key: string]: unknown
+            }
+        }
+    }
 }

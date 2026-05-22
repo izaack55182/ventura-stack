@@ -1,3 +1,4 @@
+import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
 import { Link } from 'react-router'
 
 export function Footer() {
@@ -26,6 +27,12 @@ export function Footer() {
 					<p className="text-[10px] uppercase tracking-widest text-muted-foreground/40">
 						Codenity Stack © 2026
 					</p>
+				</div>
+				<div className="flex items-center gap-8">
+					<p className="text-[13px] font-medium text-muted-foreground flex items-center gap-1">
+						<span className="text-foreground font-bold">Claux </span>
+					</p>
+					<ColorSchemeSwitch />
 				</div>
 			</div>
 		</footer>

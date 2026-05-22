@@ -11,8 +11,8 @@ import { z } from 'zod'
 
 export const ColorSchemeSchema = z
 	.enum(['dark', 'light', 'system']) // Possible color schemes
-	.default('system') // If there's no cookie, default to "system"
-	.catch('system') // In case of an error, default to "system"
+	.default('light') // If there's no cookie, default to "system"
+	.catch('light') // In case of an error, default to "system"
 
 export type ColorScheme = z.infer<typeof ColorSchemeSchema>
 
@@ -54,7 +54,7 @@ export function useColorScheme() {
 		return optimisticMode
 	}
 
-	return requestInfo.userPrefs.colorScheme ?? 'system'
+	return requestInfo.userPrefs.colorScheme ?? 'light'
 }
 
 /**
@@ -65,7 +65,7 @@ export function useTheme() {
 	const requestInfo = useRequestInfo()
 	const optimisticMode = useOptimisticColorScheme()
 
-	const preference = optimisticMode ?? requestInfo.userPrefs.colorScheme ?? 'system'
+	const preference = optimisticMode ?? requestInfo.userPrefs.colorScheme ?? 'light'
 
 	if (preference === 'system') {
 		return hints.theme

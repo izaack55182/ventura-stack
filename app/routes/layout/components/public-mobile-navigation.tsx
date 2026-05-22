@@ -26,7 +26,6 @@ export function MobileNavigation() {
 					<Button
 						variant="ghost"
 						size="icon"
-						className="size-11 rounded-2xl hover:bg-muted/50 border border-transparent active:border-border/50 transition-all"
 					>
 						<Icon name="menu" className="size-6 text-foreground" />
 						<span className="sr-only">Abrir menú</span>
@@ -43,9 +42,6 @@ export function MobileNavigation() {
 					<SheetHeader className="p-8 text-left border-b border-border/10 relative z-10">
 						<div className="flex items-center justify-between">
 							<Logo variant="long" className="w-32" />
-							<div className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/30">
-								v7.13
-							</div>
 						</div>
 					</SheetHeader>
 

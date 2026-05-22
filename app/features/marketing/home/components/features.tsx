@@ -1,270 +1,173 @@
-import { cn } from '@/utils/misc'
-import { motion } from "motion/react";
-import { Icon } from "@/components/ui/icon";
-import { FEATURES, STACK_COMPARISON_STATS } from "../constants";
-import { useState, memo } from "react";
-import { MorphingText } from "@/components/ui/morphing-text";
-import { ACCENT } from "../constants";
-// Stats Comparison Card Component
-const ComparisonCard = memo(function ComparisonCard() {
+import { Container } from '@/components/ui/container'
+import { Icon } from '@/components/ui/icon'
+import { motion } from 'motion/react'
+import { FEATURES } from '../constants'
+import { Button } from '@/components/ui/button'
+
+export function Features() {
     return (
-        <div className="w-full bg-card rounded-[32px] border border-border relative overflow-hidden flex flex-col shadow-xl shadow-foreground/5 dark:shadow-none">
-
-            {/* Shimmer line */}
-            <div className="absolute top-0 left-[20%] right-[20%] h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-
-            {/* Grid texture */}
-            <div className="absolute inset-0 pointer-events-none opacity-[0.025] dark:opacity-[0.015] bg-[linear-gradient(to_right,#80808018_1px,transparent_1px),linear-gradient(to_bottom,#80808018_1px,transparent_1px)] bg-[size:28px_28px]" />
-
-            {/* Header */}
-            <div className="relative z-10 flex items-center justify-between px-8 md:px-10 pt-8 pb-6 border-b border-border">
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-                        Benchmark Real
-                    </h4>
-                    <p className="text-lg font-black tracking-tight text-foreground">
-                        Codenity vs El Resto
-                    </p>
-                </div>
-                <div className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5">
-                    <div className="size-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
-                    <span className="text-[10px] font-black uppercase tracking-tighter text-emerald-600 dark:text-emerald-400">
-                        Auditado
-                    </span>
-                </div>
-            </div>
-
-            {/* Grid of stats — 2×2 with dividers */}
-            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2">
-                {STACK_COMPARISON_STATS.map((stat, i) => {
-                    const ac = ACCENT[stat.accent as keyof typeof ACCENT];
-                    const isRightCol = i % 2 === 1;
-                    const isBottomRow = i >= 2;
-
-                    return (
-                        <motion.div
-                            key={stat.category}
-                            initial={{ opacity: 0, y: 14 }}
+        <section
+            id="features"
+            className="w-full py-16 md:py-24 lg:py-32 bg-background overflow-hidden scroll-mt-32"
+        >
+            <Container size="large" className="px-4">
+                <div className="flex flex-col items-center justify-center text-center gap-8 max-w-4xl mx-auto">
+                    {/* Header */}
+                    <div className="space-y-4">
+                        <motion.h2
+                            initial={{ opacity: 0, y: 16 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-50px" }}
-                            transition={{
-                                delay: typeof window !== 'undefined' && window.innerWidth < 768 ? 0 : i * 0.08,
-                                duration: 0.45,
-                                ease: [0.25, 0.46, 0.45, 0.94]
-                            }}
-                            className={cn(
-                                "flex flex-col gap-5 p-8 md:p-10 group/item",
-                                isRightCol && "sm:border-l border-border",
-                                isBottomRow && "border-t border-border",
-                            )}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="text-h1 md:text-mega font-semibold tracking-tight text-foreground sm:whitespace-nowrap"
                         >
-                            {/* Category + icon */}
-                            <div className="flex items-center justify-between">
-                                <div className={cn(
-                                    "inline-flex items-center px-2.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border",
-                                    ac.badge
-                                )}>
-                                    {stat.category}
-                                </div>
-                                <Icon
-                                    name={(stat as any).icon}
-                                    className={cn("size-5 transition-transform duration-300 group-hover/item:scale-110", ac.text)}
-                                />
-                            </div>
+                            ¿Por qué <span className="text-blue-500">Codenity Stack</span>?
+                        </motion.h2>
+                        <motion.p
+                            initial={{ opacity: 0, y: 16 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6, delay: 0.1 }}
+                            className="text-muted-foreground text-body-xs md:text-body-sm leading-relaxed max-w-xl mx-auto"
+                        >
+                            Codenity Stack te permite construir y desplegar aplicaciones ultra-rápidas con aislamiento total, rendimiento óptimo en el Edge y control absoluto.
+                        </motion.p>
+                    </div>
 
-                            {/* Value */}
-                            <div className="flex flex-col gap-0.5">
-                                <motion.div
-                                    initial={{ opacity: 0, scale: 0.88 }}
-                                    whileInView={{ opacity: 1, scale: 1 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: i * 0.08 + 0.1, duration: 0.5, ease: [0.34, 1.2, 0.64, 1] }}
-                                    className="text-5xl lg:text-6xl font-black tracking-tighter leading-none text-foreground"
+                    {/* Vertical Pills Stack */}
+                    <div className="flex flex-col items-center gap-3.5 mt-4 w-full">
+                        {FEATURES.map((feature, i) => (
+                            <motion.div
+                                key={feature.label}
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.4, delay: i * 0.08 }}
+                                className="w-fit"
+                            >
+                                <div
+                                    className="flex items-center gap-3.5 px-6 py-2.5 rounded-full border border-border/80 bg-card-interactive font-mono text-body-xs tracking-tight text-foreground shadow-sm transition-all duration-300 hover:scale-[1.02] cursor-default"
                                 >
-                                    {stat.value}
-                                </motion.div>
-                                <div className="text-sm font-bold tracking-tight text-muted-foreground mt-1">
-                                    {stat.unit}
+                                    <Icon name={feature.icon} size="sm" className={feature.color} />
+                                    <span className="font-medium">{feature.label}</span>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+
+                    {/* TypeScript Integration Mockup Block */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center w-full mt-24 md:mt-32 pt-16 border-t border-border/40 text-left">
+                        {/* Left: Layered Mockups (Editor + Terminal) */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="relative w-full max-w-lg mx-auto lg:mx-0 pr-4 pb-16 lg:pb-12"
+                        >
+                            {/* Code Editor Mockup */}
+                            <div className="w-full bg-[#faf8f5] border border-border/80 rounded-2xl shadow-lg p-5 pb-8 font-mono text-[11px] leading-relaxed relative overflow-hidden">
+                                {/* Mac Window Dots */}
+                                <div className="flex items-center gap-1.5 mb-4 border-b border-border/40 pb-3">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
+                                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
+                                    <span className="w-2.5 h-2.5 rounded-full bg-green-400/80" />
+                                    <span className="ml-2 text-zinc-400 font-sans text-[11px]">account.ts</span>
+                                </div>
+                                {/* Highlighted Code */}
+                                <div className="flex flex-col gap-1 text-foreground/80 leading-normal">
+                                    <div>
+                                        <span className="text-purple-600 dark:text-purple-400">type</span>{' '}
+                                        <span className="text-blue-600 dark:text-sky-400">User</span> = &#123; name:{' '}
+                                        <span className="text-orange-600 dark:text-orange-400">string</span>; balance:{' '}
+                                        <span className="text-orange-600 dark:text-orange-400">number</span> &#125;;
+                                    </div>
+                                    <div className="mt-1">
+                                        <span className="text-purple-600 dark:text-purple-400">function</span>{' '}
+                                        <span className="text-yellow-600 dark:text-yellow-400">getBalance</span>
+                                        <span className="text-zinc-600 dark:text-zinc-400">(</span>
+                                        user: <span className="text-blue-600 dark:text-sky-400">User</span>
+                                        <span className="text-zinc-600 dark:text-zinc-400">):</span>{' '}
+                                        <span className="text-orange-600 dark:text-orange-400">string</span> &#123;
+                                    </div>
+                                    <div className="pl-4">
+                                        <span className="text-purple-600 dark:text-purple-400">return</span>{' '}
+                                        <span className="text-emerald-600 dark:text-emerald-400">`Balance: $$&#123;user.balance.toFixed(2)&#125;`</span>;
+                                    </div>
+                                    <div>&#125;</div>
+                                    <div className="mt-1">
+                                        <span className="text-blue-600 dark:text-sky-400">console</span>.
+                                        <span className="text-yellow-600 dark:text-yellow-400">log</span>
+                                        <span className="text-zinc-600 dark:text-zinc-400">(</span>
+                                        <span className="text-yellow-600 dark:text-yellow-400">getBalance</span>
+                                        <span className="text-zinc-600 dark:text-zinc-400">(&#123;</span> name:{' '}
+                                        <span className="text-emerald-600 dark:text-emerald-400">"Alice"</span>, balance:{' '}
+                                        <span className="text-orange-600 dark:text-orange-400">42</span>{' '}
+                                        <span className="text-zinc-600 dark:text-zinc-400">&#125;));</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            {/* Competitor bars */}
-                            <div className="flex flex-col gap-2">
-                                {stat.competitors.map((comp, ci) => (
-                                    <div key={comp.name} className="flex items-center gap-2.5">
-                                        <span className={cn(
-                                            "text-[9px] font-bold uppercase tracking-wide w-14 shrink-0 text-right leading-none",
-                                            comp.ours ? ac.text : "text-muted-foreground/35"
-                                        )}>
-                                            {comp.name}
-                                        </span>
-                                        <div className="flex-1 h-1.5 rounded-full bg-muted/50 overflow-hidden">
-                                            <motion.div
-                                                initial={{ width: 0 }}
-                                                whileInView={{ width: `${comp.pct}%` }}
-                                                viewport={{ once: true }}
-                                                transition={{
-                                                    delay: i * 0.08 + 0.18 + ci * 0.05,
-                                                    duration: 0.65,
-                                                    ease: [0.25, 0.46, 0.45, 0.94],
-                                                }}
-                                                className={cn(
-                                                    "h-full rounded-full",
-                                                    comp.ours ? ac.bar : "bg-muted-foreground/20"
-                                                )}
-                                            />
-                                        </div>
-                                        <span className={cn(
-                                            "text-[9px] font-bold tabular-nums w-10 shrink-0",
-                                            comp.ours ? ac.text : "text-muted-foreground/35"
-                                        )}>
-                                            {comp.val}
-                                        </span>
+                            {/* Overlapping Terminal Mockup */}
+                            <div className="absolute bottom-0 right-0 w-[90%] sm:w-[85%] bg-zinc-950 text-zinc-100 rounded-xl border border-zinc-850 shadow-2xl p-4 font-mono text-[11px] leading-relaxed">
+                                {/* Mac Window Dots */}
+                                <div className="flex items-center gap-1.5 mb-3">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-800" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-800" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-800" />
+                                </div>
+                                {/* Terminal Lines */}
+                                <div className="flex flex-col gap-1.5 font-mono text-zinc-300 text-left">
+                                    <div>
+                                        <span className="text-emerald-400 font-bold">$</span>{' '}
+                                        <span className="text-sky-400">bun run account.ts</span>
                                     </div>
-                                ))}
-                            </div>
-
-                            {/* VS label */}
-                            <div className="flex items-center gap-2 overflow-hidden">
-                                <span className="h-px w-3 bg-border shrink-0" />
-                                <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest whitespace-nowrap overflow-hidden">
-                                    {stat.label.includes(" vs ") ? (
-                                        <>
-                                            <span className="text-foreground font-black">
-                                                {stat.label.split(" vs ")[0]}
-                                            </span>
-                                            <span className="text-muted-foreground/25 lowercase font-medium">vs</span>
-                                            <span className="text-muted-foreground/50">
-                                                {stat.label.split(" vs ")[1]}
-                                            </span>
-                                        </>
-                                    ) : (
-                                        <span className="text-muted-foreground/50">{stat.label}</span>
-                                    )}
+                                    <div className="text-zinc-400 pl-3">Balance: $42.00</div>
+                                    <div className="mt-1">
+                                        <span className="text-emerald-400 font-bold">$</span>{' '}
+                                        <span className="text-sky-400">bun test</span>
+                                    </div>
+                                    <div className="text-zinc-400 pl-3">Check account.ts</div>
+                                    <div className="text-emerald-400 flex items-center gap-1.5 font-bold pl-3">
+                                        <span>✓</span> <span>Type check successful</span>
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
-                    );
-                })}
-            </div>
 
-            {/* Footer */}
-            <div className="relative z-10 flex items-center justify-between px-8 md:px-10 py-4 border-t border-border bg-muted/[0.03]">
-                <div className="flex items-center gap-3 flex-wrap">
-                    {["Edge-Native", "V8 Isolates", "Bun Runtime", "Hono Framework"].map((tool) => (
-                        <span key={tool} className="text-[9px] font-black text-foreground/40 uppercase tracking-[0.2em]">
-                            {tool}
-                        </span>
-                    ))}
-                </div>
-                <span className="text-[9px] font-bold text-muted-foreground/30 uppercase tracking-widest shrink-0">
-                    Precision Build · v7.13
-                </span>
-            </div>
+                        {/* Right: Marketing Copy + CTA */}
+                        <motion.div
+                            initial={{ opacity: 0, x: 30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6, delay: 0.1 }}
+                            className="flex flex-col gap-6"
+                        >
+                            <div className="flex items-center gap-3.5">
+                                <h3 className="text-h2 md:text-h1 font-semibold tracking-tight text-foreground inline-flex items-center gap-3.5">
+                                    Solo Corre
+                                    <img
+                                        src="/images/brands/typescript.svg"
+                                        alt="TypeScript Logo"
+                                        className="w-20 h-20 md:w-24 md:h-24 object-contain select-none shrink-0"
+                                    />
+                                </h3>
 
-        </div>
-    );
-});
-
-// ── Main Section ──────────────────────────────────────────────────────────────
-
-export function Features() {
-    const [activeIndex, setActiveIndex] = useState(0);
-
-    const techNames = FEATURES.map((f) => f.title);
-
-    const handleIndexChange = (newIndex: number) => {
-        setActiveIndex(newIndex);
-    };
-
-    const activeFeature = FEATURES[activeIndex];
-
-    return (
-        <section id="features" className="w-full px-4 py-12 md:py-24 lg:py-32 bg-background overflow-clip scroll-mt-32">
-            <div className="mx-auto max-w-[1400px]">
-                {/* Section header */}
-                <div className="mb-12 md:mb-20 lg:mb-24 flex flex-col items-center gap-4 text-center">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                        className="inline-flex items-center rounded-full border border-border bg-secondary/50 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur-sm"
-                    >
-                        Codenity Stack
-                    </motion.div>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-4xl md:text-6xl font-black tracking-tight text-foreground"
-                    >
-                        Ingeniería de{" "}
-                        <span className="italic text-sky-400">
-                            Precisión
-                        </span>
-                        .
-                    </motion.h2>
-                    <motion.p
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base leading-relaxed"
-                    >
-                        Codenity elimina el "bloat" innecesario para que tu producto se ejecute con
-                        velocidad nativa en el Edge, cautivando a tus usuarios desde el primer milisegundo.
-                    </motion.p>
-                </div>
-
-                {/* Two Column Layout */}
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 xl:gap-32 items-start">
-                    {/* Left: Morphing Text */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="space-y-2 lg:sticky lg:top-32"
-                    >
-                        <div className="space-y-2">
-                            <h3 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-foreground">
-                                Todo el poder de
-                            </h3>
-                            <div className="min-h-[80px] md:min-h-[100px] flex items-start">
-                                <MorphingText
-                                    texts={techNames}
-                                    className="!text-4xl md:!text-6xl lg:!text-7xl !h-20 md:!h-10 !leading-none !w-full !text-left !mx-0"
-                                    style={{
-                                        color:
-                                            activeFeature?.hoverColor || "#ec4899",
-                                        transition: "color 0.7s ease-in-out",
-                                    }}
-                                    onIndexChange={handleIndexChange}
-                                />
                             </div>
-                        </div>
-
-                        <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg">
-                            Ingeniería de vanguardia para productos que escalan sin fricción.
-                            Codenity unifica las herramientas más potentes del ecosistema para
-                            que transformes ideas complejas en realidades de alto rendimiento.
-                        </p>
-                    </motion.div>
-
-                    {/* Right: Stats Comparison Card */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="relative"
-                    >
-                        <ComparisonCard />
-                    </motion.div>
+                            <p className="text-muted-foreground text-body-xs md:text-body-sm leading-relaxed max-w-lg">
+                                Ejecuta archivos .ts y .tsx al instante con soporte nativo y compilación en tiempo real en Bun. Sin loaders, sin dependencias pesadas ni configuraciones complejas. ¡Simplemente funciona!
+                            </p>
+                            <Button
+                                size="lg"
+                                variant="outline"
+                            >
+                                Más sobre TypeScript en Bun
+                                <span className="font-mono">&gt;</span>
+                            </Button>
+                        </motion.div>
+                    </div>
                 </div>
-            </div>
+            </Container>
         </section>
-    );
+    )
 }

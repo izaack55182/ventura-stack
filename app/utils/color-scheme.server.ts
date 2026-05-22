@@ -13,8 +13,8 @@ const cookie = createCookie('kb-color-scheme', {
 
 export async function getColorScheme(request: Request) {
 	const raw = await cookie.parse(request.headers.get('Cookie'))
-	const result = ColorSchemeSchema.safeParse(raw)
-	return result.success ? result.data : 'system'
+	const result = ColorSchemeSchema.safeParse(raw ?? undefined)
+	return result.success ? result.data : 'light'
 }
 
 export async function setColorScheme(colorScheme: string) {

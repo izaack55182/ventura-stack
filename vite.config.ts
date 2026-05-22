@@ -16,7 +16,7 @@ export default defineConfig({
 			overlay: false,
 		},
 		watch: {
-			ignored: ['**/node_modules/**', '**/.wrangler/**'],
+			ignored: ['**/node_modules/**', '**/.wrangler/**', '**/*.db*'],
 		},
 		fs: {
 			allow: ['..'],
@@ -48,9 +48,10 @@ export default defineConfig({
 		tsconfigPaths(),
 		iconsSpritesheet({
 			inputDir: './other/icons',
-			outputDir: './app/components/ui/icons',
+			outputDir: './public/icons',
 			fileName: 'sprite.svg',
 			withTypes: true,
+			typesOutputFile: './app/components/ui/icons/types.ts',
 			formatter: 'biome',
 			iconNameTransformer: (name) => name,
 		}),

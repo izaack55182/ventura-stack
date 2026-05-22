@@ -4,6 +4,7 @@ import type { MotionProps } from 'motion/react'
 import { motion, useInView } from 'motion/react'
 import { Children, createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
+import { Card } from './card'
 import { cn } from '@/utils/misc'
 
 interface SequenceContextValue {
@@ -218,8 +219,9 @@ export const Terminal = ({
 	}, [children, sequence])
 
 	const content = (
-		<div
+		<Card
 			ref={containerRef}
+			variant="interactive"
 			className={cn(
 				'border-border bg-background z-0 h-full max-h-[400px] w-full max-w-lg rounded-xl border',
 				className
@@ -235,10 +237,11 @@ export const Terminal = ({
 			<pre className="p-4">
 				<code className="grid gap-y-1 overflow-auto">{wrappedChildren}</code>
 			</pre>
-		</div>
+		</Card>
 	)
 
 	if (!sequence) return content
 
 	return <SequenceContext.Provider value={contextValue}>{content}</SequenceContext.Provider>
 }
+

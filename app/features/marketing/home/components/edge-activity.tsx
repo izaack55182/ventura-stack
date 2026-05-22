@@ -1,3 +1,4 @@
+import { Card } from '@/components/ui/card'
 import { cn } from '@/utils/misc'
 
 import { LIGHTS, TOWERS } from '../constants'
@@ -23,7 +24,7 @@ export function EdgeActivity() {
 	const totalCols = TOWERS.length
 
 	return (
-		<div className="relative w-full h-full min-h-[380px] md:min-h-[580px] rounded-2xl border border-border/40 bg-neutral-100 dark:bg-[#080808] overflow-hidden">
+		<Card variant="interactive" className="relative w-full h-full min-h-[380px] md:min-h-[580px] rounded-2xl border border-border/40 bg-neutral-100 dark:bg-[#080808] overflow-hidden">
 			{/* Vignette */}
 			<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#f5f5f5_95%)] dark:bg-[radial-gradient(ellipse_at_center,transparent_40%,#080808_95%)] pointer-events-none z-20" />
 
@@ -31,7 +32,7 @@ export function EdgeActivity() {
 			<div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-neutral-100 to-transparent dark:from-[#080808] pointer-events-none z-20" />
 
 			{/* Bottom glow line */}
-			<div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent z-10" />
+			<div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-brand-red/40 to-transparent z-10" />
 
 			{/* Torres de dots — fondo */}
 			<div className="absolute bottom-[-2px] left-4 right-4 flex items-end justify-between z-0">
@@ -82,7 +83,7 @@ export function EdgeActivity() {
 							>
 								{/* Halo */}
 								<div
-									className="rounded-full bg-orange-500/20 dark:bg-orange-400/30 blur-md absolute"
+									className="rounded-full bg-brand-red/20 dark:bg-brand-red/30 blur-md absolute"
 									style={{
 										width: light.size * 6,
 										height: light.size * 6,
@@ -93,11 +94,11 @@ export function EdgeActivity() {
 								/>
 								{/* Core */}
 								<div
-									className="rounded-full bg-orange-500 dark:bg-orange-400 relative z-10"
+									className="rounded-full bg-brand-red dark:bg-brand-red relative z-10"
 									style={{
 										width: light.size,
 										height: light.size,
-										boxShadow: `0 0 ${light.size * 3}px ${light.size}px rgba(249,115,22,0.8)`,
+										boxShadow: `0 0 ${light.size * 3}px ${light.size}px rgba(224,71,59,0.8)`,
 									}}
 								/>
 							</div>
@@ -105,6 +106,6 @@ export function EdgeActivity() {
 					)
 				})}
 			</div>
-		</div>
+		</Card>
 	)
 }

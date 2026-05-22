@@ -5,6 +5,8 @@ export const iconNames = [
 	'x',
 	'users',
 	'sun',
+	'smartphone',
+	'shopping-cart',
 	'shield',
 	'settings',
 	'rocket',
@@ -34,6 +36,7 @@ export const iconNames = [
 	'chart-bar-big',
 	'calendar',
 	'calculator',
+	'building-2',
 	'arrow-right',
 ] as const
 

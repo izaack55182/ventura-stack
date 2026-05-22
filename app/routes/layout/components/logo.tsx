@@ -20,9 +20,12 @@ export const logoVariants = cva('', {
 		variant: {
 			long: 'w-40 h-auto',
 			icon: 'size-7',
+			symbol: 'size-7',
+			brand: 'w-40 h-auto',
 		},
 	},
 })
+
 
 export default function Logo({ redirect, className, variant, alt, theme }: LogoProps) {
 	const preferredColorScheme = useTheme()

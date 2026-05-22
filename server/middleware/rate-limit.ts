@@ -1,45 +1,73 @@
 import type { Context } from 'hono'
 import { createMiddleware } from 'hono/factory'
 import { rateLimiter } from 'hono-rate-limiter'
-import { initEnv } from '@/utils/env.server'
+import type { HonoConfigProps } from 'hono-rate-limiter'
+import { IS_PROD } from '../utils/misc'
 
-type RateLimit = Parameters<typeof rateLimiter>[0]
-
-const getRateLimitConfig = (c: Context) => {
-	const env = initEnv(c.env)
+// Define your rate limit options
+// When running tests or running in development, we want to effectively disable
+// rate limiting because playwright tests are very fast and we don't want to
+// have to wait for the rate limit to reset between tests.
+const getMaxMultiple = () => {
 	const isPlaywright = typeof process !== 'undefined' && !!process.env.PLAYWRIGHT_TEST_BASE_URL
-	const isProd = env.NODE_ENV === 'production'
-	const maxMultiple = !isProd || isPlaywright ? 10_000 : 1
-
-	const rateLimitDefault: RateLimit = {
-		windowMs: 60 * 1000,
-		limit: 1000 * maxMultiple,
-		keyGenerator: (c: Context) => c.get('fly-client-ip') ?? c.req.header('cf-connecting-ip'),
-		standardHeaders: true,
-	}
-
-	return {
-		general: rateLimiter(rateLimitDefault),
-		strong: rateLimiter({ ...rateLimitDefault, limit: 100 * maxMultiple }),
-		strongest: rateLimiter({ ...rateLimitDefault, limit: 10 * maxMultiple }),
-	}
+	return !IS_PROD() || isPlaywright ? 10_000 : 1
 }
 
-export const rateLimitMiddleware = createMiddleware(async (c, next) => {
-	const { general, strong, strongest } = getRateLimitConfig(c)
+const maxMultiple = getMaxMultiple()
 
+
+const rateLimitDefault: HonoConfigProps = {
+	windowMs: 60 * 1000, // 1 minute
+	limit: 1000 * maxMultiple, // limit each IP to 1000 requests per windowMs
+	keyGenerator: (c: Context) => {
+		return c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? 'unknown'
+	},
+	standardHeaders: true,
+}
+
+let strongestRateLimit: ReturnType<typeof rateLimiter>
+let strongRateLimit: ReturnType<typeof rateLimiter>
+let generalRateLimit: ReturnType<typeof rateLimiter>
+
+// Middleware pour gérer les limitations
+export const rateLimitMiddleware = createMiddleware(async (c, next) => {
+	const maxMultiple = getMaxMultiple()
+
+	if (!generalRateLimit) {
+		generalRateLimit = rateLimiter(rateLimitDefault)
+	}
+
+	if (!strongRateLimit) {
+		strongRateLimit = rateLimiter({
+			...rateLimitDefault,
+			limit: 100 * maxMultiple,
+		})
+	}
+
+	if (!strongestRateLimit) {
+		strongestRateLimit = rateLimiter({
+			...rateLimitDefault,
+			limit: 10 * maxMultiple,
+		})
+	}
 	const path = c.req.url
 	const method = c.req.method
-	const strongPaths = ['/login', '/signup', '/verify', '/onboarding', '/reset-password']
+
+	const strongPaths = ['/login', '/signup', '/verify', '/onboarding', '/reset-password',]
+
 	const isStrongPath = strongPaths.some((p) => path.includes(p))
 
+	// For non-GET/HEAD requests, use stricter limits on sensitive paths
 	if (method !== 'GET' && method !== 'HEAD') {
-		return isStrongPath ? strongest(c, next) : strong(c, next)
+		return isStrongPath ? strongestRateLimit(c, next) : strongRateLimit(c, next)
 	}
 
+	// the verify route is a special case because it's a GET route that
+	// can have a token in the query string
 	if (path.includes('/verify')) {
-		return strongest(c, next)
+		return strongestRateLimit(c, next)
 	}
 
-	return general(c, next)
+	// For all other requests, apply general rate limiting
+	return generalRateLimit(c, next)
 })

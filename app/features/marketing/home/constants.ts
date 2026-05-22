@@ -48,60 +48,14 @@ export const METRICS = [
 	{ value: 30, suffix: 's', label: 'Time-to-Production' },
 ]
 
-// ── Feature Items (Remix Style) ────────────────────────────────────────────────
-
 export const FEATURES = [
-	{
-		title: 'React Router 7',
-		desc: 'Arquitectura nativa de loaders y actions para una gestión de datos ultra-eficiente sin client waterfalls.',
-		hoverColor: '#ec4899', // pink-500
-	},
-	{
-		title: 'Bun Runtime',
-		desc: 'El motor JS más rápido del mundo. Instalación, empaquetado y ejecución en milisegundos.',
-		hoverColor: '#f97316', // orange-500
-	},
-	{
-		title: 'Cloudflare Edge',
-		desc: 'Despliegue distribuido en 310+ nodos. Tu aplicación se ejecuta físicamente cerca de cada usuario.',
-		hoverColor: '#0ea5e9', // sky-500
-	},
-	{
-		title: 'Cloudflare D1',
-		desc: 'Base de datos SQL nativa del Edge. Replicación global automática y latencia cero de lectura.',
-		hoverColor: '#F48120', // Cloudflare Orange
-	},
-	{
-		title: 'PostgreSQL',
-		desc: 'El estándar para datos relacionales Enterprise. Compatibilidad total para integraciones con Spring Boot.',
-		hoverColor: '#336791', // Postgres Blue
-	},
-	{
-		title: 'Shadcn/ui',
-		desc: 'Sistema de diseño premium y accesible. Componentes de alta fidelidad totalmente personalizables.',
-		hoverColor: '#e5e5e5', // white/neutral
-	},
-	{
-		title: 'TypeScript 5',
-		desc: 'Seguridad de tipos estricta de extremo a extremo (E2E) para aplicaciones robustas y escalables.',
-		hoverColor: '#3b82f6', // blue-500
-	},
-	{
-		title: 'Biome JS',
-		desc: 'Toolchain unificado para formateo y linting. Rendimiento 100x superior a herramientas legacy.',
-		hoverColor: '#E2B71B', // biome yellow
-	},
-	{
-		title: 'Tailwind CSS',
-		desc: 'Estilo atómico optimizado para producción. Diseño fluido y consistente sin archivos CSS pesados.',
-		hoverColor: '#06b6d4', // cyan-500
-	},
-	{
-		title: 'Lucide Icons',
-		desc: 'Iconografía vectorial consistente y ligera diseñada para interfaces modernas y limpias.',
-		hoverColor: '#f43f5e', // rose-500
-	},
+	{ label: 'Arranque instantáneo', icon: 'zap' as const, color: 'text-blue-500' },
+	{ label: 'Políticas de red estrictas', icon: 'shield' as const, color: 'text-blue-500' },
+	{ label: 'Secretos aislados y seguros', icon: 'shield' as const, color: 'text-blue-500' },
+	{ label: 'Sistema de archivos persistente', icon: 'layers' as const, color: 'text-blue-500' },
 ]
+
+
 
 export const ARCHITECTURE_POINTS = [
 	'Red Edge Global con 310+ nodos Cloudflare',
@@ -185,72 +139,49 @@ export const LIVE_ROUTES = [
 
 export const USE_CASES_DATA = [
 	{
-		number: '01',
-		tag: 'Branding & Marketing',
-		title: 'Experiencias de marca\ninolvidables y veloces.',
+		title: 'SaaS B2B',
 		description:
-			'Destaca con landings de alto impacto, portfolios fluidos y sitios corporativos con SEO técnico optimizado y tiempos de respuesta instantáneos.',
-		highlights: ['SEO de élite', 'Imágenes Next-gen', 'LCP < 1s', 'Social Cards dinámicas'],
-		accent: 'text-pink-400',
-		border: 'border-pink-400/20',
-		glow: 'from-pink-500/5',
-		tagStyle: 'border-pink-400/20 text-pink-400',
-		dot: 'bg-pink-400',
-		className: 'md:col-span-1',
+			'Plataformas de suscripción, herramientas de flujo de trabajo y apps de gestión de proyectos. Autenticación, base de datos y facturación integradas.',
+		icon: 'building-2' as const,
+		iconColor: 'text-pink-500',
 	},
 	{
-		number: '02',
-		tag: 'SaaS Infrastructure',
-		title: 'Escala tu producto\ndesde el primer commit.',
+		title: 'Apps de Consumo',
 		description:
-			'Arquitectura modular con autenticación, facturación y gestión de roles lista para producción. Céntrate en tu lógica de negocio, no en el boilerplate.',
-		highlights: ['Auth E2E', 'Stripe Ready', 'RBAC nativo', 'API Type-safe'],
-		accent: 'text-sky-400',
-		border: 'border-sky-400/20',
-		glow: 'from-sky-500/5',
-		tagStyle: 'border-sky-400/20 text-sky-400',
-		dot: 'bg-sky-400',
-		className: 'md:col-span-2',
+			'Lanza redes sociales, sitios de comunidad y apps de bienestar con perfiles de usuario, feeds de actividad e interacciones dinámicas en tiempo real.',
+		icon: 'smartphone' as const,
+		iconColor: 'text-orange-500',
 	},
 	{
-		number: '03',
-		tag: 'Hyper-speed E-commerce',
-		title: 'Ventas globales sin\nfricción en el Edge.',
+		title: 'E-commerce & Marketplaces',
 		description:
-			'Rendimiento transaccional masivo. Cada paso del embudo de ventas se ejecuta en el PoP más cercano al cliente, maximizando la conversión.',
-		highlights: [
-			'Checkout en el Edge',
-			'Stock en Tiempo Real',
-			'HTML Streaming',
-			'KV Global Cache',
-		],
-		accent: 'text-orange-400',
-		border: 'border-orange-400/20',
-		glow: 'from-orange-500/5',
-		tagStyle: 'border-orange-400/20 text-orange-400',
-		dot: 'bg-orange-400',
-		className: 'md:col-span-1',
+			'Crea tiendas virtuales y marketplaces. Pasarela de pagos integrada, buscador optimizado y gestión de cuentas de cliente listos para usar.',
+		icon: 'shopping-cart' as const,
+		iconColor: 'text-amber-500',
 	},
 	{
-		number: '04',
-		tag: 'Real-time Intelligence',
-		title: 'Dashboards vivos con\ndatos de latencia cero.',
+		title: 'Landing Pages & Sitios Web',
 		description:
-			'Visualiza métricas y datos críticos con streaming nativo de React Router 7 sobre Cloudflare Workers. Sin spinners, simplemente datos al instante.',
-		highlights: [
-			'Streaming Nativo',
-			'WebSockets / SSE',
-			'Live Data Feed',
-			'Internal Latency < 2ms',
-		],
-		accent: 'text-emerald-400',
-		border: 'border-emerald-400/20',
-		glow: 'from-emerald-500/5',
-		tagStyle: 'border-emerald-400/20 text-emerald-400',
-		dot: 'bg-emerald-400',
-		className: 'md:col-span-2',
+			'Diseña portafolios, páginas de lanzamiento y sitios corporativos con diseño excepcional, carga instantánea y optimización SEO nativa.',
+		icon: 'globe' as const,
+		iconColor: 'text-purple-500',
+	},
+	{
+		title: 'Herramientas Internas',
+		description:
+			'CRMs a medida, paneles de administración y dashboards analíticos en tiempo real. Empodera a tu equipo con los datos que necesita al instante.',
+		icon: 'chart-bar-big' as const,
+		iconColor: 'text-blue-500',
+	},
+	{
+		title: 'Proyectos para Clientes',
+		description:
+			'Entrega proyectos a tus clientes en tiempo récord. Agencias y profesionales independientes utilizan nuestro stack para lanzar productos listos para producción.',
+		icon: 'users' as const,
+		iconColor: 'text-zinc-500 dark:text-zinc-400',
 	},
 ]
+
 
 export const ECOMMERCE_PRODUCTS = [
 	{ name: 'Wireless Headphones', price: '$129', badge: 'Edge cached', ms: '8ms' },

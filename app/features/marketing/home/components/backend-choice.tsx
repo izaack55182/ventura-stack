@@ -1,9 +1,13 @@
+import { Card } from '@/components/ui/card'
+import { Container } from '@/components/ui/container'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { ShineBorder } from '@/components/ui/shine-border'
 import { AnimatedSpan, Terminal, TypingAnimation } from '@/components/ui/terminal'
 import { cn } from '@/utils/misc'
 import { BACKEND_OPTIONS } from '../constants'
+
+const MotionCard = motion.create(Card)
 
 // ── Code snippets ─────────────────────────────────────────────────────────────
 
@@ -104,33 +108,24 @@ export function BackendChoice() {
 	return (
 		<section
 			id="backend"
-			className="w-full border-t border-border px-4 py-12 md:py-24 bg-background"
+			className="w-full border-t border-border py-12 md:py-24"
 		>
-			<div className="mx-auto max-w-6xl flex flex-col gap-12 md:gap-16">
+			<Container size="large">
 				{/* Header */}
 				<div className="flex flex-col gap-4 max-w-xl">
 					<div className="space-y-3">
-						<motion.p
-							className="font-mono text-xs uppercase tracking-[4px] text-muted-foreground/60"
-							initial={{ opacity: 0 }}
-							whileInView={{ opacity: 1 }}
-							viewport={{ once: true }}
-							transition={{ duration: 0.4 }}
-						>
-							Backend
-						</motion.p>
 						<motion.h2
-							className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-tight"
+							className="text-h2 md:text-h1 font-bold tracking-tight text-foreground leading-tight"
 							initial={{ opacity: 0, y: 12 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true }}
 							transition={{ duration: 0.5, delay: 0.1 }}
 						>
-							Libertad de <span className="text-orange-500">elección.</span>
+							Libertad de <span className="text-brand-red">elección.</span>
 						</motion.h2>
 					</div>
 					<motion.p
-						className="text-sm md:text-base text-muted-foreground leading-relaxed"
+						className="text-body-xs md:text-body-sm text-muted-foreground leading-relaxed"
 						initial={{ opacity: 0, y: 12 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
@@ -144,8 +139,9 @@ export function BackendChoice() {
 				{/* Two cards side by side */}
 				<div className="grid md:grid-cols-2 gap-4">
 					{BACKEND_OPTIONS.map((opt, i) => (
-						<motion.div
+						<MotionCard
 							key={opt.id}
+							variant="interactive"
 							initial={{ opacity: 0, y: 20 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true, margin: '-60px' }}
@@ -153,7 +149,6 @@ export function BackendChoice() {
 							onMouseEnter={() => setHovered(opt.id)}
 							onMouseLeave={() => setHovered(null)}
 							className={cn(
-								'relative flex flex-col rounded-xl border bg-card overflow-hidden transition-[ring] duration-300',
 								opt.border,
 								hovered === opt.id && `ring-1 ${opt.ring}`
 							)}
@@ -179,13 +174,13 @@ export function BackendChoice() {
 								{/* Tag + badge */}
 								<div className="flex items-center gap-3">
 									<span
-										className={cn('font-mono text-[10px] uppercase tracking-widest', opt.accent)}
+										className={cn('font-mono text-body-2xs uppercase tracking-widest', opt.accent)}
 									>
 										{opt.tag}
 									</span>
 									<span
 										className={cn(
-											'font-mono text-[9px] border px-2 py-0.5 rounded-full',
+											'font-mono text-body-2xs border px-2 py-0.5 rounded-full',
 											opt.badgeStyle
 										)}
 									>
@@ -210,11 +205,11 @@ export function BackendChoice() {
 
 								{/* Name */}
 								<div className="flex flex-col gap-1 relative z-10 max-w-[80%]">
-									<h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground whitespace-pre-line leading-tight">
-										<span className={cn('block text-lg mb-1', opt.accent)}>{opt.name}</span>
+									<h3 className="text-h4 md:text-h3 font-bold tracking-tight text-foreground whitespace-pre-line leading-tight">
+										<span className={cn('block text-h6 mb-1', opt.accent)}>{opt.name}</span>
 										{opt.tagline}
 									</h3>
-									<p className="text-sm text-muted-foreground leading-relaxed mt-2">
+									<p className="text-body-xs text-muted-foreground leading-relaxed mt-2">
 										{opt.description}
 									</p>
 								</div>
@@ -222,7 +217,7 @@ export function BackendChoice() {
 								{/* Highlights grid */}
 								<div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
 									{opt.highlights.map((h) => (
-										<div key={h} className="flex items-center gap-2 text-xs text-muted-foreground">
+										<div key={h} className="flex items-center gap-2 text-body-2xs text-muted-foreground">
 											<span className={cn('w-1 h-1 rounded-full flex-shrink-0', opt.dot)} />
 											{h}
 										</div>
@@ -237,22 +232,20 @@ export function BackendChoice() {
 							<div className="relative bg-muted/10 min-h-[220px] flex items-stretch">
 								{opt.id === 'react-router' ? <ReactRouterTerminal /> : <JavaTerminal />}
 							</div>
-						</motion.div>
+						</MotionCard>
 					))}
 				</div>
 
 				{/* Bottom note */}
 				<motion.p
-					className="text-center text-xs text-muted-foreground/50 font-mono"
+					className="text-center text-body-2xs text-muted-foreground/50 font-mono"
 					initial={{ opacity: 0 }}
 					whileInView={{ opacity: 1 }}
 					viewport={{ once: true }}
 					transition={{ duration: 0.5, delay: 0.3 }}
 				>
-					<span className="text-orange-500/80 mr-2">🚧 En Desarrollo:</span>
-					Ambas opciones incluirán bindings con tipado seguro y soporte completo para Workers.
 				</motion.p>
-			</div>
+			</Container>
 		</section>
 	)
 }
