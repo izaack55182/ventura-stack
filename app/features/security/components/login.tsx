@@ -1,19 +1,13 @@
 import { Form, Link, type MetaFunction } from 'react-router'
-import { createDomain, getMeta } from '@/utils/misc'
+import { getMeta } from '@/utils/misc'
 import { Button } from '@/components/ui/button'
 
-export async function loader({ request }: { request: Request }) {
-	const origin = createDomain(request)
-	return { origin }
-}
-
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
-
+export const meta: MetaFunction = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Acceso',
 		description: 'Ingresa a tu cuenta de Codenity Stack.',
-		origin,
+		matches,
+		pathname: location.pathname,
 		noIndex: true,
 	})
 }

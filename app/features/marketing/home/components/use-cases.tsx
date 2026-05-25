@@ -10,9 +10,7 @@ export function UseCases() {
 		<Container
 			as="section"
 			id="use-cases"
-			size="large"
-			padding="lg"
-			border="top"
+			variant="section"
 			className="overflow-hidden"
 		>
 			<div className="flex flex-col gap-12 md:gap-16">
@@ -21,13 +19,13 @@ export function UseCases() {
 					<div className="flex flex-col gap-4">
 
 						<motion.h2
-							className="text-h2 md:text-h1 font-bold tracking-tight text-foreground leading-tight"
+							className="text-h2 md:text-h1 font-semibold tracking-tight text-foreground leading-tight"
 							initial={{ opacity: 0, y: 12 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true }}
 							transition={{ duration: 0.5, delay: 0.1 }}
 						>
-							Dream it. Build it. Ship it.
+							Imagínalo. Constrúyelo. Envíalo.
 						</motion.h2>
 					</div>
 				</div>
@@ -53,15 +51,13 @@ export function UseCases() {
 									{/* Icon Wrapper */}
 									<div
 										className={cn(
-											"w-12 h-12 rounded-[16px] flex items-center justify-center transition-all duration-300",
-											"group-hover:scale-105",
-
+											"w-12 h-12 rounded-[16px] flex items-center justify-center"
 										)}
 									>
 										<Icon
 											name={uc.icon}
 											size="lg"
-											className={cn("transition-transform duration-300 group-hover:scale-110", uc.iconColor)}
+											className={cn(uc.iconColor)}
 										/>
 									</div>
 

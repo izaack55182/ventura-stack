@@ -55,7 +55,15 @@ export const FEATURES = [
 	{ label: 'Sistema de archivos persistente', icon: 'layers' as const, color: 'text-blue-500' },
 ]
 
-
+export const HERO_BRANDS = [
+	{ src: '/images/brands/reactrouter.svg', alt: 'React Router' },
+	{ src: '/images/brands/tailwindcss.svg', alt: 'Tailwind CSS' },
+	{ src: '/images/brands/hono.svg', alt: 'Hono' },
+	{ src: '/images/brands/cloudflare.svg', alt: 'Cloudflare' },
+	{ src: '/images/brands/biomejs.svg', alt: 'Biome' },
+	{ src: '/images/brands/typescript.svg', alt: 'TypeScript' },
+	{ src: '/images/brands/bun.svg', alt: 'Bun' },
+]
 
 export const ARCHITECTURE_POINTS = [
 	'Red Edge Global con 310+ nodos Cloudflare',
@@ -191,115 +199,6 @@ export const ECOMMERCE_PRODUCTS = [
 
 export const DASHBOARD_BARS = [40, 65, 50, 80, 55, 90, 70, 85, 60, 95, 75, 100]
 
-export const BACKEND_OPTIONS = [
-	{
-		id: 'react-router',
-		tag: 'Full-Stack Edge',
-		name: 'React Router',
-		logoSrc: '/images/brands/reactrouter.svg',
-		logoColor: 'text-red-500',
-		shadowColor: 'rgba(248, 113, 113, 0.5)',
-		tagline: 'Una sola base de código.\nVelocidad pura.',
-		description:
-			'La arquitectura BFF (Backend for Frontend) definitiva. Utiliza Loaders y Actions en el servidor conectándote directamente a tu base de datos con Drizzle ORM, eliminando la sobrecarga de APIs externas.',
-		highlights: [
-			'Server Loaders y Actions',
-			'Tipado de Extremo a Extremo',
-			'Sin Client Waterfalls',
-			'Drizzle ORM Integrado',
-			'Ejecución en el Edge',
-			'Zero-API Architecture',
-		],
-		badge: 'Recomendado',
-		badgeStyle: 'bg-red-500/10 text-red-500 border-red-500/20',
-		accent: 'text-red-500',
-		border: 'border-red-500/20',
-		ring: 'ring-red-500/30',
-		glow: 'from-red-500/5',
-		dot: 'bg-red-500',
-	},
-	{
-		id: 'spring',
-		tag: 'Robust & Solid',
-		name: 'Spring Boot',
-		logoSrc: '/images/brands/spring.svg',
-		logoColor: 'text-emerald-500',
-		shadowColor: 'rgba(16, 185, 129, 0.5)',
-		tagline: 'Ecosistema maduro.\nEscala Enterprise.',
-		description:
-			'Integra la potencia de Spring Boot como el núcleo de tu aplicación. Codenity Stack actúa como una capa de Edge ultra-rápida mientras Spring maneja procesos de negocio complejos y persistencia robusta.',
-		highlights: [
-			'Spring Boot / Quarkus',
-			'Inyección de Dependencias',
-			'Soporte LTS Enterprise',
-			'Seguridad de nivel Bancario',
-			'Arquitectura Distribuida',
-			'Integraciones Robustas',
-		],
-		badge: 'Enterprise',
-		badgeStyle: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-		accent: 'text-emerald-400',
-		border: 'border-emerald-400/20',
-		ring: 'ring-emerald-400/30',
-		glow: 'from-emerald-500/5',
-		dot: 'bg-emerald-400',
-	},
-]
-
-export const DATABASE_OPTIONS = [
-	{
-		id: 'd1',
-		tag: 'Serverless SQL',
-		name: 'Cloudflare D1',
-		logoSrc: '/images/brands/cloudflare.svg',
-		logoColor: 'text-orange-500',
-		shadowColor: 'rgba(249, 115, 22, 0.5)',
-		tagline: 'SQLite en el Edge.\nReplicación global.',
-		description:
-			'Base de datos SQL nativa de Cloudflare. Tus datos viven cerca de tus usuarios con latencia de lectura casi nula, sin servidores que administrar.',
-		highlights: [
-			'SQLite Standard',
-			'Time-travel recovery',
-			'Sin servidores (Serverless)',
-			'Lecturas globales',
-			'Integración Drizzle ORM',
-			'Cheap Storage',
-		],
-		badge: 'Modern Choice',
-		badgeStyle: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
-		accent: 'text-orange-400',
-		border: 'border-orange-400/20',
-		ring: 'ring-orange-400/30',
-		glow: 'from-orange-500/5',
-		dot: 'bg-orange-400',
-	},
-	{
-		id: 'postgres',
-		tag: 'Legacy & Solid',
-		name: 'PostgreSQL',
-		logoSrc: '/images/brands/postgresql.svg',
-		logoColor: 'text-blue-500',
-		shadowColor: 'rgba(51, 103, 145, 0.5)',
-		tagline: 'El estándar del mundo.\nFiabilidad total.',
-		description:
-			'El motor relacional de código abierto más avanzado. Perfecto para modelos de datos complejos, sistemas transaccionales masivos y compatibilidad con Spring Boot.',
-		highlights: [
-			'ACID Compliant',
-			'Ecosistema masivo',
-			'Extensiones (PostGIS)',
-			'Integración Spring Boot',
-			'Complex Queries',
-			'Row Level Security',
-		],
-		badge: 'Enterprise Standard',
-		badgeStyle: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-		accent: 'text-blue-400',
-		border: 'border-blue-400/20',
-		ring: 'ring-blue-400/30',
-		glow: 'from-blue-500/5',
-		dot: 'bg-blue-400',
-	},
-]
 
 export type ServiceItem = {
 	number: string
@@ -492,3 +391,32 @@ export const ACCENT = {
 		text: 'text-yellow-600 dark:text-yellow-400',
 	},
 } as const
+
+export const STRATEGIC_ADVANTAGES = [
+	{
+		id: 'conversion',
+		title: 'Conversión de Negocio',
+		description: 'Diseñado meticulosamente para eliminar fricción, acelerar la navegación y guiar a tus usuarios de forma fluida hacia la acción.',
+	},
+	{
+		id: 'scalability',
+		title: 'Escalabilidad Elástica',
+		description: 'Arquitectura nativa en el Edge que escala de forma automática de cero a millones de peticiones sin aprovisionar servidores.',
+	},
+	{
+		id: 'authority',
+		title: 'Autoridad Digital',
+		description: 'Experiencia web impecable y ultra-rápida que consolida la confianza de tus clientes y posiciona tu marca en la cima.',
+	},
+]
+
+export const ARCH_TECH_NODES = [
+	{ label: 'React Router', angle: 0, dist: 200, r: 32, src: '/images/brands/reactrouter.svg' },
+	{ label: 'Hono', angle: 45, dist: 200, r: 32, src: '/images/brands/hono.svg' },
+	{ label: 'Cloudflare', angle: 90, dist: 200, r: 32, src: '/images/brands/cloudflare.svg' },
+	{ label: 'Bun', angle: 135, dist: 200, r: 32, src: '/images/brands/bun.svg' },
+	{ label: 'TypeScript', angle: 180, dist: 200, r: 32, src: '/images/brands/typescript.svg' },
+	{ label: 'Tailwind CSS', angle: 225, dist: 200, r: 32, src: '/images/brands/tailwindcss.svg' },
+	{ label: 'BiomeJS', angle: 270, dist: 200, r: 32, src: '/images/brands/biomejs.svg' },
+	{ label: 'Zod', angle: 315, dist: 200, r: 32, src: '/images/brands/zod.svg' },
+]

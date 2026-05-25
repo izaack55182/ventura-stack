@@ -3,11 +3,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Icon } from '@/components/ui/icon'
-import { cn, createDomain, getMeta } from '@/utils/misc'
+import { cn, getMeta } from '@/utils/misc'
 
-export async function loader({ request }: { request: Request }) {
-	const origin = createDomain(request)
-	return { origin }
+export async function loader() {
+	return {}
 }
 
 export default function Users() {
@@ -133,13 +132,12 @@ export default function Users() {
 	)
 }
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
-
+export const meta: MetaFunction<typeof loader> = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Usuarios',
 		description: 'Administración de usuarios en Codenity Stack.',
-		origin,
+		matches,
+		pathname: location.pathname,
 		noIndex: true,
 	})
 }

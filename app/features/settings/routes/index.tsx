@@ -2,11 +2,10 @@ import type { MetaFunction } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Icon, type IconName } from '@/components/ui/icon'
-import { createDomain, getMeta } from '@/utils/misc'
+import { getMeta } from '@/utils/misc'
 
-export async function loader({ request }: { request: Request }) {
-	const origin = createDomain(request)
-	return { origin }
+export async function loader() {
+	return {}
 }
 
 export default function Settings() {
@@ -98,13 +97,12 @@ export default function Settings() {
 	)
 }
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
-
+export const meta: MetaFunction<typeof loader> = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Configuración',
 		description: 'Administra tus preferencias en Codenity Stack.',
-		origin,
+		matches,
+		pathname: location.pathname,
 		noIndex: true,
 	})
 }

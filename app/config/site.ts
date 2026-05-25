@@ -1,0 +1,56 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  SITE CONFIG — Punto único de configuración del proyecto
+ *
+ *  Al reutilizar este stack para un proyecto nuevo, solo cambia
+ *  este archivo y todo (SEO, sitemap, robots, manifest) quedará
+ *  consistente automáticamente.
+ * ─────────────────────────────────────────────────────────────
+ */
+export const SITE_CONFIG = {
+	/** Nombre del sitio — aparece en <title>, OG y manifest */
+	name: 'Codenity Stack',
+
+	/** Dominio de producción — usado como fallback en canonical y OG */
+	url: 'https://codenity-stack.pages.dev',
+
+	/** Idioma principal — usado en <html lang=""> y sitemap hreflang */
+	lang: 'es',
+
+	/** Handle de Twitter/X para twitter:site y twitter:creator */
+	twitterHandle: '@codenitystack',
+
+	/** Descripción por defecto del sitio */
+	description:
+		'El stack open-source que combina React Router v7, Hono, Cloudflare Workers y Bun para llevar tu app al edge con 0ms de cold start.',
+
+	/** Imagen OG por defecto (ruta relativa a /public) */
+	ogImage: '/social-preview.png',
+
+	/** Locale para Open Graph */
+	locale: 'es_MX',
+
+	/** Color del tema para PWA manifest y browser theme-color */
+	themeColor: '#09090b',
+} as const
+
+/**
+ * Rutas públicas indexables por Google.
+ * Úsalas en el sitemap y para validar qué está expuesto.
+ *
+ * changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
+ * priority: 0.0 – 1.0  (1.0 = más importante)
+ */
+export const SITE_PAGES = [
+	{
+		path: '/',
+		changefreq: 'weekly' as const,
+		priority: 1.0,
+		lastmod: '2025-05-01',
+	},
+] satisfies Array<{
+	path: string
+	changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
+	priority: number
+	lastmod: string
+}>

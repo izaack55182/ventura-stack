@@ -15,7 +15,7 @@ export function MobileNavigation() {
 		{ label: 'Experiencia DX', href: '#developer-experience', icon: 'code' as const },
 		{ label: 'Casos de Uso', href: '#use-cases', icon: 'rocket' as const },
 		{ label: 'Stack Features', href: '#features', icon: 'zap' as const },
-		{ label: 'Backend & Data', href: '#backend', icon: 'layers' as const },
+		{ label: 'Baterías', href: '#batteries', icon: 'layers' as const },
 		{ label: 'Arquitectura', href: '#architecture', icon: 'globe' as const },
 	]
 

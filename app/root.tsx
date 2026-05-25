@@ -1,4 +1,4 @@
-﻿import {
+import {
 	Links,
 	Meta,
 	type MetaFunction,
@@ -12,6 +12,7 @@
 import { ClientHintCheck, getHints } from '@/utils/client-hints'
 import { getColorScheme } from '@/utils/color-scheme.server'
 import { createDomain, getMeta } from '@/utils/misc'
+import { SITE_CONFIG } from '@/config/site'
 
 // COMPONENTS
 import { EpicProgress } from './components/epic-progress'
@@ -28,9 +29,13 @@ import tailwindStyleSheetUrl from './styles/tailwind.css?url'
 import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png'
 import faviconAssetUrl from '/favicons/favicon.png'
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-	const origin = data?.origin ?? 'https://codenity-stack.pages.dev'
-	return getMeta({ origin })
+export const meta: MetaFunction<typeof loader> = ({ data, matches }) => {
+	return getMeta({
+		title: data?.meta?.title ?? data?.meta?.error,
+		description: data?.meta?.description,
+		origin: data?.origin,
+		matches: matches as any,
+	})
 }
 
 export const links: Route.LinksFunction = () => {
@@ -52,10 +57,15 @@ export async function loader({ request }: Route.LoaderArgs) {
 	const colorScheme = await getColorScheme(request)
 	const origin = createDomain(request)
 
+	const title = SITE_CONFIG.name
+	const description = SITE_CONFIG.description
+	const error = `Error | ${SITE_CONFIG.name}`
+
 	// Resuelve 'system' → tema real usando el hint del OS
 	const theme = colorScheme === 'system' ? hints.theme : colorScheme
 
 	return data({
+		meta: { title, description, error },
 		requestInfo: {
 			hints,
 			userPrefs: { colorScheme },
@@ -86,7 +96,7 @@ function Document({
 	allowIndexing?: boolean
 }) {
 	return (
-		<html lang="es" className={colorScheme} suppressHydrationWarning={true}>
+		<html lang={SITE_CONFIG.lang} className={colorScheme} suppressHydrationWarning={true}>
 			<head>
 				<ClientHintCheck nonce={nonce} />
 				<Meta />

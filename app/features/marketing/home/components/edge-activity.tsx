@@ -1,111 +1,119 @@
-import { Card } from '@/components/ui/card'
 import { cn } from '@/utils/misc'
 
-import { LIGHTS, TOWERS } from '../constants'
-
-function DotTower({ height, mobileHeight }: { height: number; mobileHeight: number }) {
-	return (
-		<div className="flex flex-col-reverse items-center gap-[4px] flex-1">
-			{Array.from({ length: height }).map((_, i) => (
-				<div
-					key={i}
-					className={cn(
-						'w-[3.5px] h-[3.5px] rounded-full flex-shrink-0 bg-neutral-300 dark:bg-white/30',
-						i >= mobileHeight && 'hidden md:block'
-					)}
-					style={{ opacity: Math.max(0.1, 1 - (i / height) * 0.85) }}
-				/>
-			))}
-		</div>
-	)
-}
-
 export function EdgeActivity() {
-	const totalCols = TOWERS.length
-
 	return (
-		<Card variant="interactive" className="relative w-full h-full min-h-[380px] md:min-h-[580px] rounded-2xl border border-border/40 bg-neutral-100 dark:bg-[#080808] overflow-hidden">
-			{/* Vignette */}
-			<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#f5f5f5_95%)] dark:bg-[radial-gradient(ellipse_at_center,transparent_40%,#080808_95%)] pointer-events-none z-20" />
+		<div className="w-full flex items-center justify-center p-1">
+			{/* Main Mockup Card Wrapper */}
+			<div className="w-full max-w-[620px] bg-card border border-border rounded-2xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-left select-none relative overflow-hidden">
 
-			{/* Top fade */}
-			<div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-neutral-100 to-transparent dark:from-[#080808] pointer-events-none z-20" />
+				{/* 1. Provider Tabs (GitHub / GitLab) */}
+				<div className="flex gap-6 border-b border-zinc-100 dark:border-zinc-900 pb-3 mb-5 text-[12px] font-bold select-none relative">
+					<span className="flex items-center gap-2 text-zinc-900 dark:text-white border-b-2 border-[#2b8ef0] pb-3 -mb-[14px]">
+						{/* GitHub Brand Image */}
+						<img
+							src="/images/brands/github_light.svg"
+							alt="GitHub"
+							className="w-4 h-4 object-contain dark:invert"
+						/>
+						GitHub
+					</span>
+					<span className="flex items-center gap-2 text-zinc-400 dark:text-zinc-500 hover:text-zinc-650 dark:hover:text-zinc-450 cursor-pointer transition-colors">
+						{/* GitLab Brand Image */}
+						<img
+							src="/images/brands/gitlab.svg"
+							alt="GitLab"
+							className="w-4 h-4 object-contain"
+						/>
+						GitLab
+					</span>
+				</div>
 
-			{/* Bottom glow line */}
-			<div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-brand-red/40 to-transparent z-10" />
-
-			{/* Torres de dots — fondo */}
-			<div className="absolute bottom-[-2px] left-4 right-4 flex items-end justify-between z-0">
-				{TOWERS.map((t, i) => {
-					// Si el height > 40, reducimos el exceso un 50% en móvil
-					const mobileH = t.height > 40 ? 40 + (t.height - 40) * 0.5 : t.height
-					return (
-						<div key={i} className={cn('flex-1 px-[1px]', i % 2 !== 0 && 'hidden sm:flex')}>
-							<DotTower height={t.height} mobileHeight={Math.floor(mobileH)} />
-						</div>
-					)
-				})}
-			</div>
-
-			{/* Luces naranjas flotantes — encima */}
-			<div className="absolute bottom-[-2px] left-4 right-4 flex items-end justify-between z-10 pointer-events-none">
-				{TOWERS.map((tower, colIndex) => {
-					const light = LIGHTS.find((l) => l.col === colIndex)
-					if (!light)
-						return (
-							<div
-								key={colIndex}
-								className={cn('flex-1 px-[1px]', colIndex % 2 !== 0 && 'hidden sm:flex')}
-							/>
-						)
-
-					if (colIndex % 2 !== 0) {
-						return <div key={colIndex} className="hidden sm:flex flex-1" />
-					}
-
-					// Cada dot ocupa ~7px (3px dot + 4px gap)
-					const riseHeight = tower.height * 7
-					const mobileRise = (tower.height > 40 ? 40 + (tower.height - 40) * 0.5 : tower.height) * 7
-
-					return (
-						<div key={colIndex} className="flex-1 flex justify-center relative">
-							<div
-								style={{
-									position: 'absolute',
-									bottom: 0,
-									animation: `float-light ${light.duration}s ease-in-out ${light.delay}s infinite`,
-									// @ts-expect-error
-									'--effective-rise': 'var(--rise-height)',
-									'--rise-height': `${riseHeight}px`,
-									'--rise-height-mobile': `${mobileRise}px`,
-								}}
-								className="[@media(max-width:768px)]:![--effective-rise:var(--rise-height-mobile)]"
-							>
-								{/* Halo */}
-								<div
-									className="rounded-full bg-brand-red/20 dark:bg-brand-red/30 blur-md absolute"
-									style={{
-										width: light.size * 6,
-										height: light.size * 6,
-										top: '50%',
-										left: '50%',
-										transform: 'translate(-50%, -50%)',
-									}}
-								/>
-								{/* Core */}
-								<div
-									className="rounded-full bg-brand-red dark:bg-brand-red relative z-10"
-									style={{
-										width: light.size,
-										height: light.size,
-										boxShadow: `0 0 ${light.size * 3}px ${light.size}px rgba(224,71,59,0.8)`,
-									}}
-								/>
+				{/* 2. Account Selector */}
+				<div className="space-y-1.5 mb-5">
+					<span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block">
+						Cuenta de GitHub
+					</span>
+					<div className="inline-flex items-center justify-between min-w-[220px] px-3 py-1.5 bg-card-interactive border border-border rounded-lg shadow-sm">
+						<div className="flex items-center gap-2">
+							{/* Github mascot avatar */}
+							<div className="w-5 h-5 rounded-full bg-zinc-300 dark:bg-zinc-800 overflow-hidden flex items-center justify-center border border-zinc-200 dark:border-zinc-700">
+								<svg className="w-3 h-3 text-zinc-650 dark:text-zinc-450 fill-current" viewBox="0 0 24 24">
+									<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+								</svg>
 							</div>
+							<span className="text-[12px] font-semibold text-zinc-800 dark:text-zinc-200">
+								izaack55182
+							</span>
 						</div>
-					)
-				})}
+						<span className="text-[8px] text-zinc-400 dark:text-zinc-500 pl-4 select-none">▼</span>
+					</div>
+					<a href="#" className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#2b8ef0] hover:text-[#2b8ef0]/80 mt-1.5 select-none transition-colors">
+						<span className="text-[14px] leading-none">+</span> Agregar cuenta
+					</a>
+				</div>
+
+				{/* 3. Repository Grid */}
+				<div className="space-y-1.5 mb-4">
+					<span className="text-[12px] font-bold text-zinc-800 dark:text-neutral-200 block">
+						Seleccionar un repositorio
+					</span>
+					{/* Search input mock */}
+					<div className="w-full px-3 py-2 bg-card-interactive border border-border rounded-lg shadow-sm flex items-center gap-2">
+						<span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-mono select-none">
+							Buscar repositorios...
+						</span>
+					</div>
+				</div>
+
+				{/* Grid repository cards (2 columns with clean mock names) */}
+				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+					{[
+						{ name: 'codenity-app', isActive: true },
+						{ name: 'ecommerce-platform' },
+						{ name: 'react-dashboard' },
+						{ name: 'serverless-api' },
+						{ name: 'portfolio-website' },
+						{ name: 'bun-microservices' },
+					].map((repo) => (
+						<div
+							key={repo.name}
+							className={cn(
+								"px-4 py-3 border rounded-xl flex items-center justify-between select-none transition-colors cursor-pointer",
+								repo.isActive
+									? "bg-[#2b8ef0]/5 border-[#2b8ef0]/40 text-[#2b8ef0]"
+									: "bg-card-interactive border-border text-zinc-800 dark:text-zinc-300 hover:border-zinc-350 dark:hover:border-zinc-700"
+							)}
+						>
+							<span className="text-[12px] font-bold tracking-tight">
+								{repo.name}
+							</span>
+							{repo.isActive && (
+								<span className="h-1.5 w-1.5 rounded-full bg-[#2b8ef0] shadow-[0_0_8px_rgba(43,142,240,0.6)]" />
+							)}
+						</div>
+					))}
+				</div>
+
+				{/* Note block */}
+				<p className="text-[10px] md:text-[11px] text-zinc-450 dark:text-zinc-500 leading-relaxed mb-6 select-none">
+					Si no se muestra su repositorio, configure el acceso al repositorio para la aplicación{" "}
+					<a href="#" className="text-[#2b8ef0] hover:underline font-semibold transition-colors">
+						Cloudflare Pages
+					</a>{" "}
+					en GitHub.
+				</p>
+
+				{/* 4. Action Footer Divider & Buttons */}
+				<div className="border-t border-zinc-100 dark:border-zinc-900 pt-4 flex items-center justify-between">
+					<button className="text-[12px] font-semibold text-zinc-400 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-white transition-colors select-none">
+						Cancelar
+					</button>
+					<button className="bg-[#2b8ef0] hover:bg-[#2b8ef0]/90 text-white font-bold px-4 py-2 text-[12px] rounded-lg shadow-sm transition-colors cursor-pointer select-none">
+						Comenzar la instalación
+					</button>
+				</div>
+
 			</div>
-		</Card>
+		</div>
 	)
 }

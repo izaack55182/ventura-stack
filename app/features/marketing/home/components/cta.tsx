@@ -25,9 +25,7 @@ export function CTA() {
 		<Container
 			as="section"
 			id="cta"
-			size="large"
-			padding="lg"
-			border="top"
+			variant="section"
 			className="overflow-hidden"
 		>
 			<div className="relative flex flex-col items-center gap-12 text-center w-full max-w-4xl mx-auto">
@@ -72,7 +70,7 @@ export function CTA() {
 									className="w-14 h-14 md:w-16 md:h-16 object-contain select-none"
 								/>
 								{/* Overlapping Pill Button */}
-								<div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 bg-[#bae6fd] text-[#0369a1] font-semibold text-[11px] px-4 py-1 rounded-full border border-border/60 shadow-sm flex items-center justify-center gap-1">
+								<div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 bg-sky-200 text-sky-700 font-semibold text-[11px] px-4 py-1 rounded-full border border-border/60 shadow-sm flex items-center justify-center gap-1">
 									<span>{tech.badge}</span>
 									<span className="font-mono">&gt;</span>
 								</div>

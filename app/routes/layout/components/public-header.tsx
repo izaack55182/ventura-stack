@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ColorSchemeSwitchManual, ColorSchemeSwitchSystem } from '@/components/color-scheme-switch'
+import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
 import { Container } from '@/components/ui/container'
 import {
 	NavigationMenu,
@@ -10,12 +10,20 @@ import {
 } from '@/components/ui/navigation-menu'
 import { cn } from '@/utils/misc'
 import { MobileNavigation } from './public-mobile-navigation'
+import Logo from './logo'
 
 export function Header() {
 	return (
 		<header className="fixed top-0 w-full z-50 border-b border-border bg-background/80 backdrop-blur-lg">
 			<Container size="large" className="px-4">
 				<div className="flex h-20 items-center justify-between">
+					
+					{/* Logo container */}
+					<div className="flex items-center">
+						<Logo variant="long" className="w-28 md:w-32" />
+					</div>
+
+					{/* Center Navigation (Desktop only) */}
 					<div className="hidden md:flex items-center justify-center">
 						<NavigationMenu viewport={false} className="rounded-full px-2">
 							<NavigationMenuList className="gap-1">
@@ -45,7 +53,7 @@ export function Header() {
 
 								<NavigationMenuItem>
 									<NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), 'h-11 px-4 text-body-xs font-regular')}>
-										<a href="#backend">Backend & Data</a>
+										<a href="#batteries">Baterías</a>
 									</NavigationMenuLink>
 								</NavigationMenuItem>
 
@@ -58,11 +66,16 @@ export function Header() {
 						</NavigationMenu>
 					</div>
 
-					<div className="flex-1 flex justify-end">
+					{/* Right actions (Theme toggle on desktop, Mobile menu on mobile) */}
+					<div className="flex items-center gap-4">
+						<div className="hidden md:block">
+							<ColorSchemeSwitch />
+						</div>
 						<div className="md:hidden">
 							<MobileNavigation />
 						</div>
 					</div>
+
 				</div>
 			</Container>
 		</header>

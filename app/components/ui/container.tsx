@@ -6,6 +6,10 @@ const containerVariants = cva(
 	'mx-auto w-full',
 	{
 		variants: {
+			variant: {
+				none: '',
+				section: 'max-w-[1240px] px-6 py-24 md:py-32 lg:px-8 border-x border-border relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-screen after:border-b after:border-border after:pointer-events-none',
+			},
 			size: {
 				none: '',
 				prose: 'max-w-3xl',
@@ -31,6 +35,7 @@ const containerVariants = cva(
 				x: 'border-x border-border',
 				y: 'border-y border-border',
 				all: 'border border-border',
+				'x-bottom-full': 'border-x border-border relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-screen after:border-b after:border-border after:pointer-events-none',
 			},
 			background: {
 				transparent: 'bg-transparent',
@@ -40,6 +45,7 @@ const containerVariants = cva(
 			},
 		},
 		defaultVariants: {
+			variant: 'none',
 			size: 'default',
 			padding: 'none', // Default is none to let parent layouts handle vertical padding if desired, but we can configure it as needed
 			border: 'none',
@@ -55,11 +61,11 @@ export interface ContainerProps
 }
 
 const Container = React.forwardRef<HTMLDivElement, ContainerProps>(
-	({ className, size, padding, border, background, as: Component = 'div', ...props }, ref) => {
+	({ className, size, padding, border, background, variant, as: Component = 'div', ...props }, ref) => {
 		return (
 			<Component
 				ref={ref}
-				className={cn(containerVariants({ size, padding, border, background, className }))}
+				className={cn(containerVariants({ size, padding, border, background, variant, className }))}
 				{...props}
 			/>
 		)
