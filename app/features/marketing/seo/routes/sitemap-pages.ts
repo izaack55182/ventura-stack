@@ -4,27 +4,34 @@ import { SITE_PAGES } from '@/config/site'
 import type { Route } from '@/rr/features/marketing/seo/routes/+types/sitemap-pages'
 
 /**
- * Sitemap de páginas públicas del sitio.
- * Las páginas se definen en app/config/site.ts → SITE_PAGES
+ * ─────────────────────────────────────────────────────────────
+ *  SITEMAP XML — Indexación de páginas públicas
  *
- * Ruta: /sitemap/es.xml
+ *  Genera un sitemap XML con todas las páginas del sitio.
+ *  Las páginas se definen en app/config/site.ts → SITE_PAGES
+ *
+ *  Ruta: /sitemap/es.xml
+ *  Tipo: application/xml
+ *  Caché: 1 hora
+ * ─────────────────────────────────────────────────────────────
  */
 export const loader = async ({ request }: Route.LoaderArgs) => {
 	const domain = createDomain(request)
 
-	const sitemap = generateSitemap(
-		SITE_PAGES.map((page) => ({
-			url: `${domain}${page.path}`,
+	const sitemap = await generateSitemap({
+		domain,
+		routes: SITE_PAGES.map((page) => ({
+			url: page.path,
 			lastmod: page.lastmod,
 			changefreq: page.changefreq,
-			priority: page.priority,
+			priority: page.priority as 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 1,
 		})),
-	)
+	})
 
 	return new Response(sitemap, {
 		headers: {
 			'Content-Type': 'application/xml; charset=utf-8',
-			'Cache-Control': 'public, max-age=3600', // 1h cache
+			'Cache-Control': 'public, max-age=3600', // 1 hora de caché
 		},
 	})
 }

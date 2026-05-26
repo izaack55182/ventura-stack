@@ -8,7 +8,7 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
 	const sitemaps = generateSitemapIndex([
 		{
 			url: `${domain}/sitemap/es.xml`,
-			lastmod: new Date().toISOString().split('T')[0],
+			lastmod: new Date().toISOString().split('T')[0] || '',
 		},
 	])
 
