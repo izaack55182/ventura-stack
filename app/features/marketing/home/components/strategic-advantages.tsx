@@ -18,7 +18,7 @@ export function StrategicAdvantages() {
 					<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2b8ef0]/10 border border-[#2b8ef0]/20 mb-6 font-bold text-[10px] text-[#2b8ef0] uppercase tracking-widest">
 						Ventaja Competitiva
 					</div>
-					<h2 className="text-6xl lg:text-[100px] font-riccione tracking-tighter text-black dark:text-white leading-[0.8] mb-8">
+					<h2 className="text-6xl lg:text-[100px] font-riccione tracking-tighter text-foreground leading-[0.8] mb-8">
 						Potencia <br />
 						<span className="text-[#2b8ef0]">tu negocio</span>
 					</h2>
@@ -37,7 +37,7 @@ export function StrategicAdvantages() {
 								<BenefitIcon id={advantage.id} />
 							</div>
 
-							<h3 className="text-3xl font-riccione mb-4 text-black dark:text-white tracking-tight group-hover:text-[#2b8ef0] transition-colors">
+							<h3 className="text-3xl font-riccione mb-4 text-foreground tracking-tight group-hover:text-[#2b8ef0] transition-colors">
 								{advantage.title}
 							</h3>
 							<p className="text-slate-500 dark:text-slate-400 leading-relaxed font-light text-lg">
@@ -69,7 +69,7 @@ function BenefitIcon({ id }: { id: string }) {
 						fill="none"
 						stroke="currentColor"
 						strokeWidth="20"
-						className="text-black dark:text-white"
+						className="text-foreground"
 						transform="translate(4, 4)"
 					/>
 					<path
@@ -151,7 +151,7 @@ function BenefitIcon({ id }: { id: string }) {
 						height="28"
 						rx="4"
 						fill="currentColor"
-						className="text-black dark:text-white"
+						className="text-foreground"
 						transform="translate(3,3)"
 					/>
 					<rect
@@ -225,7 +225,7 @@ function BenefitIcon({ id }: { id: string }) {
 					<path
 						d="M50 8 L62 18 L78 16 L82 32 L96 40 L88 54 L96 68 L82 76 L78 92 L62 90 L50 100 L38 90 L22 92 L18 76 L4 68 L12 54 L4 40 L18 32 L22 16 L38 18 Z"
 						fill="currentColor"
-						className="text-black dark:text-white"
+						className="text-foreground"
 						transform="translate(3, 4)"
 					/>
 					<path

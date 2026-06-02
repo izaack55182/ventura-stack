@@ -46,7 +46,7 @@ export function OrbitSection() {
 
 				{/* 3. Sub-header separator */}
 				<motion.span
-					className="text-[10px] sm:text-[11px] font-semibold text-zinc-450 mt-16 block"
+					className="text-[10px] sm:text-xs font-semibold text-zinc-450 mt-16 block"
 					initial={{ opacity: 0 }}
 					whileInView={{ opacity: 1 }}
 					viewport={{ once: true }}
@@ -66,7 +66,7 @@ export function OrbitSection() {
 					{BRANDS.map((brand) => (
 						<div
 							key={brand.name}
-							className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center bg-card border border-border shadow-[0_8px_20px_rgba(0,0,0,0.02)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition-all duration-300 hover:scale-105 hover:border-zinc-350 dark:hover:border-zinc-700"
+							className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center bg-card border border-border shadow-md transition-all duration-300 hover:scale-105 hover:border-zinc-350 dark:hover:border-zinc-700"
 							title={brand.name}
 						>
 							<img

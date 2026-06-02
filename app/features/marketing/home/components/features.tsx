@@ -1,8 +1,13 @@
 import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
 import { motion } from 'motion/react'
-import { FEATURES } from '../constants'
 import { Button } from '@/components/ui/button'
+
+const STATS = [
+    { value: '10x', label: 'Builds más rápidos optimizados por Bun' },
+    { value: '0ms', label: 'Cold starts gracias al runtime Edge' },
+    { value: '300+', label: 'Nodos globales para desplegar tu app' },
+]
 
 export function Features() {
     return (
@@ -12,48 +17,61 @@ export function Features() {
             variant="section"
             className="relative overflow-hidden scroll-mt-32"
         >
-            <div className="flex flex-col items-center justify-center text-center gap-8 max-w-4xl mx-auto select-none">
-                {/* Header */}
-                <div className="space-y-4">
+            <div className="flex flex-col gap-8 w-full select-none">
+                {/* Header — two-column editorial layout */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start text-left">
+                    {/* Left: Big headline */}
                     <motion.h2
                         initial={{ opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="text-h1 md:text-mega font-semibold tracking-tight text-foreground sm:whitespace-nowrap"
+                        className="text-h2 md:text-h1 font-semibold tracking-tight text-foreground leading-[1.05]"
                     >
-                        ¿Por qué <span className="text-blue-500">Codenity Stack</span>?
+                        Por qué construir sobre Codenity
                     </motion.h2>
-                    <motion.p
+
+                    {/* Right: Lead copy + stats */}
+                    <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-muted-foreground text-body-xs md:text-body-sm leading-relaxed max-w-xl mx-auto"
+                        className="flex flex-col gap-8"
                     >
-                        Codenity Stack te permite construir y desplegar aplicaciones ultra-rápidas con aislamiento total, rendimiento óptimo en el Edge y control absoluto.
-                    </motion.p>
-                </div>
+                        <div className="space-y-5">
+                            <p className="text-body-md md:text-body-lg leading-relaxed text-muted-foreground">
+                                <span className="text-foreground font-medium">
+                                    El stack moderno corre nativo sobre Bun y el Edge.
+                                </span>{' '}
+                                Pero los stacks tradicionales arrastran el overhead de Node, dejando tus apps lentas y difíciles de escalar.
+                            </p>
+                            <p className="text-body-xs md:text-body-sm leading-relaxed text-muted-foreground/70 max-w-md">
+                                Codenity Stack está diseñado para esta nueva realidad: aislamiento total, rendimiento óptimo en el Edge y control absoluto desde el primer commit.
+                            </p>
+                        </div>
 
-                {/* Vertical Pills Stack */}
-                <div className="flex flex-col items-center gap-3.5 mt-4 w-full">
-                    {FEATURES.map((feature, i) => (
-                        <motion.div
-                            key={feature.label}
-                            initial={{ opacity: 0, y: 12 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: i * 0.08 }}
-                            className="w-fit"
-                        >
-                            <div
-                                className="flex items-center gap-3.5 px-6 py-2.5 rounded-full  bg-card-interactive font-mono text-body-xs tracking-tight text-foreground shadow-sm transition-all duration-300 hover:scale-[1.02] cursor-default"
-                            >
-                                <Icon name={feature.icon} size="sm" className={feature.color} />
-                                <span className="font-medium">{feature.label}</span>
-                            </div>
-                        </motion.div>
-                    ))}
+                        {/* Stats list */}
+                        <div className="flex flex-col divide-y divide-border/40">
+                            {STATS.map((stat, i) => (
+                                <motion.div
+                                    key={stat.value}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
+                                    className="flex items-baseline gap-6 py-4"
+                                >
+                                    <span className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground tabular-nums w-20 shrink-0">
+                                        {stat.value}
+                                    </span>
+                                    <span className="text-body-xs md:text-body-sm text-muted-foreground">
+                                        {stat.label}
+                                    </span>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </motion.div>
                 </div>
 
                 {/* TypeScript Integration Mockup Block */}
@@ -67,8 +85,8 @@ export function Features() {
                         className="w-full max-w-lg mx-auto lg:mx-0 pr-0 pb-0"
                     >
                         {/* Clean Dark Code Card Wrapper (No headers, pure code) */}
-                        <div className="w-full bg-card border border-border rounded-2xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] font-mono text-[11px] sm:text-[12px] leading-relaxed text-left relative overflow-hidden select-none">
-                            <div className="flex flex-col gap-1 text-zinc-800 dark:text-zinc-200 leading-normal">
+                        <div className="w-full bg-card border border-border rounded-2xl p-6 shadow-md font-mono text-xs sm:text-xs leading-relaxed text-left relative overflow-hidden select-none">
+                            <div className="flex flex-col gap-1 text-foreground leading-normal">
                                 <div>
                                     <span className="text-purple-600 dark:text-purple-400 font-medium">type</span>{' '}
                                     <span className="text-sky-600 dark:text-sky-400">User</span> = &#123; name:{' '}
@@ -78,9 +96,9 @@ export function Features() {
                                 <div className="mt-1.5">
                                     <span className="text-purple-600 dark:text-purple-400 font-medium">function</span>{' '}
                                     <span className="text-yellow-600 dark:text-yellow-400 font-medium">getBalance</span>
-                                    <span className="text-zinc-500 dark:text-zinc-400">(</span>
+                                    <span className="text-muted-foreground">(</span>
                                     user: <span className="text-sky-600 dark:text-sky-400">User</span>
-                                    <span className="text-zinc-500 dark:text-zinc-400">):</span>{' '}
+                                    <span className="text-muted-foreground">):</span>{' '}
                                     <span className="text-orange-600 dark:text-orange-400">string</span> &#123;
                                 </div>
                                 <div className="pl-4">
@@ -91,14 +109,14 @@ export function Features() {
                                 <div className="mt-2.5">
                                     <span className="text-sky-600 dark:text-sky-400">console</span>.
                                     <span className="text-yellow-600 dark:text-yellow-400 font-medium">log</span>
-                                    <span className="text-zinc-500 dark:text-zinc-400">(</span>
+                                    <span className="text-muted-foreground">(</span>
                                     <span className="text-yellow-600 dark:text-yellow-400 font-medium font-mono">getBalance</span>
-                                    <span className="text-zinc-500 dark:text-zinc-400">(&#123;</span> name:{' '}
+                                    <span className="text-muted-foreground">(&#123;</span> name:{' '}
                                     <span className="text-emerald-600 dark:text-emerald-400">"Alice"</span>, balance:{' '}
                                     <span className="text-orange-600 dark:text-orange-400">42</span>{' '}
-                                    <span className="text-zinc-500 dark:text-zinc-400">&#125;));</span>
+                                    <span className="text-muted-foreground">&#125;));</span>
                                 </div>
-                                <div className="mt-3.5 border-t border-zinc-100 dark:border-zinc-900 pt-2 text-zinc-400 dark:text-zinc-500 font-mono text-[10px] uppercase tracking-wide">
+                                <div className="mt-3.5 border-t border-border pt-2 text-muted-foreground font-mono text-[10px] uppercase tracking-wide">
 									// Output: Balance: $42.00
                                 </div>
                             </div>

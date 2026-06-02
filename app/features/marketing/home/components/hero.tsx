@@ -17,41 +17,6 @@ const STATUSES = [
 
 export function Hero() {
 	const theme = useTheme()
-	const [index, setIndex] = React.useState(0)
-	const [subIndex, setSubIndex] = React.useState(0)
-	const [reverse, setReverse] = React.useState(false)
-	const [statusIndex, setStatusIndex] = React.useState(0)
-
-	// Status cycling logic
-	React.useEffect(() => {
-		const interval = setInterval(() => {
-			setStatusIndex((prev) => (prev + 1) % STATUSES.length)
-		}, 3000)
-		return () => clearInterval(interval)
-	}, [])
-
-	// Typewriter effect logic
-	React.useEffect(() => {
-		const word = WORDS[index]
-		if (!word) return
-
-		if (subIndex === word.length + 1 && !reverse) {
-			setTimeout(() => setReverse(true), 1500)
-			return
-		}
-
-		if (subIndex === 0 && reverse) {
-			setReverse(false)
-			setIndex((prev) => (prev + 1) % WORDS.length)
-			return
-		}
-
-		const timeout = setTimeout(() => {
-			setSubIndex((prev) => prev + (reverse ? -1 : 1))
-		}, Math.max(reverse ? 75 : subIndex === word.length ? 1000 : 150, Math.floor(Math.random() * 100)))
-
-		return () => clearTimeout(timeout)
-	}, [subIndex, index, reverse])
 
 	return (
 		<Container
@@ -60,82 +25,35 @@ export function Hero() {
 			variant="section"
 			className="relative overflow-hidden flex flex-col items-center justify-center min-h-[85svh] text-center"
 		>
-			{/* Grid background using border token */}
-			<div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
-				<div
-					className="absolute inset-0"
-					style={{
-						backgroundImage:
-							'linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)',
-						backgroundSize: '32px 32px',
-					}}
-				/>
-				<div
-					className="absolute inset-0"
-					style={{
-						background:
-							'radial-gradient(ellipse at center, transparent 0%, var(--background) 80%)',
-					}}
-				/>
-			</div>
 
-			<div className="relative z-10 flex flex-col items-center max-w-3xl mx-auto w-full">
-				{/* ── 1. Dynamic Status Badge ── */}
-				<div className="mb-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
-					<div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-card border border-border shadow-sm transition-all duration-500">
-						<Icon
-							name={STATUSES[statusIndex]?.icon as any}
-							size="lg"
-							className="text-primary animate-pulse"
-						/>
-						<span className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
-							{STATUSES[statusIndex]?.label}
-						</span>
-					</div>
-				</div>
-
-				{/* ── 2. Brand Insignia ── */}
-				<div className="flex items-center justify-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
-					<div className="relative h-10 w-10 md:h-12 md:w-12">
-						<img
-							src={`/images/logo/codenity-${theme === 'dark' ? 'dark' : 'light'}.svg`}
-							alt="Codenity Logo"
-							className="h-full w-full object-contain"
-						/>
-					</div>
-				</div>
-
-				{/* ── 3. Main Heading ── */}
-				<div className="mb-8">
-					<h1 className="text-4xl md:text-6xl lg:text-7xl font-riccione tracking-tight text-foreground leading-[0.9] animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100">
-						Hecho con <span className="text-primary">&gt;</span>{' '}
-						<br className="md:hidden" />
-						{WORDS[index]?.substring(0, subIndex)}
-						<span className="text-primary ml-2 animate-pulse">|</span>
+			<div className="relative z-10 flex flex-col items-center max-w-4xl mx-auto w-full mt-10 md:mt-16">
+				{/* ── 1. Main Heading ── */}
+				<div className="mb-6">
+					<h1 className="text-5xl md:text-7xl lg:text-[70px] font-bold tracking-tighter text-foreground leading-[1.1] animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100">
+						El Stack de React para la Web
 					</h1>
 				</div>
 
-				{/* ── 4. Subtitle ── */}
-				<p className="text-body-sm md:text-body-md text-muted-foreground max-w-2xl leading-relaxed mb-12 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300">
-					El stack open-source que combina{' '}
-					<span className="font-bold text-foreground">React Router v7</span>,{' '}
-					<span className="font-bold text-foreground">Hono</span>,{' '}
-					<span className="font-bold text-foreground">Cloudflare Workers</span> y{' '}
-					<span className="font-bold text-foreground">Bun</span>{' '}
-					para llevar tu app al edge con 0ms de cold start.
+				{/* ── 2. Subtitle ── */}
+				<p className="text-lg md:text-xl text-muted-foreground max-w-[750px] leading-relaxed mb-10 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300">
+					Usado por desarrolladores alrededor del mundo, Codenity te permite crear{' '}
+					<span className="font-semibold text-foreground">aplicaciones web de alto rendimiento</span> con el poder de React Router y Cloudflare.
 				</p>
 
-				{/* ── 5. CTAs ── */}
+				{/* ── 3. CTAs ── */}
 				<div className="flex flex-col sm:flex-row items-center gap-4 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
-
-					<Button size="lg" variant="outline">
-						Próximamente
-						<Icon
-							name="arrow-up"
-							size="sm"
-							className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-						/>
+					<Button size="lg" className="rounded-md px-8 h-12 text-base font-medium">
+						Comenzar
 					</Button>
+					<Button size="lg" variant="secondary" className="rounded-md px-8 h-12 text-base font-medium border border-border bg-transparent hover:bg-accent hover:text-accent-foreground text-foreground transition-colors">
+						Documentación
+					</Button>
+				</div>
+
+				{/* ── 4. Terminal snippet ── */}
+				<div className="mt-10 md:mt-14 text-sm md:text-sm text-muted-foreground font-mono animate-in fade-in duration-1000 delay-700 flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity">
+					<span className="text-foreground">▲</span>
+					<span>~ bun create codenity-app@latest</span>
 				</div>
 
 				{/* ── 6. Logo Cloud ── */}

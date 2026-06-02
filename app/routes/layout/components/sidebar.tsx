@@ -59,7 +59,7 @@ export default function AppSidebar({ className, ...props }: React.ComponentProps
 							</div>
 							<div className="flex flex-col gap-0 leading-none overflow-hidden ml-2">
 								<span className="font-semibold text-[14.5px] text-foreground truncate">Acme Inc</span>
-								<span className="text-[12px] text-muted-foreground truncate">Enterprise</span>
+								<span className="text-xs text-muted-foreground truncate">Enterprise</span>
 							</div>
 							<Icon name="chevron-down" className="ml-auto size-4 text-muted-foreground/70 shrink-0" />
 						</SidebarMenuButton>
@@ -70,7 +70,7 @@ export default function AppSidebar({ className, ...props }: React.ComponentProps
 			<SidebarContent>
 				{NAV_SECTIONS.map((section) => (
 					<SidebarGroup key={section.title} className="group-data-[collapsible=icon]:hidden">
-						<SidebarGroupLabel className="text-[13px] font-medium text-muted-foreground/50 px-0 h-8 mt-2 mb-1">{section.title}</SidebarGroupLabel>
+						<SidebarGroupLabel className="text-sm font-medium text-muted-foreground/50 px-0 h-8 mt-2 mb-1">{section.title}</SidebarGroupLabel>
 						<SidebarGroupContent>
 							<SidebarMenu className="gap-2.5">
 								{section.items.map((item) => {

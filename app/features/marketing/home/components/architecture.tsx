@@ -12,38 +12,35 @@ export function Architecture() {
 			variant="section"
 			className="relative overflow-hidden"
 		>
-			{/* Top Header Section (Centered) */}
-			<div className="flex flex-col gap-3 max-w-3xl mx-auto text-center mb-20 relative z-10 select-none">
-				<motion.h2
-					className="text-h2 md:text-h1 font-semibold tracking-tight text-foreground"
-					initial={{ opacity: 0, y: 12 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.5, delay: 0.1 }}
-				>
-					Una plataforma rápida y flexible
-				</motion.h2>
-				<motion.p
-					className="text-body-xs md:text-body-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed"
-					initial={{ opacity: 0, y: 12 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.5, delay: 0.15 }}
-				>
-					Ya sea que necesites despliegues automáticos en el Edge, persistencia distribuida o compilación ultra-rápida, Codenity Stack tiene cubierto tu caso de uso.
-				</motion.p>
-			</div>
-
 			{/* Bottom Grid Layout - Left Copy, Right Mockup Card */}
 			<div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center w-full relative z-10">
 				{/* Left Column: Copy */}
-				<div className="flex flex-col gap-5 text-left max-w-xl">
-					<h3 className="text-3xl md:text-4xl lg:text-[40px] font-semibold text-neutral-800 dark:text-neutral-200 leading-[1.1] tracking-tight">
+				<div className="flex flex-col gap-6 text-left max-w-xl">
+					<span className="text-body-2xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+						Deploy & Previews
+					</span>
+
+					<h3 className="text-4xl md:text-5xl lg:text-[52px] font-semibold text-foreground leading-[1.05] tracking-tight">
 						Despliegues automáticos, builds y previews.
 					</h3>
-					<p className="text-zinc-550 dark:text-zinc-400 text-body-sm md:text-body-md leading-relaxed">
-						Disfruta de integraciones automáticas con GitHub, compilaciones súper rápidas optimizadas por Bun, dominios de vista previa para cada Pull Request, configuraciones de variables de entorno y mucho más.
+
+					<p className="text-body-sm md:text-body-md leading-relaxed text-muted-foreground">
+						<span className="font-semibold text-foreground">
+							Integraciones automáticas con GitHub y builds optimizados por Bun.
+						</span>{' '}
+						Dominios de vista previa para cada Pull Request, configuración de variables de entorno y mucho más.
 					</p>
+
+					<a
+						href="#cta"
+						className="group mt-1 inline-flex items-center gap-2 text-body-xs font-medium text-foreground/90 transition-colors hover:text-foreground"
+					>
+						<Icon name="git-branch" size="sm" className="text-blue-500" />
+						Preview por cada Pull Request
+						<span className="transition-transform duration-300 group-hover:translate-x-0.5">
+							›
+						</span>
+					</a>
 				</div>
 
 				<EdgeActivity />

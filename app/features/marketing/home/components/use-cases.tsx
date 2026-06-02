@@ -1,4 +1,10 @@
-import { Card } from '@/components/ui/card'
+import {
+	Carousel,
+	CarouselContent,
+	CarouselItem,
+	CarouselNext,
+	CarouselPrevious,
+} from '@/components/ui/carousel'
 import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
 import { cn } from '@/utils/misc'
@@ -15,66 +21,77 @@ export function UseCases() {
 		>
 			<div className="flex flex-col gap-12 md:gap-16">
 				{/* Header */}
-				<div className="grid md:grid-cols-2 gap-8 items-end">
-					<div className="flex flex-col gap-4">
-
-						<motion.h2
-							className="text-h2 md:text-h1 font-semibold tracking-tight text-foreground leading-tight"
-							initial={{ opacity: 0, y: 12 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true }}
-							transition={{ duration: 0.5, delay: 0.1 }}
-						>
-							Imagínalo. Constrúyelo. Envíalo.
-						</motion.h2>
-					</div>
+				<div className="flex flex-col gap-4 max-w-2xl">
+					<span className="text-body-2xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+						Casos de uso
+					</span>
+					<motion.h2
+						className="text-h2 md:text-h1 font-semibold tracking-tight text-foreground leading-tight"
+						initial={{ opacity: 0, y: 12 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.5, delay: 0.1 }}
+					>
+						Imagínalo. Constrúyelo. Envíalo.
+					</motion.h2>
 				</div>
 
-				{/* Cards Grid */}
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-					{USE_CASES_DATA.map((uc, i) => (
-						<motion.div
-							key={uc.title}
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true }}
-							transition={{ duration: 0.4, delay: i * 0.08 }}
-							className="h-full"
-						>
-							<Card
-								variant="interactive"
-								className={cn(
-									"group h-full p-6 md:p-8 rounded-[24px] border-border/60",
-								)}
+				{/* Carousel */}
+				<Carousel
+					opts={{ align: 'start', loop: false }}
+					className="w-full"
+				>
+					<CarouselContent className="-ml-4">
+						{USE_CASES_DATA.map((uc, i) => (
+							<CarouselItem
+								key={uc.title}
+								className="pl-4 basis-[85%] sm:basis-1/2 lg:basis-1/3"
 							>
-								<div className="flex flex-col gap-5 relative z-10">
-									{/* Icon Wrapper */}
-									<div
-										className={cn(
-											"w-12 h-12 rounded-[16px] flex items-center justify-center"
-										)}
-									>
-										<Icon
-											name={uc.icon}
-											size="lg"
-											className={cn(uc.iconColor)}
-										/>
-									</div>
+								<motion.div
+									initial={{ opacity: 0, y: 20 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true }}
+									transition={{ duration: 0.4, delay: i * 0.06 }}
+									className="h-full"
+								>
+									<div className="group relative flex h-[300px] flex-col justify-between overflow-hidden rounded-[24px] border border-border/60 bg-card-interactive p-6 transition-colors duration-300 hover:border-border md:p-8">
+										{/* Top label */}
+										<div className="flex items-center gap-2.5 text-muted-foreground">
+											<Icon
+												name={uc.icon}
+												size="sm"
+												className={cn(uc.iconColor)}
+											/>
+											<span className="text-body-sm font-medium">
+												{uc.title}
+											</span>
+										</div>
 
-									{/* Content */}
-									<div className="space-y-2">
-										<h3 className="text-body-lg md:text-h4 font-bold text-foreground tracking-tight leading-snug">
-											{uc.title}
-										</h3>
-										<p className="text-body-xs text-muted-foreground/80 leading-relaxed font-normal">
-											{uc.description}
-										</p>
+										{/* Bottom row: quote + plus button */}
+										<div className="flex items-end justify-between gap-4">
+											<p className="max-w-[80%] text-body-lg md:text-h4 font-semibold leading-snug tracking-tight text-foreground">
+												“{uc.question}”
+											</p>
+											<button
+												type="button"
+												aria-label={`Ver más sobre ${uc.title}`}
+												className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-border/60 text-muted-foreground transition-colors duration-300 group-hover:border-foreground/40 group-hover:text-foreground"
+											>
+												<span className="text-xl leading-none">+</span>
+											</button>
+										</div>
 									</div>
-								</div>
-							</Card>
-						</motion.div>
-					))}
-				</div>
+								</motion.div>
+							</CarouselItem>
+						))}
+					</CarouselContent>
+
+					{/* Navigation */}
+					<div className="mt-8 flex items-center justify-end gap-2">
+						<CarouselPrevious className="static h-10 w-10 translate-x-0 translate-y-0" />
+						<CarouselNext className="static h-10 w-10 translate-x-0 translate-y-0" />
+					</div>
+				</Carousel>
 			</div>
 		</Container>
 	)

@@ -183,12 +183,12 @@ export function ArchitectureDiagram() {
 											<h3 className="text-3xl lg:text-4xl font-bold text-white tracking-tight">
 												{study.title}
 											</h3>
-											<p className="text-lg lg:text-[19px] text-white font-medium leading-[1.4]">
+											<p className="text-lg lg:text-xl text-white font-medium leading-[1.4]">
 												{study.description}
 											</p>
 										</div>
 										<div className="mt-8 flex flex-col items-start px-2">
-											<Button className="bg-black hover:bg-zinc-800 text-white rounded-full px-8 py-5 h-auto text-[14px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95 group/btn border-none cursor-pointer">
+											<Button className="bg-black hover:bg-zinc-800 text-white rounded-full px-8 py-5 h-auto text-sm font-bold shadow-2xl transition-all hover:scale-105 active:scale-95 group/btn border-none cursor-pointer">
 												{study.buttonText}{' '}
 												<span className="ml-2 group-hover/btn:translate-x-1 transition-transform inline-block">
 													→

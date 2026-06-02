@@ -54,6 +54,7 @@
 		"cobe": "^0.6.5",
 		"cookie": "^1.1.1",
 		"dotted-map": "^2.2.3",
+		"embla-carousel-react": "^8.6.0",
 		"hono": "^4.12.2",
 		"hono-rate-limiter": "^0.5.3",
 		"hono-react-router-adapter": "^0.6.5",

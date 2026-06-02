@@ -1,4 +1,5 @@
 import { Container } from '@/components/ui/container'
+import { Icon } from '@/components/ui/icon'
 import { motion, AnimatePresence } from 'motion/react'
 import { useState } from 'react'
 import { cn } from '@/utils/misc'
@@ -215,9 +216,9 @@ export function DeveloperExperience() {
 								transition={{ duration: 0.4, delay: i * 0.1 }}
 								className="flex items-start gap-3"
 							>
-								<div className="h-5 w-5 rounded-full border border-brand-red/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-									<div className="h-2 w-2 rounded-full bg-brand-red" />
-								</div>
+								<span className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-800 text-zinc-300 mt-0.5 flex-shrink-0">
+									<Icon name="circle-check" size="xs" />
+								</span>
 								<div>
 									<h4 className="text-body-xs font-semibold text-foreground leading-snug">{feat.title}</h4>
 								</div>
@@ -293,97 +294,74 @@ export function DeveloperExperience() {
 							</AnimatePresence>
 						</div>
 
-						{/* Interactive Bar Grid */}
-						<div className="grid grid-cols-3 gap-4 md:gap-8 items-end h-56 mt-8 relative px-2 md:px-4 z-10 border-b border-border/20 pb-4">
+						{/* Horizontal Progress Bars & Legend */}
+						<div className="flex flex-col gap-6 mt-8 mb-6 z-10">
 							<AnimatePresence mode="popLayout">
-								{currentBenchmark.competitors.map((comp) => {
-									const isBun = comp.name === 'Bun'
+								<motion.div
+									key={activeTab}
+									initial={{ opacity: 0, x: -10 }}
+									animate={{ opacity: 1, x: 0 }}
+									exit={{ opacity: 0, x: 10 }}
+									transition={{ duration: 0.3 }}
+									className="flex flex-col gap-6"
+								>
+									{currentBenchmark.competitors
+										.slice()
+										.sort((a, b) => b.value - a.value)
+										.map((comp, index) => {
+											// Softer color coding for top 3
+											const colorClass = index === 0
+												? 'bg-sky-500/80' // Soft Blue
+												: index === 1
+													? 'bg-violet-500/80' // Soft Violet
+													: 'bg-emerald-500/80' // Soft Emerald
 
-									return (
-										<div key={comp.name} className="flex flex-col items-center h-full justify-end relative">
-											{/* Numeric value floating on top of the bar */}
-											<motion.div
-												key={`${activeTab}-${comp.name}-val`}
-												initial={{ opacity: 0, y: 10 }}
-												animate={{ opacity: 1, y: 0 }}
-												transition={{ delay: 0.25, duration: 0.3 }}
-												className={cn(
-													'text-[10px] md:text-body-2xs font-mono font-bold mb-2.5 px-2 py-0.5 rounded-md tracking-tight',
-													isBun
-														? 'text-pink-400 bg-pink-500/10 border border-pink-500/20'
-														: 'text-muted-foreground bg-white/5'
-												)}
-											>
-												{comp.formattedValue}
-											</motion.div>
-
-											{/* Bar */}
-											<div className="w-full max-w-[55px] md:max-w-[75px] h-full flex items-end relative group">
-												<motion.div
-													key={`${activeTab}-${comp.name}-bar`}
-													initial={{ height: 0 }}
-													animate={{ height: `${comp.pct}%` }}
-													transition={{ type: 'spring', stiffness: 100, damping: 15, delay: 0.1 }}
-													className={cn(
-														'w-full rounded-t-xl relative flex flex-col justify-end transition-all duration-300',
-														isBun
-															? 'bg-gradient-to-t from-pink-500 to-[#ff9ec8]'
-															: 'bg-zinc-800'
-													)}
-												>
-													{/* Dumpling Icon Overlay inside Bun's Bar */}
-													{isBun && (
-														<div className="absolute inset-x-0 bottom-4 flex justify-center pointer-events-none">
-															<motion.img
-																src="/images/brands/bun.svg"
-																alt="Bun logo"
-																className="w-7 h-7 md:w-9 md:h-9"
-																animate={{ y: [0, -3, 0] }}
-																transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-															/>
+											return (
+												<div key={comp.name} className="flex flex-col gap-2.5">
+													{/* Legend Row */}
+													<div className="flex items-center justify-between text-sm">
+														<div className="flex items-center gap-3 md:gap-4">
+															<span className="text-muted-foreground font-mono text-xs w-3 text-right">{index + 1}</span>
+															<div className={cn("w-2.5 h-2.5 rounded-full", colorClass)} />
+															<div className="flex items-center gap-2">
+																<span className="font-semibold text-foreground text-sm md:text-base">{comp.name}</span>
+																<span className="text-[10px] text-muted-foreground font-mono hidden md:inline-block">{comp.version}</span>
+															</div>
 														</div>
-													)}
-												</motion.div>
-											</div>
-										</div>
-									)
-								})}
+														<span className="font-mono text-sm md:text-base text-muted-foreground">
+															{comp.formattedValue} <span className="text-[10px] opacity-50 ml-1">{currentBenchmark.unit}</span>
+														</span>
+													</div>
+
+													{/* Horizontal Bar — canary style */}
+													<div className="relative w-full h-2.5 md:h-3 rounded-full bg-zinc-800/80 ring-1 ring-inset ring-white/5 overflow-hidden">
+														{/* Filled portion with subtle glow */}
+														<motion.div
+															initial={{ width: 0 }}
+															animate={{ width: `${comp.pct}%` }}
+															transition={{ duration: 1, type: "spring", bounce: 0 }}
+															className={cn(
+																"absolute inset-y-0 left-0 rounded-full",
+																colorClass
+															)}
+															style={{
+																boxShadow: `0 0 8px 0 ${index === 0
+																	? 'rgba(59,130,246,0.35)'
+																	: index === 1
+																		? 'rgba(139,92,246,0.35)'
+																		: 'rgba(16,185,129,0.35)'
+																	}`,
+															}}
+														>
+															{/* Top sheen highlight */}
+															<div className="absolute inset-x-0 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/15 to-transparent" />
+														</motion.div>
+													</div>
+												</div>
+											)
+										})}
+								</motion.div>
 							</AnimatePresence>
-						</div>
-
-						{/* Labels below the bars */}
-						<div className="grid grid-cols-3 gap-4 md:gap-8 items-center text-center mt-3 z-10 px-2 md:px-4">
-							{currentBenchmark.competitors.map((comp) => {
-								const isBun = comp.name === 'Bun'
-								const isNode = comp.name === 'Node.js'
-								const isDeno = comp.name === 'Deno'
-
-								const logoSrc = isBun
-									? '/images/brands/bun.svg'
-									: isNode
-										? '/images/brands/nodejs.svg'
-										: isDeno
-											? '/images/brands/deno.svg'
-											: undefined
-
-								return (
-									<div key={comp.name} className="flex flex-col items-center">
-										<div className="text-body-2xs font-mono font-bold text-foreground flex items-center justify-center gap-1.5">
-											{logoSrc && (
-												<img
-													src={logoSrc}
-													alt={comp.name}
-													className="w-4 h-4 object-contain"
-												/>
-											)}
-											<span>{comp.name}</span>
-										</div>
-										<span className="text-[9px] md:text-[10px] font-mono text-muted-foreground/50 mt-0.5">
-											{comp.version}
-										</span>
-									</div>
-								)
-							})}
 						</div>
 
 						{/* Footer Link */}

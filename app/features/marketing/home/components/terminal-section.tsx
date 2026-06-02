@@ -1,6 +1,23 @@
-import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { motion } from 'motion/react'
+
+const PILLARS = [
+	{
+		title: 'Un solo sistema para equipos y agentes',
+		description:
+			'El feedback, las decisiones y el código viven en el mismo lugar, así todos trabajan desde un contexto compartido.',
+	},
+	{
+		title: 'De lo individual a resultados de equipo',
+		description:
+			'El stack acelera a cada desarrollador y garantiza que su trabajo se alinee con las prioridades del producto.',
+	},
+	{
+		title: 'Operaciones de producto automatizadas',
+		description:
+			'Builds, previews y despliegues ocurren de forma automática, para que el equipo se enfoque en construir.',
+	},
+]
 
 export function TerminalSection() {
 	return (
@@ -9,70 +26,65 @@ export function TerminalSection() {
 			id="terminal"
 			variant="section"
 		>
-			<div className="flex flex-col items-center text-center max-w-2xl mx-auto py-8 select-none relative z-10">
-
-				{/* 2. Large Centered Heading */}
-				<motion.h2
-					className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground mt-4 leading-[1.1]"
-					initial={{ opacity: 0, y: 12 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.5, delay: 0.15 }}
-				>
-					Codenity Stack te ayuda a <span className="text-[#2b8ef0]">terminar.</span>
-				</motion.h2>
-
-				{/* 3. Description Paragraph */}
-				<motion.p
-					className="text-zinc-500 dark:text-zinc-400 text-body-xs md:text-body-sm max-w-lg mt-6 leading-relaxed"
-					initial={{ opacity: 0, y: 12 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.5, delay: 0.2 }}
-				>
-					Dado que estás construyendo sobre una arquitectura Edge y serverless optimizada, puedes desplegar tu aplicación en producción de forma instantánea, en el momento que estés listo.
-				</motion.p>
-
-				{/* 4. Vertical Gradient Connecting Line */}
-				<motion.div
-					className="w-[1.5px] h-12 bg-gradient-to-b from-[#2b8ef0] to-transparent mt-8 mb-6"
-					initial={{ scaleY: 0 }}
-					whileInView={{ scaleY: 1 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.6, delay: 0.25 }}
-				/>
-
-				{/* 5. Code Pill Card */}
-				<motion.div
-					className="px-6 py-3.5 bg-zinc-950 border border-border rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.05)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.4)] font-mono text-[13px] sm:text-[14px] select-none"
-					initial={{ opacity: 0, scale: 0.95 }}
-					whileInView={{ opacity: 1, scale: 1 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.4, delay: 0.3 }}
-				>
-					<span className="text-zinc-200 dark:text-zinc-100">codenity</span>
-					<span className="text-zinc-400">.</span>
-					<span className="text-pink-600 dark:text-pink-400 font-medium">deploy</span>
-					<span className="text-zinc-300">()</span>
-					<span className="text-zinc-450 dark:text-zinc-500">;</span>
-				</motion.div>
-
-				{/* 6. Main Action Button (CTA) */}
-				<motion.div
-					className="mt-8"
-					initial={{ opacity: 0, y: 10 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.4, delay: 0.35 }}
-				>
-					<Button
-						variant='outline'
+			<div className="flex flex-col gap-16 md:gap-20 w-full select-none relative z-10">
+				{/* Header — title left, copy right */}
+				<div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start text-left">
+					<motion.h2
+						className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-[1.05]"
+						initial={{ opacity: 0, y: 16 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.55 }}
 					>
-						Aprender más sobre Codenity Deploy
-						<span className="text-[12px] font-mono leading-none">›</span>
-					</Button>
+						Por qué los equipos construyen sobre Codenity
+					</motion.h2>
+
+					<motion.p
+						className="text-body-md md:text-body-lg text-muted-foreground leading-relaxed"
+						initial={{ opacity: 0, y: 16 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.55, delay: 0.1 }}
+					>
+						Codenity reemplaza los stacks heredados con un sistema rápido y nativo del Edge, diseñado para el desarrollo de productos moderno.
+					</motion.p>
+				</div>
+
+				{/* Architecture diagram card */}
+				<motion.div
+					className="w-full rounded-2xl p-4 md:p-8 overflow-hidden"
+					initial={{ opacity: 0, y: 24 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true }}
+					transition={{ duration: 0.6, delay: 0.15 }}
+				>
+					<img
+						src="/images/architecture.webp"
+						alt="Diagrama de arquitectura de Codenity Stack"
+						className="w-full h-auto object-contain"
+					/>
 				</motion.div>
 
+				{/* Bottom pillars */}
+				<div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-left">
+					{PILLARS.map((pillar, i) => (
+						<motion.div
+							key={pillar.title}
+							className="flex flex-col gap-2"
+							initial={{ opacity: 0, y: 16 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true }}
+							transition={{ duration: 0.45, delay: i * 0.1 }}
+						>
+							<h3 className="text-body-sm md:text-body-md font-semibold text-foreground tracking-tight">
+								{pillar.title}
+							</h3>
+							<p className="text-body-xs md:text-body-sm text-muted-foreground leading-relaxed">
+								{pillar.description}
+							</p>
+						</motion.div>
+					))}
+				</div>
 			</div>
 		</Container>
 	)

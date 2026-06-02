@@ -1,4 +1,3 @@
-import { cloudflare } from '@cloudflare/vite-plugin'
 import { reactRouter } from '@react-router/dev/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
@@ -41,10 +40,6 @@ export default defineConfig({
 			},
 		},
 		tailwindcss(),
-		cloudflare({
-			persistState: false,
-			viteEnvironment: { name: 'ssr' },
-		}),
 		tsconfigPaths(),
 		iconsSpritesheet({
 			inputDir: './other/icons',
@@ -66,6 +61,10 @@ export default defineConfig({
 				/\?t\=\d+$/,
 				/^\/favicon\.ico$/,
 				/^\/static\/.+/,
+				// El sprite de iconos y demás assets de /icons se sirven como
+				// estáticos; sin esto, el dev server intercepta la URL con query
+				// (?rev= de cache-busting) y devuelve el HTML de la app.
+				/^\/icons\/.+/,
 				/^\/node_modules\/.*/,
 				'/assets/**',
 				'/src/app/**',

@@ -11,7 +11,7 @@ const buttonVariants = cva(
 			variant: {
 				default: 'bg-primary text-primary-foreground hover:bg-primary/90',
 				destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-				outline: 'border-2 border-zinc-950 bg-primary text-zinc-950 rounded-xl shadow-[0_4px_0_var(--color-button-3d-shadow)] transition-all duration-200 ease-out hover:-translate-y-[2px] hover:shadow-[0_6px_0_var(--color-button-3d-shadow)] active:translate-y-[1px] active:shadow-[0_3px_0_var(--color-button-3d-shadow)]',
+				outline: 'border border-input bg-transparent hover:bg-accent hover:text-accent-foreground',
 				secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
 				ghost: 'hover:bg-accent hover:text-accent-foreground',
 				link: 'text-primary underline-offset-4 hover:underline',

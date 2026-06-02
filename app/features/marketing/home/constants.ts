@@ -48,13 +48,6 @@ export const METRICS = [
 	{ value: 30, suffix: 's', label: 'Time-to-Production' },
 ]
 
-export const FEATURES = [
-	{ label: 'Arranque instantáneo', icon: 'zap' as const, color: 'text-blue-500' },
-	{ label: 'Políticas de red estrictas', icon: 'shield' as const, color: 'text-blue-500' },
-	{ label: 'Secretos aislados y seguros', icon: 'shield' as const, color: 'text-blue-500' },
-	{ label: 'Sistema de archivos persistente', icon: 'layers' as const, color: 'text-blue-500' },
-]
-
 export const HERO_BRANDS = [
 	{ src: '/images/brands/reactrouter.svg', alt: 'React Router' },
 	{ src: '/images/brands/tailwindcss.svg', alt: 'Tailwind CSS' },
@@ -148,6 +141,7 @@ export const LIVE_ROUTES = [
 export const USE_CASES_DATA = [
 	{
 		title: 'SaaS B2B',
+		question: '¿Cómo lanzo mi plataforma de suscripción?',
 		description:
 			'Plataformas de suscripción, herramientas de flujo de trabajo y apps de gestión de proyectos. Autenticación, base de datos y facturación integradas.',
 		icon: 'building-2' as const,
@@ -155,6 +149,7 @@ export const USE_CASES_DATA = [
 	},
 	{
 		title: 'Apps de Consumo',
+		question: '¿Cómo escalo a millones de usuarios?',
 		description:
 			'Lanza redes sociales, sitios de comunidad y apps de bienestar con perfiles de usuario, feeds de actividad e interacciones dinámicas en tiempo real.',
 		icon: 'smartphone' as const,
@@ -162,6 +157,7 @@ export const USE_CASES_DATA = [
 	},
 	{
 		title: 'E-commerce & Marketplaces',
+		question: '¿Cómo cobro pagos sin fricción?',
 		description:
 			'Crea tiendas virtuales y marketplaces. Pasarela de pagos integrada, buscador optimizado y gestión de cuentas de cliente listos para usar.',
 		icon: 'shopping-cart' as const,
@@ -169,6 +165,7 @@ export const USE_CASES_DATA = [
 	},
 	{
 		title: 'Landing Pages & Sitios Web',
+		question: '¿Cómo consigo un sitio que cargue al instante?',
 		description:
 			'Diseña portafolios, páginas de lanzamiento y sitios corporativos con diseño excepcional, carga instantánea y optimización SEO nativa.',
 		icon: 'globe' as const,
@@ -176,6 +173,7 @@ export const USE_CASES_DATA = [
 	},
 	{
 		title: 'Herramientas Internas',
+		question: '¿Cómo doy datos en tiempo real a mi equipo?',
 		description:
 			'CRMs a medida, paneles de administración y dashboards analíticos en tiempo real. Empodera a tu equipo con los datos que necesita al instante.',
 		icon: 'chart-bar-big' as const,
@@ -183,10 +181,11 @@ export const USE_CASES_DATA = [
 	},
 	{
 		title: 'Proyectos para Clientes',
+		question: '¿Cómo entrego proyectos en tiempo récord?',
 		description:
 			'Entrega proyectos a tus clientes en tiempo récord. Agencias y profesionales independientes utilizan nuestro stack para lanzar productos listos para producción.',
 		icon: 'users' as const,
-		iconColor: 'text-zinc-500 dark:text-zinc-400',
+		iconColor: 'text-muted-foreground',
 	},
 ]
 

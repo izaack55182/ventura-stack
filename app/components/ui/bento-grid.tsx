@@ -63,8 +63,8 @@ const BentoCard = ({
 				</div>
 
 				<div className="space-y-1 w-full">
-					<h3 className="text-xl md:text-2xl font-bold text-neutral-800 dark:text-neutral-200">{name}</h3>
-					<div className="text-zinc-500 dark:text-zinc-400 text-body-2xs md:text-body-xs leading-relaxed">
+					<h3 className="text-xl md:text-2xl font-bold text-foreground">{name}</h3>
+					<div className="text-muted-foreground text-body-2xs md:text-body-xs leading-relaxed">
 						{description}
 					</div>
 				</div>
@@ -72,10 +72,10 @@ const BentoCard = ({
 				{cta && href && (
 					<a
 						href={href}
-						className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#2b8ef0] hover:text-[#2b8ef0]/80 transition-colors uppercase tracking-wider"
+						className="inline-flex items-center gap-0.5 text-xs font-bold text-[#2b8ef0] hover:text-[#2b8ef0]/80 transition-colors uppercase tracking-wider"
 					>
 						{cta}
-						<span className="text-[12px] font-mono leading-none">›</span>
+						<span className="text-xs font-mono leading-none">›</span>
 					</a>
 				)}
 			</div>
