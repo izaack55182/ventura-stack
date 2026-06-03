@@ -3,8 +3,6 @@ name: 🚀 Deploy to Cloudflare Workers
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
 
 jobs:
   deploy:
@@ -36,9 +34,8 @@ jobs:
 
       # El deploy corre en el MISMO job que el build para que wrangler encuentre
       # la config redirigida (.wrangler/deploy/config.json + build/server/wrangler.json)
-      # que genera @cloudflare/vite-plugin. Solo en push a main (no en PRs).
+      # que genera @cloudflare/vite-plugin.
       - name: 🌐 Deploy to Cloudflare Workers
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: bunx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

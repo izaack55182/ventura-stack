@@ -104,6 +104,20 @@ wrangler secret put COOKIE_SECRET
 wrangler secret put SESSION_SECRET
 ```
 
+## 📊 Observabilidad y Costos (Cloudflare)
+
+Cloudflare ofrece potentes herramientas de observabilidad, pero debes conocer cómo impactan en los costos:
+
+- **Dashboard (Workers Logs, Traces, Muestreo):** Vienen apagados por defecto. Activar el almacenamiento histórico y exportación de logs normalmente requiere el plan **Workers Paid ($5/mes)**.
+- **Tail Worker:** Puedes programar un Worker para leer tus propios logs, pero consumirá tu cuota gratuita diaria (100k requests/día).
+
+✨ **Recomendación para Desarrollo / Free Tier:**
+Deja las opciones del dashboard desactivadas. Para depurar tu aplicación en vivo, abre tu terminal y ejecuta:
+```bash
+bunx wrangler tail
+```
+Este comando intercepta y transmite los logs de producción en tiempo real directamente a tu pantalla. **Es 100% gratis e ilimitado**, ideal para cazar bugs sin pagar almacenamiento.
+
 ## 🧬 Usar como plantilla
 
 Este repo está marcado como **GitHub Template**: pulsa **Use this template** para
