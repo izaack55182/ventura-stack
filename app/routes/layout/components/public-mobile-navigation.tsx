@@ -71,9 +71,6 @@ export function MobileNavigation() {
 					<div className="p-8 mt-auto border-t border-border/10 bg-muted/20 relative z-10">
 						<div className="flex items-center justify-between">
 							<div className="flex flex-col gap-0.5">
-								<span className="font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/40">
-									Visualizer
-								</span>
 								<span className="font-bold text-sm text-foreground/80">Apariencia</span>
 							</div>
 							<ColorSchemeSwitch />

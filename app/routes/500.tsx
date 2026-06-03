@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import type { Route } from './+types/500'
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
 	return [
 		{ title: '500 - Server Error' },
 		{ name: 'description', content: 'Something went wrong on our end.' },
@@ -14,7 +14,7 @@ export default function ServerError() {
 	const error = useRouteError()
 
 	return (
-		<div className="min-h-screen w-full flex flex-col items-center justify-center bg-background text-foreground relative overflow-hidden">
+		<div className="min-h-screen w-full flex flex-col items-center justify-center text-foreground relative overflow-hidden">
 			<div className="absolute inset-0 pointer-events-none">
 				<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-orange-500/5 blur-[120px] rounded-full" />
 			</div>

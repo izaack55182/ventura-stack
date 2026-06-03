@@ -4,8 +4,8 @@ import type { Route } from '@/rr/routes/resource/+types/color-scheme'
 
 // UTILS
 import { setColorScheme } from '@/utils/color-scheme.server'
-import { useHints } from '@/utils/client-hints'
-import { useRequestInfo } from '@/utils/request-info'
+import { useHints, useOptionalHints } from '@/utils/client-hints'
+import { useRequestInfo, useOptionalRequestInfo } from '@/utils/request-info'
 import { parseWithZod } from '@conform-to/zod'
 import { z } from 'zod'
 
@@ -69,6 +69,25 @@ export function useTheme() {
 
 	if (preference === 'system') {
 		return hints.theme
+	}
+
+	return preference
+}
+
+/**
+ * Igual que `useTheme`, pero NO lanza error si el loader raíz no tiene datos
+ * (p. ej. dentro del ErrorBoundary, cuando el loader falló). Devuelve 'light'
+ * como fallback seguro. Pensada para usarse en el `Layout` de root.
+ */
+export function useOptionalTheme() {
+	const hints = useOptionalHints()
+	const requestInfo = useOptionalRequestInfo()
+	const optimisticMode = useOptimisticColorScheme()
+
+	const preference = optimisticMode ?? requestInfo?.userPrefs.colorScheme ?? 'light'
+
+	if (preference === 'system') {
+		return hints?.theme ?? 'light'
 	}
 
 	return preference

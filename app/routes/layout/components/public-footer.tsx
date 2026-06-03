@@ -4,8 +4,16 @@ import { Icon } from '@/components/ui/icon'
 
 export function Footer() {
 	return (
-		<footer className="w-full border-t border-border bg-card-interactive py-16 text-left select-none relative overflow-hidden">
-			<div className="container mx-auto px-6 max-w-[1240px]">
+		<footer className="w-full border-t border-border bg-transparent py-16 text-left select-none relative overflow-hidden">
+			{/* Background Image centered behind footer */}
+			<div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center opacity-10 dark:opacity-40">
+				<img
+					src="/images/backgrounds/background-blue-sky.webp"
+					alt=""
+					className="w-full h-full object-cover object-center"
+				/>
+			</div>
+			<div className="container mx-auto px-6 max-w-[1240px] relative z-10">
 
 				{/* Top Grid: Brand Column + 2 Links Columns */}
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-border pb-12 mb-10">

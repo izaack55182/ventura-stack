@@ -23,80 +23,80 @@
 	--font-inter-display: "InterDisplay", "InterDisplay Fallback", "Inter", "Inter Fallback", sans-serif;
 	--font-jetbrains: "Jetbrains Mono";
 	--text-mega: 5rem;
-	--text-mega-line-height: 5.25rem;
-	--text-mega-font-weight: 700;
+	--text-mega--line-height: 5.25rem;
+	--text-mega--font-weight: 700;
 
 	/** 60px size / 64px high / semibold (6xl equivalent) */
 	--text-h1: 3.75rem;
-	--text-h1-line-height: 4rem;
-	--text-h1-font-weight: 600;
+	--text-h1--line-height: 4rem;
+	--text-h1--font-weight: 600;
 
 	/** 48px size / 52px high / semibold (5xl equivalent) */
 	--text-h2: 3rem;
-	--text-h2-line-height: 3.25rem;
-	--text-h2-font-weight: 600;
+	--text-h2--line-height: 3.25rem;
+	--text-h2--font-weight: 600;
 
 	/** 36px size / 40px high / semibold (4xl equivalent) */
 	--text-h3: 2.25rem;
-	--text-h3-line-height: 2.5rem;
-	--text-h3-font-weight: 600;
+	--text-h3--line-height: 2.5rem;
+	--text-h3--font-weight: 600;
 
 	/** 30px size / 34px high / semibold (3xl equivalent) */
 	--text-h4: 1.875rem;
-	--text-h4-line-height: 2.125rem;
-	--text-h4-font-weight: 600;
+	--text-h4--line-height: 2.125rem;
+	--text-h4--font-weight: 600;
 
 	/** 24px size / 32px high / semibold (2xl equivalent) */
 	--text-h5: 1.5rem;
-	--text-h5-line-height: 2rem;
-	--text-h5-font-weight: 600;
+	--text-h5--line-height: 2rem;
+	--text-h5--font-weight: 600;
 
 	/** 20px size / 24px high / semibold (xl equivalent) */
 	--text-h6: 1.25rem;
-	--text-h6-line-height: 1.5rem;
-	--text-h6-font-weight: 600;
+	--text-h6--line-height: 1.5rem;
+	--text-h6--font-weight: 600;
 
 	/** 32px size / 36px high / normal */
 	--text-body-2xl: 2rem;
-	--text-body-2xl-line-height: 2.25rem;
+	--text-body-2xl--line-height: 2.25rem;
 
 	/** 28px size / 36px high / normal */
 	--text-body-xl: 1.75rem;
-	--text-body-xl-line-height: 2.25rem;
+	--text-body-xl--line-height: 2.25rem;
 
 	/** 24px size / 32px high / normal */
 	--text-body-lg: 1.5rem;
-	--text-body-lg-line-height: 2rem;
+	--text-body-lg--line-height: 2rem;
 
 	/** 22px size / 28px high / normal */
 	--text-body-md: 1.375rem;
-	--text-body-md-line-height: 1.75rem;
+	--text-body-md--line-height: 1.75rem;
 
 	/** 20px size / 24px high / normal */
 	--text-body-base: 1.25rem;
-	--text-body-base-line-height: 1.5rem;
+	--text-body-base--line-height: 1.5rem;
 
 	/** 18px size / 24px high / normal */
 	--text-body-sm: 1.125rem;
-	--text-body-sm-line-height: 1.5rem;
+	--text-body-sm--line-height: 1.5rem;
 
 	/** 16px size / 20px high / normal */
 	--text-body-xs: 1rem;
-	--text-body-xs-line-height: 1.25rem;
+	--text-body-xs--line-height: 1.25rem;
 
 	/** 12px size / 16px high / normal */
 	--text-body-2xs: 0.75rem;
-	--text-body-2xs-line-height: 1rem;
+	--text-body-2xs--line-height: 1rem;
 
 	/** 18px size / 24px high / semibold */
 	--text-caption: 1.125rem;
-	--text-caption-line-height: 1.5rem;
-	--text-caption-font-weight: 600;
+	--text-caption--line-height: 1.5rem;
+	--text-caption--font-weight: 600;
 
 	/** 18px size / 24px high / semibold */
 	--text-button: 0.75rem;
-	--text-button-line-height: 1rem;
-	--text-button-font-weight: 700;
+	--text-button--line-height: 1rem;
+	--text-button--font-weight: 700;
 	--radius-lg: var(--radius);
 
 	--radius-md: calc(var(--radius) - 2px);

@@ -1,9 +1,9 @@
 import { reactRouter } from '@react-router/dev/vite'
+import { cloudflare } from '@cloudflare/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { iconsSpritesheet } from 'vite-plugin-icons-spritesheet'
 import tsconfigPaths from 'vite-tsconfig-paths'
-import serverAdapter from 'hono-react-router-adapter/vite'
 import path from 'path'
 
 export default defineConfig({
@@ -25,6 +25,9 @@ export default defineConfig({
 		assetsDir: 'assets',
 	},
 	plugins: [
+		// El plugin de Cloudflare hace que dev/preview corran en el runtime de Workers
+		// (workerd) y sirve los assets como en producción. Reemplaza al adaptador de Hono.
+		cloudflare({ viteEnvironment: { name: 'ssr' } }),
 		reactRouter(),
 		{
 			name: 'css-hmr-fix',
@@ -49,28 +52,6 @@ export default defineConfig({
 			typesOutputFile: './app/components/ui/icons/types.ts',
 			formatter: 'biome',
 			iconNameTransformer: (name) => name,
-		}),
-		serverAdapter({
-			entry: 'server/index.ts',
-			exclude: [
-				// defaults de @hono/vite-dev-server
-				/.*\.css$/,
-				/.*\.ts$/,
-				/.*\.tsx$/,
-				/^\/@.+$/,
-				/\?t\=\d+$/,
-				/^\/favicon\.ico$/,
-				/^\/static\/.+/,
-				// El sprite de iconos y demás assets de /icons se sirven como
-				// estáticos; sin esto, el dev server intercepta la URL con query
-				// (?rev= de cache-busting) y devuelve el HTML de la app.
-				/^\/icons\/.+/,
-				/^\/node_modules\/.*/,
-				'/assets/**',
-				'/src/app/**',
-				/\?(?:inline|url|no-inline|raw|import(?:&(?:inline|url|no-inline|raw)?)?)$/,
-				/\?t=\d+&url$/,
-			],
 		}),
 	],
 	resolve: {
