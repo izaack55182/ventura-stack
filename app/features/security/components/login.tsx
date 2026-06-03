@@ -1,6 +1,8 @@
-import { Form, Link, type MetaFunction } from 'react-router'
+import { Form, Link, redirect, type MetaFunction } from 'react-router'
 import { getMeta } from '@/utils/misc'
 import { Button } from '@/components/ui/button'
+import { HoneypotInputs } from 'remix-utils/honeypot/react'
+import { checkHoneypot } from '@/utils/honeypot.server'
 
 export const meta: MetaFunction = ({ matches, location }: any) => {
 	return getMeta({
@@ -15,8 +17,9 @@ export const meta: MetaFunction = ({ matches, location }: any) => {
 // The 'action' function is automatically picked up by the file-system router
 export async function action({ request }: { request: Request }) {
 	const formData = await request.formData()
-	const data = Object.fromEntries(formData.entries())
-	return null
+	await checkHoneypot(formData) // lanza 400 si es spam
+	// TODO: validar credenciales reales aquí antes de redirigir
+	return redirect('/c/dashboard')
 }
 
 export default function Login() {
@@ -30,6 +33,7 @@ export default function Login() {
 			</div>
 
 			<Form method="post" className="space-y-4">
+				<HoneypotInputs />
 				<div className="space-y-2">
 					<label
 						htmlFor="email"
@@ -67,12 +71,8 @@ export default function Login() {
 						className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 					/>
 				</div>
-				<Button
-					type="submit"
-					variant="default"
-					size="lg"
-				>
-					<Link to="/c/dashboard">Sign In</Link>
+				<Button type="submit" variant="default" size="lg">
+					Sign In
 				</Button>
 			</Form>
 

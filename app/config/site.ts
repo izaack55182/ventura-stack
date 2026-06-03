@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
 	name: 'Codenity Stack',
 
 	/** Dominio de producción — usado como fallback en canonical y OG */
-	url: 'https://codenity-stack.pages.dev',
+	url: 'https://codenity-stack.claux.workers.dev',
 
 	/** Idioma principal — usado en <html lang=""> y sitemap hreflang */
 	lang: 'es',
@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
 
 	/** Descripción por defecto del sitio */
 	description:
-		'El stack open-source que combina React Router v7, Hono, Cloudflare Workers y Bun para llevar tu app al edge con 0ms de cold start.',
+		'El stack open-source que combina React Router v7, Cloudflare Workers y Bun para llevar tu app al edge con 0ms de cold start.',
 
 	/** Imagen OG por defecto (ruta relativa a /public) */
 	ogImage: '/social-preview.png',
