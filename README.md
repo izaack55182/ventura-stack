@@ -148,3 +148,5 @@ wrangler.toml        # config de Workers (assets, ratelimits, secrets)
 ```
 
 > Migración Pages → Workers documentada en [`docs/migration-pages-to-workers.md`](docs/migration-pages-to-workers.md).
+
+<!-- Nota: Archivo actualizado para probar despliegues en modo Preview -->
