@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
 import { HERO_BRANDS } from '../constants'
-import { useTheme } from '@/routes/resource/color-scheme'
 
 const WORDS = ['React Router', 'Hono', 'Cloudflare', 'TypeScript']
 
@@ -16,8 +15,6 @@ const STATUSES = [
 ]
 
 export function Hero() {
-	const theme = useTheme()
-
 	return (
 		<Container
 			as="section"
@@ -29,7 +26,7 @@ export function Hero() {
 			<div className="relative z-10 flex flex-col items-center max-w-4xl mx-auto w-full mt-10 md:mt-16">
 				{/* ── 1. Main Heading ── */}
 				<div className="mb-6">
-					<h1 className="text-5xl md:text-7xl lg:text-[70px] font-bold tracking-tighter text-foreground leading-[1.1] animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100">
+					<h1 className="text-h1 md:text-mega tracking-tighter text-foreground animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100">
 						El Stack de React para la Web
 					</h1>
 				</div>
@@ -58,7 +55,7 @@ export function Hero() {
 
 				{/* ── 6. Logo Cloud ── */}
 				<div className="mt-20 w-full animate-in fade-in duration-1000 delay-700">
-					<p className="text-[10px] font-semibold text-muted-foreground mb-8">
+					<p className="text-body-2xs font-semibold text-muted-foreground mb-8">
 						Nuestro stack
 					</p>
 					<div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-6 opacity-50 hover:opacity-100 transition-opacity duration-500">

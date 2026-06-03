@@ -38,6 +38,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # auto-generated
 .react-router/
 .wrangler/
+worker-configuration.d.ts
 
 # lockfile (using bun.lock)
 package-lock.json

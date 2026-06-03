@@ -21,7 +21,6 @@
 		],
 		"types": [
 			"vite/client",
-			"@react-router/cloudflare",
 			"@types/react",
 			"@types/react-dom"
 		],
