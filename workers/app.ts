@@ -6,7 +6,7 @@ import { getLoggedUrl, logEnd, logStart } from './logger'
 /**
  * Worker entry nativo (Cloudflare Workers + Static Assets).
  *
- * Reemplaza al adaptador de Hono sobre Pages. Los assets los sirve la plataforma
+ * Reemplaza al despliegue original en Pages. Los assets los sirve la plataforma
  * ANTES que este Worker; aquí solo llegan las rutas/SSR de React Router. Todo el
  * middleware (logger, trailing-slash, rate-limit, secure-headers, noindex) vive
  * en el `fetch()` — es cómputo puro, dentro del free tier.

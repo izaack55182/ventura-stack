@@ -46,12 +46,12 @@ export function Footer() {
 							</li>
 							<li>
 								<a
-									href="https://hono.dev"
+									href="https://workers.cloudflare.com"
 									target="_blank"
 									rel="noreferrer"
 									className="hover:text-foreground transition-colors"
 								>
-									Hono Middleware
+									Cloudflare Workers
 								</a>
 							</li>
 							<li>

@@ -16,11 +16,15 @@ import { SITE_CONFIG } from '@/config/site'
 // UTILS
 import { ClientHintCheck, getHints } from '@/utils/client-hints'
 import { getColorScheme } from '@/utils/color-scheme.server'
-import { createDomain, getMeta } from '@/utils/misc'
-
+import { combineHeaders, createDomain, getMeta } from '@/utils/misc'
+import { useNonce } from '@/utils/nonce-provider'
+import { buildOrganizationSchema, buildWebSiteSchema, JsonLd } from '@/utils/seo/json-ld'
 // COMPONENTS
 import { EpicProgress } from './components/epic-progress'
+import { EpicToaster } from './components/epic-toaster'
 import { getHoneypot } from './utils/honeypot.server.ts'
+import { getServerTimeHeader, makeTimings } from './utils/timing.server'
+import { getToast } from './utils/toast.server'
 
 const iconsHref = '/icons/sprite.svg'
 
@@ -59,6 +63,8 @@ export const links: Route.LinksFunction = () => {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
+	const timing = makeTimings('root loader')
+
 	const hints = getHints(request)
 	const colorScheme = await getColorScheme(request)
 	const origin = createDomain(request)
@@ -72,21 +78,28 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 	// Props del honeypot (campos trampa + timestamp cifrado) para los formularios.
 	const honeyProps = await getHoneypot().getInputProps()
+	const { toast, headers: toastHeaders } = await getToast(request)
 
-	return data({
-		meta: { title, description, error },
-		requestInfo: {
-			hints,
-			userPrefs: { colorScheme },
+	return data(
+		{
+			meta: { title, description, error },
+			requestInfo: {
+				hints,
+				userPrefs: { colorScheme },
+			},
+			theme,
+			toast,
+			origin,
+			honeyProps,
+			ENV: {
+				ALLOW_INDEXING:
+					(typeof process !== 'undefined' ? process.env.ALLOW_INDEXING : undefined) || 'true',
+			},
 		},
-		theme,
-		origin,
-		honeyProps,
-		ENV: {
-			ALLOW_INDEXING:
-				(typeof process !== 'undefined' ? process.env.ALLOW_INDEXING : undefined) || 'true',
-		},
-	})
+		{
+			headers: combineHeaders(toastHeaders, { 'Server-Timing': getServerTimeHeader(timing) }),
+		}
+	)
 }
 
 /**
@@ -94,19 +107,22 @@ export async function loader({ request }: Route.LoaderArgs) {
  */
 function Document({
 	children,
-	nonce,
 	colorScheme,
 	env = {},
 	allowIndexing = true,
+	origin = '',
 }: {
 	children: React.ReactNode
-	nonce?: string
 	// Opcional: si el loader raíz falló no hay preferencia; el script de abajo
 	// resuelve el tema desde el SO para que la página de error no salga en blanco.
 	colorScheme?: string
 	env?: Record<string, string | undefined>
 	allowIndexing?: boolean
+	/** Request origin (protocol + host) for structured data URLs */
+	origin?: string
 }) {
+	// Nonce CSP de esta petición (vacío en cliente; el navegador lo elimina del DOM).
+	const nonce = useNonce()
 	return (
 		<html lang={SITE_CONFIG.lang} className={colorScheme} suppressHydrationWarning={true}>
 			<head>
@@ -127,6 +143,31 @@ function Document({
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				{allowIndexing ? null : <meta name="robots" content="noindex, nofollow" />}
+
+				{/* ── SEO: theme-color (PWA + browser chrome) ── */}
+				<meta
+					name="theme-color"
+					content={SITE_CONFIG.themeColor}
+					media="(prefers-color-scheme: dark)"
+				/>
+				<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+				{/* ── SEO: hreflang (señal de idioma para Google) ── */}
+				{origin && (
+					<>
+						<link rel="alternate" hrefLang={SITE_CONFIG.lang} href={origin} />
+						<link rel="alternate" hrefLang="x-default" href={origin} />
+					</>
+				)}
+
+				{/* ── SEO: JSON-LD Structured Data (Organization + WebSite) ── */}
+				{origin && (
+					<>
+						<JsonLd data={buildOrganizationSchema(origin)} />
+						<JsonLd data={buildWebSiteSchema(origin)} />
+					</>
+				)}
+
 				<Links />
 			</head>
 			<body className="bg-background text-foreground">
@@ -163,7 +204,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 	const colorScheme = data ? theme : undefined
 
 	return (
-		<Document env={data?.ENV} colorScheme={colorScheme} allowIndexing={allowIndexing}>
+		<Document
+			env={data?.ENV}
+			colorScheme={colorScheme}
+			allowIndexing={allowIndexing}
+			origin={data?.origin}
+		>
 			{children}
 		</Document>
 	)
@@ -187,6 +233,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
 	return (
 		<HoneypotProvider {...honeyProps}>
 			<Outlet />
+			<EpicToaster toast={loaderData.toast} />
 			<EpicProgress />
 		</HoneypotProvider>
 	)

@@ -21,10 +21,10 @@ export const STACK_PILLS = [
 		glow: 'bg-orange-400',
 	},
 	{
-		label: 'Hono',
-		logo: '/images/brands/hono.svg',
-		color: 'text-orange-600',
-		glow: 'bg-orange-600',
+		label: 'Vitest',
+		logo: '/images/brands/vitest.svg',
+		color: 'text-green-500',
+		glow: 'bg-green-500',
 	},
 	{
 		label: 'Biome',
@@ -51,7 +51,7 @@ export const METRICS = [
 export const HERO_BRANDS = [
 	{ src: '/images/brands/reactrouter.svg', alt: 'React Router' },
 	{ src: '/images/brands/tailwindcss.svg', alt: 'Tailwind CSS' },
-	{ src: '/images/brands/hono.svg', alt: 'Hono' },
+	{ src: '/images/brands/vitest.svg', alt: 'Vitest' },
 	{ src: '/images/brands/cloudflare.svg', alt: 'Cloudflare' },
 	{ src: '/images/brands/biomejs.svg', alt: 'Biome' },
 	{ src: '/images/brands/typescript.svg', alt: 'TypeScript' },
@@ -125,8 +125,8 @@ export const MINI_METRICS: MiniMetric[] = [
 export const TESTIMONIAL_TWEETS = [
 	'1459941582912827398', // Radix UI / Performance
 	'1544460933753229312', // Jarred Sumner (Bun)
-	'1755918225265848658', // Hono JS v4
-	'1456407168291278851', // Hono JS v4
+	'1755918225265848658', // Cloudflare Workers
+	'1456407168291278851', // Bun Runtime
 ]
 
 export const CHART_DATA = [38, 52, 45, 61, 55, 72, 68, 80, 74, 88, 82, 95]
@@ -220,7 +220,7 @@ export const SERVICES: ServiceItem[] = [
 		description:
 			'Cimientos robustos diseñados para escalar sin límites. Despliegue global instantáneo con configuración cero.',
 		icon: 'zap',
-		iconImage: '/images/brands/hono.svg',
+		iconImage: '/images/brands/cloudflare.svg',
 		accent: 'text-orange-400',
 		border: 'border-orange-400/20',
 		glow: 'from-orange-500/5',
@@ -412,7 +412,7 @@ export const STRATEGIC_ADVANTAGES = [
 
 export const ARCH_TECH_NODES = [
 	{ label: 'React Router', angle: 0, dist: 200, r: 32, src: '/images/brands/reactrouter.svg' },
-	{ label: 'Hono', angle: 45, dist: 200, r: 32, src: '/images/brands/hono.svg' },
+	{ label: 'Vitest', angle: 45, dist: 200, r: 32, src: '/images/brands/vitest.svg' },
 	{ label: 'Cloudflare', angle: 90, dist: 200, r: 32, src: '/images/brands/cloudflare.svg' },
 	{ label: 'Bun', angle: 135, dist: 200, r: 32, src: '/images/brands/bun.svg' },
 	{ label: 'TypeScript', angle: 180, dist: 200, r: 32, src: '/images/brands/typescript.svg' },

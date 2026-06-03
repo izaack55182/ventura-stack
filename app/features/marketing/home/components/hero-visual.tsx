@@ -16,10 +16,10 @@ const TOOLS: ToolNode[] = [
 		colorGlow: 'rgba(239, 68, 68, 0.25)',
 	},
 	{
-		name: 'Hono',
-		logo: '/images/brands/hono.svg',
+		name: 'Vitest',
+		logo: '/images/brands/vitest.svg',
 		positionClass: 'top-[14.6%] right-[14.6%] translate-x-1/2 -translate-y-1/2',
-		colorGlow: 'rgba(245, 158, 11, 0.25)',
+		colorGlow: 'rgba(114, 209, 82, 0.25)',
 	},
 	{
 		name: 'Cloudflare',

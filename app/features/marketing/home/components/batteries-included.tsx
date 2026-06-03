@@ -169,49 +169,56 @@ export function BatteriesIncluded() {
 					}
 				/>
 
-				{/* 3. Hono Middleware (NARROWER: col-span-1) */}
+				{/* 3. Workers Middleware (NARROWER: col-span-1) */}
 				<BentoCard
-					name="Hono Middleware"
+					name="Workers Middleware"
 					className="md:col-span-1"
-					Icon={<img src="/images/brands/hono.svg" alt="Hono" className="w-5 h-5 object-contain" />}
+					Icon={
+						<img
+							src="/images/brands/cloudflare.svg"
+							alt="Cloudflare Workers"
+							className="w-5 h-5 object-contain"
+						/>
+					}
 					description={
 						<span className="block text-muted-foreground text-body-2xs md:text-body-xs leading-relaxed mt-2 select-none">
-							Capa de middleware ultra-rápida y adaptable para interceptar, validar y optimizar
-							peticiones en el servidor.
+							Middleware nativo en el Worker para interceptar, validar y optimizar peticiones en el
+							Edge.
 						</span>
 					}
 					background={
 						<div className="w-full max-w-[95%] bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none mb-2">
 							<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
-								<span>server.ts</span>
+								<span>workers/app.ts</span>
 								<span className="text-[10px] bg-orange-500/10 text-orange-500 px-1.5 py-0.5 rounded font-sans  font-bold text-center">
 									Middleware
 								</span>
 							</div>
 							<div>
-								<span className="text-zinc-600 dark:text-zinc-400">app.</span>
-								<span className="text-yellow-600 font-medium">use</span>
-								<span className="text-muted-foreground">{`('*', async (c, next) => {`}</span>
+								<span className="text-purple-600 dark:text-purple-400 font-medium">
+									export default
+								</span>
+								<span className="text-muted-foreground">{` {`}</span>
 							</div>
 							<div className="pl-4">
+								<span className="text-purple-600 dark:text-purple-400 font-medium">async</span>
+								<span className="text-sky-600 dark:text-sky-400"> fetch</span>
+								<span className="text-muted-foreground">(req, env) {'{'}</span>
+							</div>
+							<div className="pl-8">
 								<span className="text-sky-600 dark:text-sky-400">const</span>
 								<span className="text-foreground"> start </span>
 								<span className="text-muted-foreground">= </span>
 								<span className="text-sky-600 dark:text-sky-400">Date</span>
 								<span className="text-foreground">.now()</span>
 							</div>
-							<div className="pl-4">
-								<span className="text-purple-600 dark:text-purple-400 font-medium">await</span>
-								<span className="text-sky-600 dark:text-sky-400"> next</span>
-								<span className="text-zinc-550 dark:text-zinc-450">()</span>
-							</div>
-							<div className="pl-4">
-								<span className="text-zinc-700 dark:text-zinc-300">c.header(</span>
+							<div className="pl-8">
+								<span className="text-zinc-700 dark:text-zinc-300">response.headers.set(</span>
 								<span className="text-orange-600 dark:text-orange-400">'X-Time'</span>
-								<span className="text-muted-foreground">, ... )</span>
+								<span className="text-muted-foreground">, ...)</span>
 							</div>
 							<div>
-								<span className="text-muted-foreground">{'}'})</span>
+								<span className="text-muted-foreground">{'}'}</span>
 							</div>
 						</div>
 					}

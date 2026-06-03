@@ -32,6 +32,17 @@ export const SITE_CONFIG = {
 
 	/** Color del tema para PWA manifest y browser theme-color */
 	themeColor: '#09090b',
+
+	/** Logo del sitio — usado en Organization schema (JSON-LD) */
+	logo: '/images/logo/codenity-light.svg',
+
+	/** Links de redes sociales — usado en Organization schema */
+	sameAs: [
+		'https://github.com/izaack55182/codenity-stack',
+		// Agrega aquí tus redes sociales:
+		// 'https://twitter.com/tu-handle',
+		// 'https://linkedin.com/company/tu-empresa',
+	],
 } as const
 
 /**

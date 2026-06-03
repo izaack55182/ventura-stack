@@ -5,7 +5,7 @@ import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
 import { HERO_BRANDS } from '../constants'
 
-const WORDS = ['React Router', 'Hono', 'Cloudflare', 'TypeScript']
+const WORDS = ['React Router', 'Bun', 'Cloudflare', 'TypeScript']
 
 const STATUSES = [
 	{ label: 'Building...', icon: 'layers' },

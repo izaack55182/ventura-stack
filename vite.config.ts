@@ -26,7 +26,7 @@ export default defineConfig({
 	},
 	plugins: [
 		// El plugin de Cloudflare hace que dev/preview corran en el runtime de Workers
-		// (workerd) y sirve los assets como en producción. Reemplaza al adaptador de Hono.
+		// (workerd) y sirve los assets como en producción.
 		cloudflare({ viteEnvironment: { name: 'ssr' } }),
 		reactRouter(),
 		{

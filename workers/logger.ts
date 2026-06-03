@@ -58,7 +58,7 @@ export function logEnd(
 	url: string,
 	status: number,
 	duration: number,
-	contentType: string,
+	contentType: string
 ): void {
 	const type = contentType.split(';')[0] || 'unknown'
 
@@ -77,9 +77,9 @@ export function logEnd(
 		{ min: 500, max: 599, label: `🔥 SERVER ERR 🔥`, tone: c.red },
 	]
 
-	const config = statsMap.find(m => status >= m.min && status <= m.max) || {
+	const config = statsMap.find((m) => status >= m.min && status <= m.max) || {
 		label: `❓ UNKNOWN ${status} ❓`,
-		tone: c.magenta
+		tone: c.magenta,
 	}
 
 	// Centrado dinámico del label para que el bloque mida exactamente lo mismo que el de inicio
