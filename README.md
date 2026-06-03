@@ -36,24 +36,81 @@
 Este stack toma inspiración de grandes referentes del ecosistema:
 
 - **[Epic Stack](https://github.com/epicweb-dev/epic-stack)** - Estructura modular y robustez.
-- **[TEDI Stack](https://github.com/koikar/tedi-stack)** - Implementación eficiente con Bun y Hono.
+- **[TEDI Stack](https://github.com/koikar/tedi-stack)** - Implementación eficiente con Bun.
 
 ## 🛠️ Key Technologies
 | Technology | Description | Link |
 |------------|-------------|------|
 | ![React Router](https://img.shields.io/badge/-React%20Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white) | Framework principal para SSR y Routing modular | [reactrouter.com](https://reactrouter.com) |
 | ![Bun](https://img.shields.io/badge/-Bun-000000?style=flat-square&logo=bun&logoColor=white) | Runtime, gestor de paquetes y bundler ultra veloz | [bun.sh](https://bun.sh/) |
-| ![Hono](https://img.shields.io/badge/-Hono-E36002?style=flat-square&logo=hono&logoColor=white) | API Gateway y backend ligero de alto rendimiento | [hono.dev](https://hono.dev) |
-| ![Java](https://img.shields.io/badge/-Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) | Backend robusto para lógica de grado Enterprise | [java.com](https://java.com) |
+| ![Cloudflare Workers](https://img.shields.io/badge/-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white) | Runtime de despliegue en el edge (SSR + Static Assets) | [workers.dev](https://workers.dev) |
 | ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) | Desarrollo seguro con tipado estático de extremo a extremo | [typescriptlang.org](https://typescriptlang.org) |
 | ![Tailwind CSS](https://img.shields.io/badge/-Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) | Motor de estilos de alto rendimiento basado en variables CSS | [tailwindcss.com](https://tailwindcss.com) |
 | ![Zod](https://img.shields.io/badge/-Zod-3E67B1?style=flat-square&logo=zod&logoColor=white) | Validación de esquemas con inferencia de tipos para TS | [zod.dev](https://zod.dev) |
 | ![Cloudflare](https://img.shields.io/badge/-Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white) | Despliegue en el Edge y optimización de red global | [cloudflare.com](https://cloudflare.com) |
 
 
-- **Hybrid Backend Architecture**: Agilidad con **Hono** para servicios rápidos y potencia de **Java** para procesos de misión crítica empresariales.
+- **Workers-Native Edge**: Despliegue nativo en **Cloudflare Workers + Static Assets**. El middleware (rate-limit, secure-headers, trailing-slash, logger) vive en el `fetch()` del Worker — sin capas extra, dentro del free tier.
 - **Cloudflare Edge Ready**: Optimizado para despliegues globales con baja latencia.
-- **Dockerized Workflow**: Contenerización completa para asegurar que el entorno sea idéntico de desarrollo a producción.
 - **Feature-Based Architecture**: Organización modular por dominios de negocio (Marketing, Security, Core, CRM, Accounting, Inventory, Invoicing, Analytics, Settings, User) para escalabilidad real.
 - **SSR Dark Mode**: Sistema de modo oscuro basado en *Client Hints* para una UX sin parpadeos.
 - **Tailwind v4 & Magic UI**: Estilos modernos con variables CSS nativas y componentes visuales impactantes.
+
+---
+
+## ⚡ Quickstart
+
+```bash
+bun install
+cp .dev.vars.example .dev.vars   # rellena los valores
+bun run dev                      # http://localhost:5173
+```
+
+## 📜 Scripts
+
+| Comando | Qué hace |
+|---|---|
+| `bun run dev` | Dev server (Vite + runtime de Workers) |
+| `bun run build` | Build de producción (`build/client` + worker) |
+| `bun run typecheck` | `wrangler types` + `react-router typegen` + `tsc` |
+| `bun run deploy` | Build + `wrangler deploy` (manual) |
+| `bun run start` | Build + `vite preview` (worker en local) |
+
+## 🚀 Despliegue (CI/CD)
+
+Push a `main` → GitHub Actions corre **typecheck + build + `wrangler deploy`** a Cloudflare Workers.
+Requiere los secrets de repo `CLOUDFLARE_API_TOKEN` (permiso *Workers Scripts: Edit*) y `CLOUDFLARE_ACCOUNT_ID`.
+
+Secrets del Worker en producción:
+
+```bash
+wrangler secret put HONEYPOT_SECRET
+wrangler secret put COOKIE_SECRET
+wrangler secret put SESSION_SECRET
+```
+
+## 🧬 Usar como plantilla
+
+1. **Use this template** en GitHub (o `degit`) → repo nuevo.
+2. Cambia lo específico del proyecto:
+   - `wrangler.toml` → `name` (worker único) y los `namespace_id` de `[[ratelimits]]`.
+   - `app/config/site.ts` → marca, URL, idioma, OG.
+   - Contenido en `app/features/marketing/` y assets en `public/`.
+3. Configura los secrets (GitHub + Workers).
+4. Push a `main` → se despliega en `<name>.<tu-subdominio>.workers.dev`.
+
+## 🗂️ Estructura
+
+```
+app/
+  config/site.ts     # config única del sitio (SEO, marca)
+  features/          # features por dominio (marketing, security, …)
+  root.tsx           # shell HTML, tema, honeypot, error boundary
+workers/
+  app.ts             # entry del Worker (middleware nativo)
+  logger.ts          # epic logger con colores (dev)
+server/context.ts    # AppLoadContext (bindings de Cloudflare)
+wrangler.toml        # config de Workers (assets, ratelimits, secrets)
+```
+
+> Migración Pages → Workers documentada en [`docs/migration-pages-to-workers.md`](docs/migration-pages-to-workers.md).

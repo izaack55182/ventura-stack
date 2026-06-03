@@ -1,7 +1,7 @@
 import { generateSitemap } from '@forge42/seo-tools/sitemap'
-import { createDomain } from '@/utils/misc'
 import { SITE_PAGES } from '@/config/site'
 import type { Route } from '@/rr/features/marketing/seo/routes/+types/sitemap-pages'
+import { createDomain } from '@/utils/misc'
 
 /**
  * ─────────────────────────────────────────────────────────────

@@ -1,7 +1,7 @@
+import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { cn } from '@/utils/misc'
-import { motion } from 'motion/react'
 
 type CodeToken = [text: string, kind: 'base' | 'muted' | 'accent']
 
@@ -26,8 +26,7 @@ const TECH_CARDS: TechCard[] = [
 	{
 		name: 'Bun',
 		logo: '/images/brands/bun.svg',
-		description:
-			'El runtime todo-en-uno. Instala, ejecuta y empaqueta a velocidad nativa.',
+		description: 'El runtime todo-en-uno. Instala, ejecuta y empaqueta a velocidad nativa.',
 		cardClass: 'bg-gradient-to-br from-amber-50 to-amber-100',
 		titleClass: 'text-zinc-900',
 		descClass: 'text-zinc-600',
@@ -38,8 +37,15 @@ const TECH_CARDS: TechCard[] = [
 			mutedClass: 'text-zinc-400',
 			accentClass: 'text-amber-600',
 			lines: [
-				[['$ ', 'muted'], ['bun install', 'base']],
-				[['$ ', 'muted'], ['bun run ', 'base'], ['dev', 'accent']],
+				[
+					['$ ', 'muted'],
+					['bun install', 'base'],
+				],
+				[
+					['$ ', 'muted'],
+					['bun run ', 'base'],
+					['dev', 'accent'],
+				],
 				[['→ ready in 8ms', 'muted']],
 			],
 		},
@@ -47,8 +53,7 @@ const TECH_CARDS: TechCard[] = [
 	{
 		name: 'TypeScript',
 		logo: '/images/brands/typescript.svg',
-		description:
-			'Tipado estático de extremo a extremo. Detecta errores antes de desplegar.',
+		description: 'Tipado estático de extremo a extremo. Detecta errores antes de desplegar.',
 		cardClass: 'bg-gradient-to-br from-blue-500 to-blue-600',
 		titleClass: 'text-white',
 		descClass: 'text-blue-50/80',
@@ -59,8 +64,16 @@ const TECH_CARDS: TechCard[] = [
 			mutedClass: 'text-blue-200/60',
 			accentClass: 'text-sky-200',
 			lines: [
-				[['type ', 'accent'], ['Env', 'base'], [' = {', 'muted']],
-				[['  DB', 'base'], [': ', 'muted'], ['D1Database', 'accent']],
+				[
+					['type ', 'accent'],
+					['Env', 'base'],
+					[' = {', 'muted'],
+				],
+				[
+					['  DB', 'base'],
+					[': ', 'muted'],
+					['D1Database', 'accent'],
+				],
 				[['}', 'muted']],
 			],
 		},
@@ -68,8 +81,7 @@ const TECH_CARDS: TechCard[] = [
 	{
 		name: 'React Router',
 		logo: '/images/brands/reactrouter.svg',
-		description:
-			'Enrutamiento full-stack con SSR, loaders y acciones listos para el Edge.',
+		description: 'Enrutamiento full-stack con SSR, loaders y acciones listos para el Edge.',
 		cardClass: 'bg-gradient-to-br from-rose-500 to-red-600',
 		titleClass: 'text-white',
 		descClass: 'text-rose-50/80',
@@ -80,8 +92,16 @@ const TECH_CARDS: TechCard[] = [
 			mutedClass: 'text-rose-200/60',
 			accentClass: 'text-amber-200',
 			lines: [
-				[['export ', 'accent'], ['async', 'accent'], [' loader', 'base'], ['() {', 'muted']],
-				[['  return ', 'accent'], ['data', 'base']],
+				[
+					['export ', 'accent'],
+					['async', 'accent'],
+					[' loader', 'base'],
+					['() {', 'muted'],
+				],
+				[
+					['  return ', 'accent'],
+					['data', 'base'],
+				],
 				[['}', 'muted']],
 			],
 		},
@@ -90,12 +110,7 @@ const TECH_CARDS: TechCard[] = [
 
 export function CTA() {
 	return (
-		<Container
-			as="section"
-			id="cta"
-			variant="section"
-			className="overflow-hidden"
-		>
+		<Container as="section" id="cta" variant="section" className="overflow-hidden">
 			<div className="relative flex flex-col items-center gap-12 text-center w-full mx-auto">
 				{/* Header */}
 				<div className="grid w-full grid-cols-1 items-end gap-6 text-left md:grid-cols-2 md:gap-12">
@@ -116,7 +131,8 @@ export function CTA() {
 						viewport={{ once: true }}
 						transition={{ duration: 0.5, delay: 0.08 }}
 					>
-						Comienza a desarrollar con tu tecnología preferida y ten tu aplicación lista y desplegada en el Edge global en menos de dos minutos.
+						Comienza a desarrollar con tu tecnología preferida y ten tu aplicación lista y
+						desplegada en el Edge global en menos de dos minutos.
 					</motion.p>
 				</div>
 
@@ -188,10 +204,7 @@ export function CTA() {
 
 				{/* Main CTA Button */}
 				<div className="flex flex-col sm:flex-row gap-4 mt-2">
-					<Button
-						size="lg"
-						variant="outline"
-					>
+					<Button size="lg" variant="outline">
 						Accesible Próximamente
 					</Button>
 				</div>

@@ -1,8 +1,8 @@
-import * as React from 'react'
-import { cva } from 'class-variance-authority'
 import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu'
-import { Icon } from './icon'
+import { cva } from 'class-variance-authority'
+import type * as React from 'react'
 import { cn } from '@/utils/misc'
+import { Icon } from './icon'
 
 function NavigationMenu({
 	className,

@@ -1,4 +1,4 @@
-import { getClientEnv, initEnv, getServerEnv, type ServerEnv } from '@/utils/env.server'
+import { getClientEnv, getServerEnv, initEnv, type ServerEnv } from '@/utils/env.server'
 
 /**
  * Construye el AppLoadContext que React Router pasa a loaders y actions.

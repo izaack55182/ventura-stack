@@ -1,5 +1,5 @@
-import { getMeta } from '@/utils/misc'
 import type { MetaFunction } from 'react-router'
+import { getMeta } from '@/utils/misc'
 import { Architecture } from '../components/architecture'
 import { BatteriesIncluded } from '../components/batteries-included'
 import { CTA } from '../components/cta'
@@ -13,8 +13,7 @@ import { UseCases } from '../components/use-cases'
 export async function loader() {
 	return {
 		title: 'Codenity Stack',
-		description:
-			'El Stack Open-Source para la Web Edge',
+		description: 'El Stack Open-Source para la Web Edge',
 	}
 }
 

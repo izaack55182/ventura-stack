@@ -1,4 +1,6 @@
-import { Link, type MetaFunction } from 'react-router'
+import { Form, Link, type MetaFunction, redirect } from 'react-router'
+import { HoneypotInputs } from 'remix-utils/honeypot/react'
+import { checkHoneypot } from '@/utils/honeypot.server'
 import { getMeta } from '@/utils/misc'
 
 export const meta: MetaFunction = ({ matches, location }: any) => {
@@ -11,6 +13,13 @@ export const meta: MetaFunction = ({ matches, location }: any) => {
 	})
 }
 
+export async function action({ request }: { request: Request }) {
+	const formData = await request.formData()
+	await checkHoneypot(formData) // lanza 400 si es spam
+	// TODO: crear la cuenta real aquí antes de redirigir
+	return redirect('/c/dashboard')
+}
+
 export default function Register() {
 	return (
 		<div className="space-y-6">
@@ -19,7 +28,8 @@ export default function Register() {
 				<p className="text-sm text-muted-foreground/80">Empieza a construir tu visión hoy mismo</p>
 			</div>
 
-			<form className="space-y-4">
+			<Form method="post" className="space-y-4">
+				<HoneypotInputs />
 				<div className="space-y-2">
 					<label
 						htmlFor="email"
@@ -29,6 +39,7 @@ export default function Register() {
 					</label>
 					<input
 						id="email"
+						name="email"
 						type="email"
 						placeholder="m@example.com"
 						className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -43,6 +54,7 @@ export default function Register() {
 					</label>
 					<input
 						id="password"
+						name="password"
 						type="password"
 						className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 					/>
@@ -53,7 +65,7 @@ export default function Register() {
 				>
 					Create account
 				</button>
-			</form>
+			</Form>
 
 			<div className="text-center text-sm text-muted-foreground">
 				Already have an account?{' '}

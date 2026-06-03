@@ -2,8 +2,7 @@
  * This file contains utilities for using client hints for user preference which
  * are needed by the server, but are only known by the browser.
  */
-import { useEffect } from 'react'
-import { useRevalidator } from 'react-router'
+
 import { getHintUtils } from '@epic-web/client-hints'
 import {
 	clientHint as colorSchemeHint,
@@ -14,6 +13,8 @@ import {
 	subscribeToMotionChange,
 } from '@epic-web/client-hints/reduced-motion'
 import { clientHint as timeZoneHint } from '@epic-web/client-hints/time-zone'
+import { useEffect } from 'react'
+import { useRevalidator } from 'react-router'
 import { useOptionalRequestInfo, useRequestInfo } from './request-info'
 
 export const { getHints, getClientHintCheckScript } = getHintUtils({

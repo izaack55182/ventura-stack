@@ -26,7 +26,7 @@ export function GeneralErrorBoundary({
 	let params = {}
 	try {
 		params = useParams()
-	} catch (e) { }
+	} catch (e) {}
 	const isResponse = isRouteErrorResponse(error)
 
 	if (typeof document !== 'undefined') {
@@ -38,9 +38,9 @@ export function GeneralErrorBoundary({
 		<div className="container flex items-center justify-center p-20 text-h2 min-h-[400px]">
 			{isResponse
 				? (statusHandlers?.[error.status] ?? defaultStatusHandler)({
-					error,
-					params,
-				})
+						error,
+						params,
+					})
 				: unexpectedErrorHandler(error)}
 		</div>
 	)

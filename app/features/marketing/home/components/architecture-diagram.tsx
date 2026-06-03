@@ -1,6 +1,6 @@
+import { motion } from 'motion/react'
 import * as React from 'react'
 import { Button } from '@/components/ui/button'
-import { motion } from 'motion/react'
 
 // --- Lightweight fully-compatible Carousel API implementation ---
 
@@ -19,28 +19,31 @@ interface CarouselProps {
 
 export function Carousel({ children, setApi, className }: CarouselProps) {
 	const [current, setCurrent] = React.useState(0)
-	
+
 	// Count how many children CarouselContent has
 	const contentChild = React.Children.toArray(children).find(
-		child => React.isValidElement(child) && (child.type as any).name === 'CarouselContent'
+		(child) => React.isValidElement(child) && (child.type as any).name === 'CarouselContent'
 	) as React.ReactElement<any> | undefined
 
 	const count = contentChild ? React.Children.count(contentChild.props.children) : 3
 	const listeners = React.useRef<Record<string, (() => void)[]>>({})
 
-	const api: CarouselApi = React.useMemo(() => ({
-		selectedScrollSnap: () => current,
-		on: (event, callback) => {
-			if (!listeners.current[event]) listeners.current[event] = []
-			listeners.current[event].push(callback)
-		},
-		scrollTo: (index: number) => {
-			let target = index
-			if (target < 0) target = count - 1
-			if (target >= count) target = 0
-			setCurrent(target)
-		},
-	}), [current, count])
+	const api: CarouselApi = React.useMemo(
+		() => ({
+			selectedScrollSnap: () => current,
+			on: (event, callback) => {
+				if (!listeners.current[event]) listeners.current[event] = []
+				listeners.current[event].push(callback)
+			},
+			scrollTo: (index: number) => {
+				let target = index
+				if (target < 0) target = count - 1
+				if (target >= count) target = 0
+				setCurrent(target)
+			},
+		}),
+		[current, count]
+	)
 
 	React.useEffect(() => {
 		if (setApi) {
@@ -50,13 +53,13 @@ export function Carousel({ children, setApi, className }: CarouselProps) {
 
 	React.useEffect(() => {
 		if (listeners.current['select']) {
-			listeners.current['select'].forEach(cb => cb())
+			listeners.current['select'].forEach((cb) => cb())
 		}
 	}, [current])
 
 	return (
 		<div className={`relative ${className}`}>
-			{React.Children.map(children, child => {
+			{React.Children.map(children, (child) => {
 				if (React.isValidElement(child)) {
 					return React.cloneElement(child as React.ReactElement<any>, { current })
 				}
@@ -66,10 +69,16 @@ export function Carousel({ children, setApi, className }: CarouselProps) {
 	)
 }
 
-export function CarouselContent({ children, current }: { children: React.ReactNode; current?: number }) {
+export function CarouselContent({
+	children,
+	current,
+}: {
+	children: React.ReactNode
+	current?: number
+}) {
 	return (
 		<div className="relative overflow-hidden w-full rounded-[2.5rem]">
-			<div 
+			<div
 				className="flex transition-transform duration-500 ease-out"
 				style={{ transform: `translateX(-${(current || 0) * 100}%)` }}
 			>
@@ -80,11 +89,7 @@ export function CarouselContent({ children, current }: { children: React.ReactNo
 }
 
 export function CarouselItem({ children }: { children: React.ReactNode }) {
-	return (
-		<div className="min-w-full w-full flex-shrink-0 select-none">
-			{children}
-		</div>
-	)
+	return <div className="min-w-full w-full flex-shrink-0 select-none">{children}</div>
 }
 
 // --- Main Section Component ---
@@ -207,10 +212,11 @@ export function ArchitectureDiagram() {
 									type="button"
 									key={i}
 									onClick={() => api?.scrollTo(i)}
-									className={`size-3.5 rounded-full transition-all duration-500 flex items-center justify-center cursor-pointer ${current === i
+									className={`size-3.5 rounded-full transition-all duration-500 flex items-center justify-center cursor-pointer ${
+										current === i
 											? 'bg-zinc-800 scale-110 shadow-sm'
 											: 'bg-zinc-200 hover:bg-zinc-300'
-										}`}
+									}`}
 								/>
 							))}
 						</div>

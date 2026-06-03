@@ -1,15 +1,10 @@
-import { Container } from '@/components/ui/container'
 import { motion } from 'motion/react'
-import { BentoGrid, BentoCard } from '@/components/ui/bento-grid'
+import { BentoCard, BentoGrid } from '@/components/ui/bento-grid'
+import { Container } from '@/components/ui/container'
 
 export function BatteriesIncluded() {
 	return (
-		<Container
-			as="section"
-			id="batteries"
-			variant="section"
-			className="relative overflow-hidden"
-		>
+		<Container as="section" id="batteries" variant="section" className="relative overflow-hidden">
 			{/* Header */}
 			<div className="flex flex-col gap-3 max-w-2xl mx-auto text-center mb-16 relative z-10 select-none">
 				<motion.h2
@@ -28,7 +23,8 @@ export function BatteriesIncluded() {
 					viewport={{ once: true }}
 					transition={{ duration: 0.5, delay: 0.15 }}
 				>
-					Las herramientas esenciales que necesitas para construir, probar y desplegar tus aplicaciones están todas incluidas.
+					Las herramientas esenciales que necesitas para construir, probar y desplegar tus
+					aplicaciones están todas incluidas.
 				</motion.p>
 			</div>
 
@@ -38,10 +34,17 @@ export function BatteriesIncluded() {
 				<BentoCard
 					name="React Router v7"
 					className="md:col-span-2"
-					Icon={<img src="/images/brands/reactrouter.svg" alt="React Router" className="w-5 h-5 object-contain" />}
+					Icon={
+						<img
+							src="/images/brands/reactrouter.svg"
+							alt="React Router"
+							className="w-5 h-5 object-contain"
+						/>
+					}
 					description={
 						<span className="block text-muted-foreground text-body-2xs md:text-body-xs leading-relaxed mt-2 select-none">
-							Framework robusto con Loaders, Actions y Streaming en tiempo real. Tipado seguro de extremo a extremo nativo.
+							Framework robusto con Loaders, Actions y Streaming en tiempo real. Tipado seguro de
+							extremo a extremo nativo.
 						</span>
 					}
 					background={
@@ -50,10 +53,14 @@ export function BatteriesIncluded() {
 							<div className="bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none">
 								<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 									<span>app/routes/users.tsx</span>
-									<span className="text-[10px] bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded font-sans  font-bold">Loader</span>
+									<span className="text-[10px] bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded font-sans  font-bold">
+										Loader
+									</span>
 								</div>
 								<div>
-									<span className="text-purple-600 dark:text-purple-400 font-medium">export async function</span>
+									<span className="text-purple-600 dark:text-purple-400 font-medium">
+										export async function
+									</span>
 									<span className="text-sky-600 dark:text-sky-400"> loader</span>
 									<span className="text-muted-foreground">() {'{'}</span>
 								</div>
@@ -77,10 +84,14 @@ export function BatteriesIncluded() {
 							<div className="bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none hidden md:block">
 								<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 									<span>app/routes/users.tsx</span>
-									<span className="text-[10px] bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded font-sans font-bold">Component</span>
+									<span className="text-[10px] bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded font-sans font-bold">
+										Component
+									</span>
 								</div>
 								<div>
-									<span className="text-purple-600 dark:text-purple-400 font-medium">export default function</span>
+									<span className="text-purple-600 dark:text-purple-400 font-medium">
+										export default function
+									</span>
 									<span className="text-sky-600 dark:text-sky-400"> Users</span>
 									<span className="text-muted-foreground">() {'{'}</span>
 								</div>
@@ -111,17 +122,26 @@ export function BatteriesIncluded() {
 				<BentoCard
 					name="TypeScript E2E"
 					className="md:col-span-1"
-					Icon={<img src="/images/brands/typescript.svg" alt="TypeScript" className="w-5 h-5 object-contain" />}
+					Icon={
+						<img
+							src="/images/brands/typescript.svg"
+							alt="TypeScript"
+							className="w-5 h-5 object-contain"
+						/>
+					}
 					description={
 						<span className="block text-muted-foreground text-body-2xs md:text-body-xs leading-relaxed mt-2 select-none">
-							Seguridad total en tiempo de compilación y ejecución mediante validación estructurada con Zod.
+							Seguridad total en tiempo de compilación y ejecución mediante validación estructurada
+							con Zod.
 						</span>
 					}
 					background={
 						<div className="w-full max-w-[95%] bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none mb-2">
 							<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 								<span>models/user.ts</span>
-								<span className="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded font-sans  font-bold">Zod</span>
+								<span className="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded font-sans  font-bold">
+									Zod
+								</span>
 							</div>
 							<div>
 								<span className="text-purple-600 dark:text-purple-400 font-medium">const</span>
@@ -156,14 +176,17 @@ export function BatteriesIncluded() {
 					Icon={<img src="/images/brands/hono.svg" alt="Hono" className="w-5 h-5 object-contain" />}
 					description={
 						<span className="block text-muted-foreground text-body-2xs md:text-body-xs leading-relaxed mt-2 select-none">
-							Capa de middleware ultra-rápida y adaptable para interceptar, validar y optimizar peticiones en el servidor.
+							Capa de middleware ultra-rápida y adaptable para interceptar, validar y optimizar
+							peticiones en el servidor.
 						</span>
 					}
 					background={
 						<div className="w-full max-w-[95%] bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none mb-2">
 							<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 								<span>server.ts</span>
-								<span className="text-[10px] bg-orange-500/10 text-orange-500 px-1.5 py-0.5 rounded font-sans  font-bold text-center">Middleware</span>
+								<span className="text-[10px] bg-orange-500/10 text-orange-500 px-1.5 py-0.5 rounded font-sans  font-bold text-center">
+									Middleware
+								</span>
 							</div>
 							<div>
 								<span className="text-zinc-600 dark:text-zinc-400">app.</span>
@@ -198,10 +221,13 @@ export function BatteriesIncluded() {
 				<BentoCard
 					name="Biome Linter"
 					className="md:col-span-2"
-					Icon={<img src="/images/brands/biomejs.svg" alt="Biome" className="w-5 h-5 object-contain" />}
+					Icon={
+						<img src="/images/brands/biomejs.svg" alt="Biome" className="w-5 h-5 object-contain" />
+					}
 					description={
 						<span className="block text-muted-foreground text-body-2xs md:text-body-xs leading-relaxed mt-2 select-none">
-							Formateador y linter ultra-rápido en Rust que unifica herramientas para un feedback instantáneo.
+							Formateador y linter ultra-rápido en Rust que unifica herramientas para un feedback
+							instantáneo.
 						</span>
 					}
 					background={
@@ -210,7 +236,9 @@ export function BatteriesIncluded() {
 							<div className="bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none">
 								<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 									<span>Terminal</span>
-									<span className="text-[10px] bg-sky-500/10 text-sky-500 px-1.5 py-0.5 rounded font-sans  font-bold">Command</span>
+									<span className="text-[10px] bg-sky-500/10 text-sky-500 px-1.5 py-0.5 rounded font-sans  font-bold">
+										Command
+									</span>
 								</div>
 								<div>
 									<span className="text-muted-foreground font-semibold">$ </span>
@@ -218,10 +246,16 @@ export function BatteriesIncluded() {
 									<span className="text-muted-foreground"> check --fix</span>
 								</div>
 								<div className="mt-2 text-muted-foreground leading-snug">
-									<span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">✓</span> Checked 42 files in 140ms
+									<span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">
+										✓
+									</span>{' '}
+									Checked 42 files in 140ms
 								</div>
 								<div className="text-muted-foreground mt-1">
-									<span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">✓</span> Formatted 2 files
+									<span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">
+										✓
+									</span>{' '}
+									Formatted 2 files
 								</div>
 							</div>
 
@@ -229,7 +263,9 @@ export function BatteriesIncluded() {
 							<div className="bg-card-interactive border border-border rounded-lg p-4 flex flex-col justify-between shadow-sm select-none hidden md:flex">
 								<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 									<span>Linter Analysis</span>
-									<span className="text-[10px] bg-emerald-500/10 text-emerald-500 px-1.5 py-0.5 rounded font-sans  font-bold font-mono">Passed</span>
+									<span className="text-[10px] bg-emerald-500/10 text-emerald-500 px-1.5 py-0.5 rounded font-sans  font-bold font-mono">
+										Passed
+									</span>
 								</div>
 								{/* Rounded skeleton bars representing parsed file rows */}
 								<div className="flex flex-col gap-2.5 my-1">

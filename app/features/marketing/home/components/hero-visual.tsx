@@ -74,7 +74,7 @@ export function HeroVisual() {
 			<div className="absolute w-40 h-40 bg-primary/10 blur-[80px] rounded-full pointer-events-none z-0" />
 
 			{/* Central Stack Logo */}
-			<motion.div 
+			<motion.div
 				className="relative z-10 p-5 md:p-6 rounded-full bg-card border border-border flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 shadow-md"
 				animate={{ y: [0, -5, 0] }}
 				transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
@@ -100,15 +100,13 @@ export function HeroVisual() {
 					}}
 				>
 					{/* Colored Ambient Glow on Hover */}
-					<div 
+					<div
 						className="absolute inset-0 rounded-full blur-[14px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
 						style={{ backgroundColor: tool.colorGlow }}
 					/>
 
 					{/* Badge Container */}
-					<div
-						className="p-[1.5px] rounded-full bg-card border border-border shadow-md transition-all duration-300 hover:scale-115 hover:-translate-y-1 cursor-default relative z-10"
-					>
+					<div className="p-[1.5px] rounded-full bg-card border border-border shadow-md transition-all duration-300 hover:scale-115 hover:-translate-y-1 cursor-default relative z-10">
 						{/* Glossy Inner Button Face */}
 						<div
 							className="p-2.5 sm:p-3 rounded-full flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-card shadow-[inset_0_1.5px_2.5px_rgba(255,255,255,0.05),inset_0_-1.5px_2.5px_rgba(0,0,0,0.02)]"

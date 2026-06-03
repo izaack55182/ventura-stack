@@ -1,24 +1,22 @@
+import { useEffect } from 'react'
 import {
+	data,
+	isRouteErrorResponse,
 	Links,
 	Meta,
 	type MetaFunction,
 	Outlet,
 	Scripts,
 	ScrollRestoration,
-	data,
-	isRouteErrorResponse,
 	useRouteError,
 	useRouteLoaderData,
 } from 'react-router'
 import { HoneypotProvider } from 'remix-utils/honeypot/react'
-
-import { useEffect } from 'react'
-
+import { SITE_CONFIG } from '@/config/site'
 // UTILS
 import { ClientHintCheck, getHints } from '@/utils/client-hints'
 import { getColorScheme } from '@/utils/color-scheme.server'
 import { createDomain, getMeta } from '@/utils/misc'
-import { SITE_CONFIG } from '@/config/site'
 
 // COMPONENTS
 import { EpicProgress } from './components/epic-progress'
@@ -26,17 +24,16 @@ import { getHoneypot } from './utils/honeypot.server.ts'
 
 const iconsHref = '/icons/sprite.svg'
 
-// ROUTES
-import { useOptionalTheme } from './routes/resource/color-scheme'
-import NotFound from './routes/404'
-import ServerError from './routes/500'
-
-// CORE
-import type { Route } from './+types/root'
-import fontStyleSheetUrl from './styles/font.css?url'
-import tailwindStyleSheetUrl from './styles/tailwind.css?url'
 import appleTouchIconAssetUrl from '/favicons/apple-touch-icon.png'
 import faviconAssetUrl from '/favicons/favicon.png'
+// CORE
+import type { Route } from './+types/root'
+import NotFound from './routes/404'
+import ServerError from './routes/500'
+// ROUTES
+import { useOptionalTheme } from './routes/resource/color-scheme'
+import fontStyleSheetUrl from './styles/font.css?url'
+import tailwindStyleSheetUrl from './styles/tailwind.css?url'
 
 export const meta: MetaFunction<typeof loader> = ({ data, matches }) => {
 	return getMeta({
@@ -182,7 +179,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
 	useEffect(() => {
 		try {
 			localStorage.setItem('theme', theme)
-		} catch { }
+		} catch {}
 	}, [theme])
 
 	// HoneypotProvider expone los honeyProps a cualquier <HoneypotInputs /> que

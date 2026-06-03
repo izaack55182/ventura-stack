@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router'
-import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar'
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import AppSidebar from './components/sidebar'
 
 export default function LayoutApp() {

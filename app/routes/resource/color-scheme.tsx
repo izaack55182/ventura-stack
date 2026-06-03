@@ -1,13 +1,13 @@
 // CORE
-import { data, href, useFetchers } from 'react-router'
-import type { Route } from '@/rr/routes/resource/+types/color-scheme'
 
+import { parseWithZod } from '@conform-to/zod'
+import { data, href, useFetchers } from 'react-router'
+import { z } from 'zod'
+import type { Route } from '@/rr/routes/resource/+types/color-scheme'
+import { useHints, useOptionalHints } from '@/utils/client-hints'
 // UTILS
 import { setColorScheme } from '@/utils/color-scheme.server'
-import { useHints, useOptionalHints } from '@/utils/client-hints'
-import { useRequestInfo, useOptionalRequestInfo } from '@/utils/request-info'
-import { parseWithZod } from '@conform-to/zod'
-import { z } from 'zod'
+import { useOptionalRequestInfo, useRequestInfo } from '@/utils/request-info'
 
 export const ColorSchemeSchema = z
 	.enum(['dark', 'light', 'system']) // Possible color schemes

@@ -1,5 +1,5 @@
-import { Container } from '@/components/ui/container'
 import { motion } from 'motion/react'
+import { Container } from '@/components/ui/container'
 
 export function OrbitSection() {
 	const BRANDS = [
@@ -14,14 +14,8 @@ export function OrbitSection() {
 	]
 
 	return (
-		<Container
-			as="section"
-			id="tech-orbit"
-			variant="section"
-			className="relative overflow-hidden"
-		>
+		<Container as="section" id="tech-orbit" variant="section" className="relative overflow-hidden">
 			<div className="flex flex-col items-center text-center max-w-4xl mx-auto py-8 select-none relative z-10">
-
 				{/* 1. Large Title */}
 				<motion.h2
 					className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground"
@@ -41,7 +35,8 @@ export function OrbitSection() {
 					viewport={{ once: true }}
 					transition={{ duration: 0.5, delay: 0.15 }}
 				>
-					Ya sea que despliegues en microservicios serverless, plataformas Edge ultra-rápidas o bases de datos distribuidas a nivel global, Codenity optimiza tu velocidad.
+					Ya sea que despliegues en microservicios serverless, plataformas Edge ultra-rápidas o
+					bases de datos distribuidas a nivel global, Codenity optimiza tu velocidad.
 				</motion.p>
 
 				{/* 3. Sub-header separator */}
@@ -77,7 +72,6 @@ export function OrbitSection() {
 						</div>
 					))}
 				</motion.div>
-
 			</div>
 		</Container>
 	)

@@ -1,7 +1,7 @@
+import { AnimatePresence, motion } from 'motion/react'
+import { useState } from 'react'
 import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
-import { motion, AnimatePresence } from 'motion/react'
-import { useState } from 'react'
 import { cn } from '@/utils/misc'
 
 // --- Benchmark Types & Data ---
@@ -175,12 +175,7 @@ export function DeveloperExperience() {
 	const currentBenchmark = BENCHMARK_DATA[activeTab]
 
 	return (
-		<Container
-			as="section"
-			id="developer-experience"
-			variant="section"
-			className="relative"
-		>
+		<Container as="section" id="developer-experience" variant="section" className="relative">
 			{/* Bottom Grid Layout - Left Copy, Right Interactive Benchmark */}
 			<div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center w-full mt-16 text-left relative z-10">
 				{/* Left Column: Feature points (5 cols) */}
@@ -192,7 +187,8 @@ export function DeveloperExperience() {
 					</div>
 
 					<p className="text-body-sm md:text-body-md text-muted-foreground leading-relaxed">
-						Codenity Stack corre de forma nativa sobre **Bun**. Al evitar el overhead histórico de Node.js.
+						Codenity Stack corre de forma nativa sobre **Bun**. Al evitar el overhead histórico de
+						Node.js.
 					</p>
 
 					{/* Bullet Features */}
@@ -220,7 +216,9 @@ export function DeveloperExperience() {
 									<Icon name="circle-check" size="xs" />
 								</span>
 								<div>
-									<h4 className="text-body-xs font-semibold text-foreground leading-snug">{feat.title}</h4>
+									<h4 className="text-body-xs font-semibold text-foreground leading-snug">
+										{feat.title}
+									</h4>
 								</div>
 							</motion.li>
 						))}
@@ -310,26 +308,36 @@ export function DeveloperExperience() {
 										.sort((a, b) => b.value - a.value)
 										.map((comp, index) => {
 											// Softer color coding for top 3
-											const colorClass = index === 0
-												? 'bg-sky-500/80' // Soft Blue
-												: index === 1
-													? 'bg-violet-500/80' // Soft Violet
-													: 'bg-emerald-500/80' // Soft Emerald
+											const colorClass =
+												index === 0
+													? 'bg-sky-500/80' // Soft Blue
+													: index === 1
+														? 'bg-violet-500/80' // Soft Violet
+														: 'bg-emerald-500/80' // Soft Emerald
 
 											return (
 												<div key={comp.name} className="flex flex-col gap-2.5">
 													{/* Legend Row */}
 													<div className="flex items-center justify-between text-sm">
 														<div className="flex items-center gap-3 md:gap-4">
-															<span className="text-muted-foreground font-mono text-xs w-3 text-right">{index + 1}</span>
-															<div className={cn("w-2.5 h-2.5 rounded-full", colorClass)} />
+															<span className="text-muted-foreground font-mono text-xs w-3 text-right">
+																{index + 1}
+															</span>
+															<div className={cn('w-2.5 h-2.5 rounded-full', colorClass)} />
 															<div className="flex items-center gap-2">
-																<span className="font-semibold text-foreground text-sm md:text-base">{comp.name}</span>
-																<span className="text-[10px] text-muted-foreground font-mono hidden md:inline-block">{comp.version}</span>
+																<span className="font-semibold text-foreground text-sm md:text-base">
+																	{comp.name}
+																</span>
+																<span className="text-[10px] text-muted-foreground font-mono hidden md:inline-block">
+																	{comp.version}
+																</span>
 															</div>
 														</div>
 														<span className="font-mono text-sm md:text-base text-muted-foreground">
-															{comp.formattedValue} <span className="text-[10px] opacity-50 ml-1">{currentBenchmark.unit}</span>
+															{comp.formattedValue}{' '}
+															<span className="text-[10px] opacity-50 ml-1">
+																{currentBenchmark.unit}
+															</span>
 														</span>
 													</div>
 
@@ -339,18 +347,16 @@ export function DeveloperExperience() {
 														<motion.div
 															initial={{ width: 0 }}
 															animate={{ width: `${comp.pct}%` }}
-															transition={{ duration: 1, type: "spring", bounce: 0 }}
-															className={cn(
-																"absolute inset-y-0 left-0 rounded-full",
-																colorClass
-															)}
+															transition={{ duration: 1, type: 'spring', bounce: 0 }}
+															className={cn('absolute inset-y-0 left-0 rounded-full', colorClass)}
 															style={{
-																boxShadow: `0 0 8px 0 ${index === 0
-																	? 'rgba(59,130,246,0.35)'
-																	: index === 1
-																		? 'rgba(139,92,246,0.35)'
-																		: 'rgba(16,185,129,0.35)'
-																	}`,
+																boxShadow: `0 0 8px 0 ${
+																	index === 0
+																		? 'rgba(59,130,246,0.35)'
+																		: index === 1
+																			? 'rgba(139,92,246,0.35)'
+																			: 'rgba(16,185,129,0.35)'
+																}`,
 															}}
 														>
 															{/* Top sheen highlight */}

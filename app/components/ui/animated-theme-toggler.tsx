@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { cn } from '@/utils/misc'
 
-
 interface AnimatedThemeSwitcherProps {
 	colorScheme: 'light' | 'dark' | 'system'
 	resolvedTheme: 'light' | 'dark'

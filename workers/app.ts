@@ -1,6 +1,7 @@
 import { createRequestHandler } from 'react-router'
 import { initEnv } from '@/utils/env.server'
 import { getLoadContext } from '../server/context'
+import { getLoggedUrl, logEnd, logStart } from './logger'
 
 /**
  * Worker entry nativo (Cloudflare Workers + Static Assets).
@@ -12,7 +13,7 @@ import { getLoadContext } from '../server/context'
  */
 const requestHandler = createRequestHandler(
 	() => import('virtual:react-router/server-build'),
-	import.meta.env.MODE,
+	import.meta.env.MODE
 )
 
 // Rutas sensibles → rate limit estricto en mutaciones (y en /verify por el token en query)
@@ -34,19 +35,31 @@ export default {
 		const url = new URL(request.url)
 		const { pathname, search } = url
 		const method = request.method
+		const loggedUrl = getLoggedUrl(url)
 		const start = Date.now()
+
+		logStart(method, loggedUrl)
+		// Cierra el log con el status/duración finales sea cual sea la respuesta.
+		const finish = (res: Response) => {
+			logEnd(
+				method,
+				loggedUrl,
+				res.status,
+				Date.now() - start,
+				res.headers.get('Content-Type') || 'unknown'
+			)
+			return res
+		}
 
 		// 2. Trailing slash → redirect 302
 		if (pathname.length > 1 && pathname.endsWith('/')) {
 			const safePath = pathname.slice(0, -1).replace(/\/+/g, '/')
-			return Response.redirect(`${url.origin}${safePath}${search}`, 302)
+			return finish(Response.redirect(`${url.origin}${safePath}${search}`, 302))
 		}
 
 		// 3. Rate limiting (binding nativo: sin almacenamiento, sin cuota que se agote)
 		const ip =
-			request.headers.get('cf-connecting-ip') ??
-			request.headers.get('x-forwarded-for') ??
-			'unknown'
+			request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for') ?? 'unknown'
 		const isStrict =
 			(method !== 'GET' && method !== 'HEAD' && STRICT_PATHS.some((p) => pathname.includes(p))) ||
 			pathname.includes('/verify')
@@ -54,7 +67,7 @@ export default {
 		if (limiter) {
 			const { success } = await limiter.limit({ key: ip })
 			if (!success) {
-				return new Response('Too Many Requests', { status: 429 })
+				return finish(new Response('Too Many Requests', { status: 429 }))
 			}
 		}
 
@@ -69,9 +82,6 @@ export default {
 			}
 		}
 
-		// 6. Log
-		console.log(`${method} ${pathname}${search} → ${response.status} (${Date.now() - start}ms)`)
-
-		return response
+		return finish(response)
 	},
 } satisfies ExportedHandler<Env>

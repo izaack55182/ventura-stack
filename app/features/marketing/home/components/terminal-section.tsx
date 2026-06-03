@@ -1,5 +1,5 @@
-import { Container } from '@/components/ui/container'
 import { motion } from 'motion/react'
+import { Container } from '@/components/ui/container'
 
 const PILLARS = [
 	{
@@ -21,11 +21,7 @@ const PILLARS = [
 
 export function TerminalSection() {
 	return (
-		<Container
-			as="section"
-			id="terminal"
-			variant="section"
-		>
+		<Container as="section" id="terminal" variant="section">
 			<div className="flex flex-col gap-16 md:gap-20 w-full select-none relative z-10">
 				{/* Header — title left, copy right */}
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start text-left">
@@ -46,7 +42,8 @@ export function TerminalSection() {
 						viewport={{ once: true }}
 						transition={{ duration: 0.55, delay: 0.1 }}
 					>
-						Codenity reemplaza los stacks heredados con un sistema rápido y nativo del Edge, diseñado para el desarrollo de productos moderno.
+						Codenity reemplaza los stacks heredados con un sistema rápido y nativo del Edge,
+						diseñado para el desarrollo de productos moderno.
 					</motion.p>
 				</div>
 

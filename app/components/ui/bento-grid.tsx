@@ -3,7 +3,12 @@ import { cn } from '@/utils/misc'
 
 const BentoGrid = ({ children, className }: { children: ReactNode; className?: string }) => {
 	return (
-		<div className={cn('grid w-full auto-rows-[25rem] md:auto-rows-[23rem] grid-cols-3 gap-6', className)}>
+		<div
+			className={cn(
+				'grid w-full auto-rows-[25rem] md:auto-rows-[23rem] grid-cols-3 gap-6',
+				className
+			)}
+		>
 			{children}
 		</div>
 	)

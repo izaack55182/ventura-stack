@@ -23,10 +23,7 @@ export function MobileNavigation() {
 		<div className="md:hidden">
 			<Sheet open={open} onOpenChange={setOpen}>
 				<SheetTrigger asChild>
-					<Button
-						variant="ghost"
-						size="icon"
-					>
+					<Button variant="ghost" size="icon">
 						<Icon name="menu" className="size-6 text-foreground" />
 						<span className="sr-only">Abrir menú</span>
 					</Button>
