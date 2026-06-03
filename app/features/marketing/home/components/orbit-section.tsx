@@ -6,7 +6,7 @@ export function OrbitSection() {
 		{ name: 'Bun', src: '/images/brands/bun.svg' },
 		{ name: 'React Router', src: '/images/brands/reactrouter.svg' },
 		{ name: 'TypeScript', src: '/images/brands/typescript.svg' },
-		{ name: 'Hono', src: '/images/brands/hono.svg' },
+		{ name: 'Vitest', src: '/images/brands/vitest.svg' },
 		{ name: 'Cloudflare Workers', src: '/images/brands/cloudflare.svg' },
 		{ name: 'Biome', src: '/images/brands/biomejs.svg' },
 		{ name: 'Zod', src: '/images/brands/zod.svg' },

@@ -114,7 +114,7 @@ export function ArchitectureDiagram() {
 	]
 	const col2 = [
 		{ name: 'TypeScript', src: '/images/brands/typescript.svg' },
-		{ name: 'Hono', src: '/images/brands/hono.svg' },
+		{ name: 'Vitest', src: '/images/brands/vitest.svg' },
 		{ name: 'Zod', src: '/images/brands/zod.svg' },
 	]
 	const col4 = [

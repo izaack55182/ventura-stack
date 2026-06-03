@@ -66,7 +66,7 @@ const BENCHMARK_DATA: Record<BenchmarkTab, BenchmarkDetails> = {
 		id: 'express',
 		label: 'Express',
 		title: 'Servidor HTTP ultra-rápido',
-		subtitle: 'Peticiones procesadas por segundo (Hono en Bun vs Express en Node/Deno)',
+		subtitle: 'Peticiones procesadas por segundo (Bun HTTP server vs Express en Node/Deno)',
 		unit: 'req/s',
 		competitors: [
 			{

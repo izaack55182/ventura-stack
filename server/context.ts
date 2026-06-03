@@ -4,7 +4,7 @@ import { getClientEnv, getServerEnv, initEnv, type ServerEnv } from '@/utils/env
  * Construye el AppLoadContext que React Router pasa a loaders y actions.
  *
  * En el enfoque nativo de Workers los bindings llegan directos en `env`
- * (no hace falta el puente de Hono). Aquí validamos el env con Zod y exponemos
+ * (bindings llegan directos en `env`). Aquí validamos el env con Zod y exponemos
  * tanto el env tipado como los bindings crudos de Cloudflare.
  */
 export function getLoadContext(cloudflareEnv: Env) {

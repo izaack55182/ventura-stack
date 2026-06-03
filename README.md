@@ -62,9 +62,13 @@ Este stack toma inspiración de grandes referentes del ecosistema:
 
 ```bash
 bun install
-cp .dev.vars.example .dev.vars   # rellena los valores
+bun run setup                    # genera secrets, crea .dev.vars e instala git hooks
 bun run dev                      # http://localhost:5173
 ```
+
+> El script `setup` es idempotente y, si lo ejecutas sin `--yes`, te pregunta el
+> nombre y la URL del proyecto para personalizar `package.json`, `wrangler.toml` y
+> `app/config/site.ts`. `bun install` ya instala los git hooks vía `prepare`.
 
 ## 📜 Scripts
 
@@ -73,8 +77,19 @@ bun run dev                      # http://localhost:5173
 | `bun run dev` | Dev server (Vite + runtime de Workers) |
 | `bun run build` | Build de producción (`build/client` + worker) |
 | `bun run typecheck` | `wrangler types` + `react-router typegen` + `tsc` |
+| `bun run test` | Tests unitarios y de componente (Vitest, jsdom) |
+| `bun run test:watch` | Vitest en modo watch |
+| `bun run test:e2e` | E2E con navegador real (Playwright) contra el build |
+| `bun run setup` | Personaliza el template (secrets, nombre, URL) |
 | `bun run deploy` | Build + `wrangler deploy` (manual) |
 | `bun run start` | Build + `vite preview` (worker en local) |
+
+## 🧪 Testing & Calidad
+
+- **Vitest** (`tests/unit`, `*.test.ts(x)`) — unidad y componente en jsdom.
+- **Playwright** (`tests/e2e`) — smoke + verificación de la cabecera CSP/nonce.
+- **Lefthook** — `pre-commit` corre Biome (lint+format con auto-fix) sobre los
+  archivos staged; `pre-push` corre el typecheck completo.
 
 ## 🚀 Despliegue (CI/CD)
 
@@ -91,13 +106,18 @@ wrangler secret put SESSION_SECRET
 
 ## 🧬 Usar como plantilla
 
-1. **Use this template** en GitHub (o `degit`) → repo nuevo.
-2. Cambia lo específico del proyecto:
-   - `wrangler.toml` → `name` (worker único) y los `namespace_id` de `[[ratelimits]]`.
-   - `app/config/site.ts` → marca, URL, idioma, OG.
+Este repo está marcado como **GitHub Template**: pulsa **Use this template** para
+crear un repo nuevo (o usa `degit izaack55182/codenity-stack`).
+
+1. **Use this template** en GitHub → repo nuevo, luego clónalo.
+2. `bun install && bun run setup` → instala deps, genera secrets, crea `.dev.vars`
+   y te pregunta nombre/URL para reemplazarlos en `package.json`, `wrangler.toml` y
+   `app/config/site.ts`.
+3. Revisa lo que el script no toca:
+   - `wrangler.toml` → los `namespace_id` de `[[ratelimits]]`.
    - Contenido en `app/features/marketing/` y assets en `public/`.
-3. Configura los secrets (GitHub + Workers).
-4. Push a `main` → se despliega en `<name>.<tu-subdominio>.workers.dev`.
+4. Configura los secrets (GitHub + Workers).
+5. Push a `main` → se despliega en `<name>.<tu-subdominio>.workers.dev`.
 
 ## 🗂️ Estructura
 
