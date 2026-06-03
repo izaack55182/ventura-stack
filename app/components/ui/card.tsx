@@ -1,5 +1,5 @@
-import type * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
+import type * as React from 'react'
 
 import { cn } from '@/utils/misc'
 
@@ -9,7 +9,8 @@ const cardVariants = cva(
 		variants: {
 			variant: {
 				default: 'bg-card gap-6 py-6 border-border',
-				premium: 'bg-card border-border relative overflow-hidden shadow-xl shadow-foreground/5 dark:shadow-none',
+				premium:
+					'bg-card border-border relative overflow-hidden shadow-xl shadow-foreground/5 dark:shadow-none',
 				interactive: 'bg-card-interactive overflow-hidden relative flex flex-col',
 			},
 		},
@@ -19,16 +20,10 @@ const cardVariants = cva(
 	}
 )
 
-interface CardProps extends React.ComponentProps<'div'>, VariantProps<typeof cardVariants> { }
+interface CardProps extends React.ComponentProps<'div'>, VariantProps<typeof cardVariants> {}
 
 function Card({ className, variant, ...props }: CardProps) {
-	return (
-		<div
-			data-slot="card"
-			className={cn(cardVariants({ variant }), className)}
-			{...props}
-		/>
-	)
+	return <div data-slot="card" className={cn(cardVariants({ variant }), className)} {...props} />
 }
 
 function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {

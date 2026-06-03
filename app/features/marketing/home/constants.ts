@@ -189,7 +189,6 @@ export const USE_CASES_DATA = [
 	},
 ]
 
-
 export const ECOMMERCE_PRODUCTS = [
 	{ name: 'Wireless Headphones', price: '$129', badge: 'Edge cached', ms: '8ms' },
 	{ name: 'Mechanical Keyboard', price: '$249', badge: 'KV hit', ms: '3ms' },
@@ -197,7 +196,6 @@ export const ECOMMERCE_PRODUCTS = [
 ]
 
 export const DASHBOARD_BARS = [40, 65, 50, 80, 55, 90, 70, 85, 60, 95, 75, 100]
-
 
 export type ServiceItem = {
 	number: string
@@ -395,17 +393,20 @@ export const STRATEGIC_ADVANTAGES = [
 	{
 		id: 'conversion',
 		title: 'Conversión de Negocio',
-		description: 'Diseñado meticulosamente para eliminar fricción, acelerar la navegación y guiar a tus usuarios de forma fluida hacia la acción.',
+		description:
+			'Diseñado meticulosamente para eliminar fricción, acelerar la navegación y guiar a tus usuarios de forma fluida hacia la acción.',
 	},
 	{
 		id: 'scalability',
 		title: 'Escalabilidad Elástica',
-		description: 'Arquitectura nativa en el Edge que escala de forma automática de cero a millones de peticiones sin aprovisionar servidores.',
+		description:
+			'Arquitectura nativa en el Edge que escala de forma automática de cero a millones de peticiones sin aprovisionar servidores.',
 	},
 	{
 		id: 'authority',
 		title: 'Autoridad Digital',
-		description: 'Experiencia web impecable y ultra-rápida que consolida la confianza de tus clientes y posiciona tu marca en la cima.',
+		description:
+			'Experiencia web impecable y ultra-rápida que consolida la confianza de tus clientes y posiciona tu marca en la cima.',
 	},
 ]
 

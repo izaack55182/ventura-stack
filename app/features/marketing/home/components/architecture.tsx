@@ -1,8 +1,8 @@
+import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
 import { EdgeActivity } from './edge-activity'
-import { motion } from 'motion/react'
 
 export function Architecture() {
 	return (
@@ -28,7 +28,8 @@ export function Architecture() {
 						<span className="font-semibold text-foreground">
 							Integraciones automáticas con GitHub y builds optimizados por Bun.
 						</span>{' '}
-						Dominios de vista previa para cada Pull Request, configuración de variables de entorno y mucho más.
+						Dominios de vista previa para cada Pull Request, configuración de variables de entorno y
+						mucho más.
 					</p>
 
 					<a
@@ -37,9 +38,7 @@ export function Architecture() {
 					>
 						<Icon name="git-branch" size="sm" className="text-blue-500" />
 						Preview por cada Pull Request
-						<span className="transition-transform duration-300 group-hover:translate-x-0.5">
-							›
-						</span>
+						<span className="transition-transform duration-300 group-hover:translate-x-0.5">›</span>
 					</a>
 				</div>
 

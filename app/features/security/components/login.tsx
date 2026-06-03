@@ -1,8 +1,8 @@
-import { Form, Link, redirect, type MetaFunction } from 'react-router'
-import { getMeta } from '@/utils/misc'
-import { Button } from '@/components/ui/button'
+import { Form, Link, type MetaFunction, redirect } from 'react-router'
 import { HoneypotInputs } from 'remix-utils/honeypot/react'
+import { Button } from '@/components/ui/button'
 import { checkHoneypot } from '@/utils/honeypot.server'
+import { getMeta } from '@/utils/misc'
 
 export const meta: MetaFunction = ({ matches, location }: any) => {
 	return getMeta({

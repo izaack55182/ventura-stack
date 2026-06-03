@@ -1,8 +1,8 @@
 // CORE
-import { useRouteLoaderData } from 'react-router'
 
 // UTILS
 import { invariant } from '@epic-web/invariant'
+import { useRouteLoaderData } from 'react-router'
 
 // TYPES
 import type { Route } from '@/rr/+types/root'

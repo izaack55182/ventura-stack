@@ -1,6 +1,6 @@
 # Codenity Stack — Documentación Técnica
 
-> React Router v7 · Cloudflare Pages · Bun · Tailwind CSS v4 · shadcn/ui
+> React Router v7 · Cloudflare Workers · Bun · Tailwind CSS v4 · shadcn/ui
 
 ---
 
@@ -9,12 +9,14 @@
 | Capa           | Tecnología                                    |
 | -------------- | --------------------------------------------- |
 | **Runtime**    | Bun (local + CI)                              |
-| **Framework**  | React Router v7 (SSR)                         |
-| **Hosting**    | Cloudflare Pages + Workers                    |
+| **Framework**  | React Router v7 (SSR, framework mode)         |
+| **Hosting**    | Cloudflare Workers + Static Assets (nativo)   |
 | **Build**      | Vite 7 + `@cloudflare/vite-plugin`            |
 | **Estilos**    | Tailwind CSS v4 + shadcn/ui + MagicUI         |
 | **Lenguaje**   | TypeScript 5.9                                |
 | **Validación** | Zod                                           |
+| **Seguridad**  | Honeypot · rate-limit nativo · secure-headers |
+| **Calidad**    | Biome (lint + formato)                        |
 | **Animaciones**| Framer Motion + View Transition API           |
 
 ---
@@ -66,21 +68,21 @@ codenity-stack/
 │       ├── tailwind.css            #   Tokens, temas, View Transition CSS
 │       └── font.css                #   Tipografía
 │
-├── functions/                      # Cloudflare Pages Functions
-│   └── [[path]].ts                 #   Catch-all handler (SSR con React Router)
+├── workers/                        # ★ Entry del Cloudflare Worker (nativo)
+│   ├── app.ts                      #   fetch() + middleware (rate-limit, headers, logger)
+│   └── logger.ts                   #   Epic logger con colores (solo dev)
 │
-├── public/                         # Archivos estáticos
+├── public/                         # Archivos estáticos (los sirve la plataforma)
 │   ├── favicons/
 │   ├── icons/
 │   └── images/
 │
-├── server/                         # Lógica server-side adicional (middlewares)
-│   ├── middleware/
-│   └── index.ts
+├── server/                         # Puente de contexto server-side
+│   └── context.ts                  #   getLoadContext (env validado + bindings CF)
 │
-├── vite.config.ts                  # Configuración de Vite + React Router + Cloudflare
+├── vite.config.ts                  # Vite + React Router + @cloudflare/vite-plugin
 ├── tsconfig.json                   # TypeScript config (paths "@/")
-├── wrangler.jsonc                  # Cloudflare Worker config
+├── wrangler.toml                   # Config del Worker (assets, ratelimits, secrets)
 ├── components.json                 # Configuración shadcn/ui
 └── package.json
 ```
@@ -192,129 +194,141 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
 
 ---
 
-## Cloudflare Pages
+## Cloudflare Workers
 
 ### Arquitectura de Despliegue
 
 ```
-[Browser] → Cloudflare CDN (static) → Cloudflare Worker (SSR)
-                  │                          │
-            build/client/            functions/[[path]].ts
-            (HTML, CSS, JS)          (Server-side rendering)
+[Browser] → Static Assets (gratis, edge) → Cloudflare Worker (SSR)
+                  │                              │
+            build/client/                  workers/app.ts
+            (HTML, CSS, JS)         (middleware + React Router SSR)
 ```
+
+> Los assets se sirven **antes** que el Worker (gratis e ilimitado). Si no hay
+> asset en la ruta, cae al Worker. Esto elimina el bug de entrega de assets que
+> tenía el adaptador de Hono sobre Pages.
 
 ### Configuración de Vite
 
 ```typescript
-// vite.config.ts — EL ORDEN DE PLUGINS ES CRÍTICO
+// vite.config.ts
 export default defineConfig({
     plugins: [
+        cloudflare({ viteEnvironment: { name: 'ssr' } }),
+        reactRouter(),
         tailwindcss(),
-        reactRouter(),    // ← DEBE ir ANTES de cloudflare()
-        cloudflare(),     // ← DESPUÉS de reactRouter()
         tsconfigPaths(),
+        // iconsSpritesheet(...)
     ],
 });
 ```
 
-> **⚠️ Importante:** Si `cloudflare()` va antes de `reactRouter()`, el dev server produce errores 404.
+> El `@cloudflare/vite-plugin` hace que `dev`/`preview` corran en **workerd**
+> (runtime real de Workers), sirviendo los assets como en producción.
 
 ### Comandos
 
 | Comando              | Uso                                        |
 | -------------------- | ------------------------------------------ |
-| `bun run dev`        | Servidor de desarrollo local               |
-| `bun run build`      | Build de producción                        |
-| `bun run preview`    | Build + preview con Wrangler               |
-| `bun run deploy`     | Build + deploy manual a Cloudflare Pages   |
+| `bun run dev`        | Dev server (SSR en workerd, HMR)           |
+| `bun run build`      | Build de producción (`build/client` + worker) |
+| `bun run preview`    | Build + `vite preview` (worker en local)   |
+| `bun run deploy`     | Build + `wrangler deploy` (manual)         |
+| `bun run typecheck`  | `wrangler types` + `react-router typegen` + `tsc` |
+| `bun run lint`       | Biome check (lint + formato)               |
+| `bun run format`     | Biome check --write (auto-fix)             |
 
 ### CI/CD con GitHub Actions
 
-El deploy se gestiona mediante GitHub Actions (`.github/workflows/deploy.yml`):
+El deploy se gestiona en **un solo job** (`.github/workflows/deploy.yml`). Build y
+deploy van JUNTOS porque `wrangler deploy` necesita la config redirigida que
+genera el build (`.wrangler/deploy/config.json` → `build/server/wrangler.json`),
+que no viaja entre jobs.
 
 ```
-git push main → GitHub Actions:
-  ┌─────────────────────────┐      ┌──────────────────────────┐
-  │ ✅ CI (siempre)          │      │ 🚀 CD (solo en main)     │
-  │  • Checkout              │ ───→ │  • Download artifact     │
-  │  • Setup Bun             │      │  • wrangler pages deploy │
-  │  • bun install           │      └──────────────────────────┘
-  │  • Typecheck             │
-  │  • Build                 │
-  │  • Upload artifact       │
-  └─────────────────────────┘
+git push main → GitHub Actions (un job):
+  ┌────────────────────────────────────────────────┐
+  │  • Checkout · Setup Bun · bun install           │
+  │  • Typecheck                                    │
+  │  • Build                                        │
+  │  • wrangler deploy     ← solo si push a main    │
+  └────────────────────────────────────────────────┘
 ```
 
-- **Pull Requests** → Solo ejecuta CI (typecheck + build), sin deploy
-- **Push a main** → CI + deploy automático a Cloudflare Pages
-- Los resultados se ven en la pestaña **Actions** de GitHub
+- **Pull Requests** → typecheck + build (sin deploy)
+- **Push a main** → typecheck + build + `wrangler deploy` a Cloudflare Workers
 
-**Secrets requeridos** (configurar en GitHub → Settings → Secrets → Actions):
-- `CLOUDFLARE_API_TOKEN` — Token con permisos Cloudflare Pages: Edit
+**Secrets requeridos** (GitHub → Settings → Secrets → Actions):
+- `CLOUDFLARE_API_TOKEN` — Token con permiso **Workers Scripts: Edit**
 - `CLOUDFLARE_ACCOUNT_ID` — Account ID de Cloudflare
 
-### Server Entry Point
+> El Worker se **crea solo** en el primer `wrangler deploy` (no hace falta
+> conectar el repo en el dashboard; el GitHub Action es el CI/CD).
+
+### Worker Entry Point
 
 ```typescript
-// functions/[[path]].ts — Catch-all para SSR
-import { createPagesFunctionHandler } from "@react-router/cloudflare";
+// workers/app.ts — entry nativo del Worker
+import { createRequestHandler } from 'react-router'
+import { getLoadContext } from '../server/context'
 
-export const onRequest = createPagesFunctionHandler({
-    getLoadContext: (ctx) => ({ cloudflare: ctx }),
-});
+const handler = createRequestHandler(
+    () => import('virtual:react-router/server-build'),
+    import.meta.env.MODE,
+)
+
+export default {
+    async fetch(request, env, ctx) {
+        // middleware nativo: trailing-slash, rate-limit, secure-headers, logger…
+        return handler(request, getLoadContext(env))
+    },
+} satisfies ExportedHandler<Env>
 ```
+
+Los **bindings de Cloudflare** (`env`) llegan directos a `getLoadContext` y de ahí
+a `context.cloudflare.env` en loaders/actions — sin el puente de Hono.
 
 ---
 
 ## Sistema de Temas (Dark/Light)
 
-### Flujo Completo
+### Flujo
 
 ```
-┌─────────────┐    Cookie     ┌──────────────┐   Client Hints   ┌──────────────┐
-│ theme.server │ ←────────── │  root.tsx     │ ←────────────── │  Navegador   │
-│   .ts        │   "theme-pref" │  loader()    │   prefers-color  │              │
-└──────────────┘              └──────┬───────┘   -scheme          └──────────────┘
-                                     │
-                              theme: "light" | "dark"
-                                     │
-                              ┌──────▼───────┐
-                              │ <html        │  ← Clase "dark" o vacío
-                              │  class={theme}│
-                              └──────┬───────┘
-                                     │
-                              ┌──────▼───────┐
-                              │ public-header │  ← useRouteLoaderData("root")
-                              │  .tsx         │
-                              └──────┬───────┘
-                                     │
-                              ┌──────▼───────┐
-                              │ ColorScheme   │  ← Optimistic UI con fetcher
-                              │ Switch        │
-                              └──────┬───────┘
-                                     │ onClick
-                              ┌──────▼───────┐
-                              │ AnimatedTheme │  ← View Transition API
-                              │ Toggler       │     clip-path circular
-                              └──────┬───────┘
-                                     │ fetcher.submit({ theme })
-                              ┌──────▼───────┐
-                              │ root.tsx      │  ← Valida con Zod
-                              │  action()     │     Set-Cookie
-                              └──────────────┘
+Cookie `kb-color-scheme` (httpOnly, firmada) ──┐
+prefers-color-scheme (client hint)           ──┤
+                                               ▼
+                       root.tsx loader → resuelve  theme: "light" | "dark"
+                                               ▼
+                  root.tsx Layout → <Document>     ← <html class={theme}>
+                                               ▼
+        ColorSchemeSwitch / AnimatedToggler  ─ fetcher.submit({ colorScheme }) ─►
+                                               ▼
+              /r/color-scheme  action()  ← valida con Zod + Set-Cookie
 ```
+
+**Resiliencia (sin parpadeo, incluso si el loader raíz cae):**
+
+1. `App` espeja el tema resuelto en `localStorage.theme` en cada render.
+2. Un **script inline anti-FOUC** en el `<head>` aplica el tema **antes del primer
+   paint**: lee `localStorage.theme` y, si no hay, cae al `prefers-color-scheme` del SO.
+3. En el **ErrorBoundary** (loader raíz sin datos) la cookie es `httpOnly` y no se
+   puede leer desde el cliente → ese script es el que restaura la preferencia, por eso
+   la página de error también respeta el tema.
 
 ### Componentes del Sistema
 
-| Archivo                          | Responsabilidad                                    |
-| -------------------------------- | -------------------------------------------------- |
-| `lib/theme.server.ts`            | Cookie `theme-pref` (leer/escribir, 1 año)         |
-| `lib/client-hints.tsx`           | Detecta `prefers-color-scheme` del navegador        |
-| `root.tsx` loader                | Resuelve tema: cookie > client hints > "light"      |
-| `root.tsx` action                | Valida con Zod y escribe cookie                     |
-| `root.tsx` Layout                | Aplica `class="dark"` al `<html>`                   |
-| `components/color-scheme-switch` | Optimistic UI + fetcher.submit                      |
-| `components/ui/animated-theme-toggler` | Animación View Transition con clip-path circular |
+| Archivo | Responsabilidad |
+| --- | --- |
+| `app/utils/color-scheme.server.ts` | Cookie `kb-color-scheme` (httpOnly + firmada): `getColorScheme`/`setColorScheme` |
+| `app/utils/client-hints.tsx` | Detecta `prefers-color-scheme` (+ time-zone, reduced-motion) |
+| `app/root.tsx` loader | Resuelve tema: cookie → client hint → "light" |
+| `app/root.tsx` Layout/Document | `<html class={theme}>` + script anti-FOUC en `<head>` |
+| `app/root.tsx` App | Espeja `localStorage.theme` (fuente del fallback en error) |
+| `app/routes/resource/color-scheme.tsx` | `action` en `/r/color-scheme` (Zod + Set-Cookie); hooks `useTheme`/`useOptionalTheme` |
+| `app/components/color-scheme-switch.tsx` | UI + `fetcher.submit` (optimistic) |
+| `app/components/ui/animated-theme-toggler.tsx` | Animación View Transition (clip-path circular) |
 
 ### Paleta de Colores (OKLCH)
 

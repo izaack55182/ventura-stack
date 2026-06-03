@@ -1,5 +1,5 @@
-import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
 import { Link } from 'react-router'
+import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
 import { Icon } from '@/components/ui/icon'
 
 export function Footer() {
@@ -14,10 +14,8 @@ export function Footer() {
 				/>
 			</div>
 			<div className="container mx-auto px-6 max-w-[1240px] relative z-10">
-
 				{/* Top Grid: Brand Column + 2 Links Columns */}
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-border pb-12 mb-10">
-
 					{/* Col 1: Brand details & Theme Selector */}
 					<div className="flex flex-col gap-4">
 						<div className="flex items-center gap-2 text-foreground font-bold text-lg">
@@ -34,31 +32,85 @@ export function Footer() {
 
 					{/* Col 2: Open-source components */}
 					<div className="flex flex-col gap-3">
-						<h4 className="text-sm font-bold text-foreground">
-							Open-source
-						</h4>
+						<h4 className="text-sm font-bold text-foreground">Open-source</h4>
 						<ul className="space-y-2 text-xs font-semibold text-muted-foreground">
-							<li><a href="https://reactrouter.com" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">React Router v7</a></li>
-							<li><a href="https://hono.dev" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">Hono Middleware</a></li>
-							<li><a href="https://bun.sh" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">Bun Runtime</a></li>
-							<li><a href="https://biomejs.dev" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">Biome Linter</a></li>
+							<li>
+								<a
+									href="https://reactrouter.com"
+									target="_blank"
+									rel="noreferrer"
+									className="hover:text-foreground transition-colors"
+								>
+									React Router v7
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://hono.dev"
+									target="_blank"
+									rel="noreferrer"
+									className="hover:text-foreground transition-colors"
+								>
+									Hono Middleware
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://bun.sh"
+									target="_blank"
+									rel="noreferrer"
+									className="hover:text-foreground transition-colors"
+								>
+									Bun Runtime
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://biomejs.dev"
+									target="_blank"
+									rel="noreferrer"
+									className="hover:text-foreground transition-colors"
+								>
+									Biome Linter
+								</a>
+							</li>
 						</ul>
 					</div>
 
 					{/* Col 3: Stack Sections */}
 					<div className="flex flex-col gap-3">
-						<h4 className="text-sm font-bold text-foreground">
-							Stack
-						</h4>
+						<h4 className="text-sm font-bold text-foreground">Stack</h4>
 						<ul className="space-y-2 text-xs font-semibold text-muted-foreground">
-							<li><Link to="/#features" className="hover:text-foreground transition-colors">Características</Link></li>
-							<li><Link to="/#use-cases" className="hover:text-foreground transition-colors">Casos de Uso</Link></li>
-							<li><Link to="/#developer-experience" className="hover:text-foreground transition-colors">Experiencia DX</Link></li>
-							<li><Link to="/#batteries" className="hover:text-foreground transition-colors">Baterías</Link></li>
-							<li><Link to="/#architecture" className="hover:text-foreground transition-colors">Arquitectura</Link></li>
+							<li>
+								<Link to="/#features" className="hover:text-foreground transition-colors">
+									Características
+								</Link>
+							</li>
+							<li>
+								<Link to="/#use-cases" className="hover:text-foreground transition-colors">
+									Casos de Uso
+								</Link>
+							</li>
+							<li>
+								<Link
+									to="/#developer-experience"
+									className="hover:text-foreground transition-colors"
+								>
+									Experiencia DX
+								</Link>
+							</li>
+							<li>
+								<Link to="/#batteries" className="hover:text-foreground transition-colors">
+									Baterías
+								</Link>
+							</li>
+							<li>
+								<Link to="/#architecture" className="hover:text-foreground transition-colors">
+									Arquitectura
+								</Link>
+							</li>
 						</ul>
 					</div>
-
 				</div>
 
 				{/* Bottom Bar: Clean centered Copyright */}
@@ -67,7 +119,6 @@ export function Footer() {
 						Copyright © 2026 Codenity. Todos los derechos reservados.
 					</span>
 				</div>
-
 			</div>
 		</footer>
 	)

@@ -3,9 +3,8 @@
 import type { MotionProps } from 'motion/react'
 import { motion, useInView } from 'motion/react'
 import { Children, createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
-
-import { Card } from './card'
 import { cn } from '@/utils/misc'
+import { Card } from './card'
 
 interface SequenceContextValue {
 	completeItem: (index: number) => void
@@ -244,4 +243,3 @@ export const Terminal = ({
 
 	return <SequenceContext.Provider value={contextValue}>{content}</SequenceContext.Provider>
 }
-

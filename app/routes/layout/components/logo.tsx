@@ -3,9 +3,9 @@
 // UTILS
 import { cva } from 'class-variance-authority'
 import { Link } from 'react-router'
-import { cn } from '@/utils/misc'
 // COMPONENTS
-import { useTheme, type ColorScheme } from '@/routes/resource/color-scheme'
+import { type ColorScheme, useTheme } from '@/routes/resource/color-scheme'
+import { cn } from '@/utils/misc'
 
 type LogoProps = {
 	redirect?: string
@@ -25,7 +25,6 @@ export const logoVariants = cva('', {
 		},
 	},
 })
-
 
 export default function Logo({ redirect, className, variant, alt, theme }: LogoProps) {
 	const preferredColorScheme = useTheme()

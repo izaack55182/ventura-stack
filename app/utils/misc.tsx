@@ -1,7 +1,7 @@
-import { SITE_CONFIG } from '@/config/site'
 // UTILS
 import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import { SITE_CONFIG } from '@/config/site'
 
 export function getErrorMessage(error: unknown) {
 	if (typeof error === 'string') return error
@@ -112,7 +112,14 @@ export function getMeta({
 	pathname?: string
 }) {
 	// ── Read all defaults from the central site config ─────────
-	const { name: siteName, twitterHandle, description: defaultDescription, ogImage, locale, url: siteUrl } = SITE_CONFIG
+	const {
+		name: siteName,
+		twitterHandle,
+		description: defaultDescription,
+		ogImage,
+		locale,
+		url: siteUrl,
+	} = SITE_CONFIG
 
 	// Auto-extract origin from root route data if not provided directly
 	const rootData = matches?.find((m) => m.id === 'root')?.data
@@ -164,4 +171,3 @@ export function getMeta({
 
 	return meta
 }
-

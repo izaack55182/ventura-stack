@@ -8,7 +8,7 @@ export function StrategicAdvantages() {
 				className="absolute inset-0 pointer-events-none opacity-[0.4] dark:opacity-[0.1]"
 				style={{
 					backgroundImage: `radial-gradient(#94a3b8 1px, transparent 1px)`,
-					backgroundSize: '32px 32px'
+					backgroundSize: '32px 32px',
 				}}
 			/>
 
@@ -23,8 +23,8 @@ export function StrategicAdvantages() {
 						<span className="text-[#2b8ef0]">tu negocio</span>
 					</h2>
 					<p className="text-slate-500 dark:text-slate-400 text-xl lg:text-2xl max-w-2xl font-light leading-relaxed text-balance">
-						Estrategias de ingeniería y diseño de alto rendimiento para maximizar tu conversión
-						y consolidar tu autoridad digital.
+						Estrategias de ingeniería y diseño de alto rendimiento para maximizar tu conversión y
+						consolidar tu autoridad digital.
 					</p>
 				</div>
 

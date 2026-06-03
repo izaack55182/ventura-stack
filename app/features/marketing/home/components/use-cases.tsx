@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import {
 	Carousel,
 	CarouselContent,
@@ -8,17 +9,11 @@ import {
 import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
 import { cn } from '@/utils/misc'
-import { motion } from 'motion/react'
 import { USE_CASES_DATA } from '../constants'
 
 export function UseCases() {
 	return (
-		<Container
-			as="section"
-			id="use-cases"
-			variant="section"
-			className="overflow-hidden"
-		>
+		<Container as="section" id="use-cases" variant="section" className="overflow-hidden">
 			<div className="flex flex-col gap-12 md:gap-16">
 				{/* Header */}
 				<div className="flex flex-col gap-4 max-w-2xl">
@@ -37,16 +32,10 @@ export function UseCases() {
 				</div>
 
 				{/* Carousel */}
-				<Carousel
-					opts={{ align: 'start', loop: false }}
-					className="w-full"
-				>
+				<Carousel opts={{ align: 'start', loop: false }} className="w-full">
 					<CarouselContent className="-ml-4">
 						{USE_CASES_DATA.map((uc, i) => (
-							<CarouselItem
-								key={uc.title}
-								className="pl-4 basis-[85%] sm:basis-1/2 lg:basis-1/3"
-							>
+							<CarouselItem key={uc.title} className="pl-4 basis-[85%] sm:basis-1/2 lg:basis-1/3">
 								<motion.div
 									initial={{ opacity: 0, y: 20 }}
 									whileInView={{ opacity: 1, y: 0 }}
@@ -57,14 +46,8 @@ export function UseCases() {
 									<div className="group relative flex h-[300px] flex-col justify-between overflow-hidden rounded-[24px] border border-border/60 bg-card-interactive p-6 transition-colors duration-300 hover:border-border md:p-8">
 										{/* Top label */}
 										<div className="flex items-center gap-2.5 text-muted-foreground">
-											<Icon
-												name={uc.icon}
-												size="sm"
-												className={cn(uc.iconColor)}
-											/>
-											<span className="text-body-sm font-medium">
-												{uc.title}
-											</span>
+											<Icon name={uc.icon} size="sm" className={cn(uc.iconColor)} />
+											<span className="text-body-sm font-medium">{uc.title}</span>
 										</div>
 
 										{/* Bottom row: quote + plus button */}

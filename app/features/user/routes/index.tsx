@@ -107,16 +107,10 @@ export default function Users() {
 										</td>
 										<td className="px-6 py-4 align-middle text-right">
 											<div className="flex items-center justify-end gap-2">
-												<Button
-													variant="ghost"
-													size="icon"
-												>
+												<Button variant="ghost" size="icon">
 													<Icon name="layout-dashboard" className="size-4" />
 												</Button>
-												<Button
-													variant="ghost"
-													size="icon"
-												>
+												<Button variant="ghost" size="icon">
 													<Icon name="x" className="size-4" />
 												</Button>
 											</div>

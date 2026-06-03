@@ -1,6 +1,6 @@
 import { generateRobotsTxt } from '@forge42/seo-tools/robots'
-import { createDomain } from '@/utils/misc'
 import type { Route } from '@/rr/features/marketing/seo/routes/+types/robots'
+import { createDomain } from '@/utils/misc'
 
 /** Rutas privadas — Google no debe indexarlas */
 const PRIVATE_PATHS = ['/c/', '/login', '/register', '/404', '/500']

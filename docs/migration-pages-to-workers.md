@@ -1,9 +1,21 @@
-# Plan de migración: Cloudflare Pages → Workers (nativo, sin Hono)
+# Migración: Cloudflare Pages → Workers (nativo, sin Hono)
 
-> Estado: **PROPUESTA — no ejecutado.** Documento para revisar antes de tocar nada.
-> Objetivo: servir la landing (HTML/CSS/JS con SSR) en **Workers + Static Assets**,
-> conservando el comportamiento del middleware actual, **dentro del free tier ($0)**,
-> y eliminando el bug de entrega de assets del adaptador de Hono.
+> Estado: **✅ EJECUTADO** (jun 2026). Desplegado y verificado en vivo:
+> `https://codenity-stack.claux.workers.dev`. Este documento queda como registro
+> del proceso y referencia para futuros proyectos derivados.
+>
+> Objetivo cumplido: la landing (SSR) corre en **Workers + Static Assets**,
+> con el middleware portado 1:1, **dentro del free tier ($0)**, y sin el bug de
+> entrega de assets del adaptador de Hono.
+
+## Resultado (verificado)
+
+- Hono eliminado; entry nativo en `workers/app.ts` (logger, trailing-slash,
+  rate-limit nativo, secure-headers, noindex).
+- Assets servidos por la plataforma (bug de entrega resuelto).
+- CI/CD: push a `main` → GitHub Actions → `wrangler deploy`.
+- Subdominio de cuenta personalizado: `*.claux.workers.dev`.
+- Deps de Hono y de `@react-router/{node,serve,cloudflare}` retiradas.
 
 ---
 

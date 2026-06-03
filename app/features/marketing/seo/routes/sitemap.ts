@@ -1,7 +1,7 @@
 import { generateSitemapIndex } from '@forge42/seo-tools/sitemap'
-import { createDomain } from '@/utils/misc'
 import { SITE_CONFIG } from '@/config/site'
 import type { Route } from '@/rr/features/marketing/seo/routes/+types/sitemap'
+import { createDomain } from '@/utils/misc'
 
 export const loader = async ({ request }: Route.LoaderArgs) => {
 	const domain = createDomain(request)

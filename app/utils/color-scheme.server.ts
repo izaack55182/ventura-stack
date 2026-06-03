@@ -1,6 +1,6 @@
 import { createCookie } from 'react-router'
-import { getServerEnv } from './env.server'
 import { ColorSchemeSchema } from '@/routes/resource/color-scheme'
+import { getServerEnv } from './env.server'
 
 const env = getServerEnv()
 
