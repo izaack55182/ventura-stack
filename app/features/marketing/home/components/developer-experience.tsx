@@ -227,41 +227,33 @@ export function DeveloperExperience() {
 
 				{/* Right Column: Interactive Benchmark (7 cols) */}
 				<div className="lg:col-span-7 w-full flex flex-col gap-5">
-					{/* Tab Pill Selectors */}
-					<div className="flex p-1.5 border border-border/40 rounded-xl w-full max-w-lg mx-auto md:mx-0 overflow-x-auto no-scrollbar">
+					{/* Minimalist Tab Selectors */}
+					<div className="flex p-1 bg-zinc-900/50 rounded-lg w-full max-w-lg mx-auto md:mx-0 overflow-x-auto no-scrollbar ring-1 ring-white/5">
 						{(Object.keys(BENCHMARK_DATA) as BenchmarkTab[]).map((tabKey) => {
 							const isSelected = activeTab === tabKey
 							const label = BENCHMARK_DATA[tabKey].label
 
 							return (
 								<button
+									type="button"
 									key={tabKey}
 									onClick={() => setActiveTab(tabKey)}
 									onMouseEnter={() => setHoveredTab(tabKey)}
 									onMouseLeave={() => setHoveredTab(null)}
 									className={cn(
-										'relative px-4 py-2 text-body-2xs font-mono rounded-lg transition-all duration-300 flex-1 whitespace-nowrap text-center outline-none select-none cursor-pointer',
-										isSelected ? 'text-pink-400 font-semibold' : 'text-muted-foreground'
+										'relative px-4 py-2 text-xs md:text-sm font-medium rounded-md transition-all duration-300 flex-1 whitespace-nowrap text-center outline-none select-none cursor-pointer z-10',
+										isSelected ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
 									)}
 								>
-									{/* Glow/Pill Background on Select */}
+									{/* Active Pill Background */}
 									{isSelected && (
 										<motion.div
-											layoutId="activeTabGlow"
-											className="absolute inset-0 bg-white/5 border border-white/10 rounded-lg"
-											transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+											layoutId="activeTabPill"
+											className="absolute inset-0 bg-zinc-800 rounded-md shadow-sm ring-1 ring-white/10"
+											transition={{ type: 'spring', stiffness: 400, damping: 30 }}
 										/>
 									)}
 									<span className="relative z-10">{label}</span>
-
-									{/* Active Underline Pill */}
-									{isSelected && (
-										<motion.div
-											layoutId="activeTabUnderline"
-											className="absolute bottom-0 left-4 right-4 h-[2px] bg-pink-500"
-											transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-										/>
-									)}
 								</button>
 							)
 						})}
@@ -292,76 +284,53 @@ export function DeveloperExperience() {
 							</AnimatePresence>
 						</div>
 
-						{/* Horizontal Progress Bars & Legend */}
-						<div className="flex flex-col gap-6 mt-8 mb-6 z-10">
+						{/* Minimalist Leaderboard List */}
+						<div className="flex flex-col gap-5 mt-8 mb-6 z-10 w-full max-w-sm mx-auto md:mx-0">
 							<AnimatePresence mode="popLayout">
 								<motion.div
 									key={activeTab}
-									initial={{ opacity: 0, x: -10 }}
-									animate={{ opacity: 1, x: 0 }}
-									exit={{ opacity: 0, x: 10 }}
+									initial={{ opacity: 0, y: -10 }}
+									animate={{ opacity: 1, y: 0 }}
+									exit={{ opacity: 0, y: 10 }}
 									transition={{ duration: 0.3 }}
-									className="flex flex-col gap-6"
+									className="flex flex-col gap-4"
 								>
 									{currentBenchmark.competitors
 										.slice()
 										.sort((a, b) => b.value - a.value)
 										.map((comp, index) => {
-											// Softer color coding for top 3
+											// Colors from the image: Blue, Teal, Green
 											const colorClass =
 												index === 0
-													? 'bg-sky-500/80' // Soft Blue
+													? 'bg-[#3b82f6]' // Blue
 													: index === 1
-														? 'bg-violet-500/80' // Soft Violet
-														: 'bg-emerald-500/80' // Soft Emerald
+														? 'bg-[#14b8a6]' // Teal
+														: 'bg-[#22c55e]' // Green
 
 											return (
-												<div key={comp.name} className="flex flex-col gap-2.5">
-													{/* Legend Row */}
-													<div className="flex items-center justify-between text-sm">
-														<div className="flex items-center gap-3 md:gap-4">
-															<span className="text-muted-foreground font-mono text-xs w-3 text-right">
-																{index + 1}
-															</span>
-															<div className={cn('w-2.5 h-2.5 rounded-full', colorClass)} />
-															<div className="flex items-center gap-2">
-																<span className="font-semibold text-foreground text-sm md:text-base">
-																	{comp.name}
-																</span>
-																<span className="text-[10px] text-muted-foreground font-mono hidden md:inline-block">
-																	{comp.version}
-																</span>
-															</div>
-														</div>
-														<span className="font-mono text-sm md:text-base text-muted-foreground">
-															{comp.formattedValue}{' '}
-															<span className="text-[10px] opacity-50 ml-1">
-																{currentBenchmark.unit}
-															</span>
+												<div key={comp.name} className="flex items-center justify-between group">
+													<div className="flex items-center gap-4">
+														<span className="text-muted-foreground/60 font-mono text-sm w-4 text-right">
+															{index + 1}
 														</span>
+														<div className={cn('w-2.5 h-2.5 rounded-full', colorClass)} />
+														<div className="flex items-center gap-2">
+															<span className="font-medium text-foreground text-sm md:text-base tracking-wide">
+																{comp.name}
+															</span>
+															{/* Version visible on hover or always if preferred, let's keep it subtle */}
+															<span className="text-[10px] text-muted-foreground/40 font-mono hidden md:inline-block opacity-0 group-hover:opacity-100 transition-opacity">
+																{comp.version}
+															</span>
+														</div>
 													</div>
-
-													{/* Horizontal Bar — canary style */}
-													<div className="relative w-full h-2.5 md:h-3 rounded-full bg-zinc-800/80 ring-1 ring-inset ring-white/5 overflow-hidden">
-														{/* Filled portion with subtle glow */}
-														<motion.div
-															initial={{ width: 0 }}
-															animate={{ width: `${comp.pct}%` }}
-															transition={{ duration: 1, type: 'spring', bounce: 0 }}
-															className={cn('absolute inset-y-0 left-0 rounded-full', colorClass)}
-															style={{
-																boxShadow: `0 0 8px 0 ${
-																	index === 0
-																		? 'rgba(59,130,246,0.35)'
-																		: index === 1
-																			? 'rgba(139,92,246,0.35)'
-																			: 'rgba(16,185,129,0.35)'
-																}`,
-															}}
-														>
-															{/* Top sheen highlight */}
-															<div className="absolute inset-x-0 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/15 to-transparent" />
-														</motion.div>
+													<div className="flex items-center gap-1.5">
+														<span className="font-mono text-sm md:text-base text-muted-foreground/80">
+															{comp.formattedValue}
+														</span>
+														<span className="text-[10px] text-muted-foreground/40 font-mono">
+															{currentBenchmark.unit}
+														</span>
 													</div>
 												</div>
 											)

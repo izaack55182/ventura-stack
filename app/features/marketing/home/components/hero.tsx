@@ -1,18 +1,6 @@
-import * as React from 'react'
-import { Link } from 'react-router'
+import { WavyBackground } from '@/components/ui/animation/wavy-background'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
-import { Icon } from '@/components/ui/icon'
-import { HERO_BRANDS } from '../constants'
-
-const WORDS = ['React Router', 'Bun', 'Cloudflare', 'TypeScript']
-
-const STATUSES = [
-	{ label: 'Building...', icon: 'layers' },
-	{ label: 'Deploying...', icon: 'zap' },
-	{ label: 'Shipping...', icon: 'git-branch' },
-	{ label: 'Scaling...', icon: 'trending-up' },
-]
 
 export function Hero() {
 	return (
@@ -22,6 +10,13 @@ export function Hero() {
 			variant="section"
 			className="relative overflow-hidden flex flex-col items-center justify-center min-h-[85svh] text-center"
 		>
+			{/* ── Fondo animado de ondas verticales ── */}
+			<div className="absolute inset-0 z-0">
+				<WavyBackground />
+				{/* Difuminado en los bordes para fundir con la página */}
+				<div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
+			</div>
+
 			<div className="relative z-10 flex flex-col items-center max-w-4xl mx-auto w-full mt-10 md:mt-16">
 				{/* ── 1. Main Heading ── */}
 				<div className="mb-6">
@@ -60,19 +55,6 @@ export function Hero() {
 				</div>
 
 				{/* ── 6. Logo Cloud ── */}
-				<div className="mt-20 w-full animate-in fade-in duration-1000 delay-700">
-					<p className="text-body-2xs font-semibold text-muted-foreground mb-8">Nuestro stack</p>
-					<div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-6 opacity-50 hover:opacity-100 transition-opacity duration-500">
-						{HERO_BRANDS.map((brand) => (
-							<div
-								key={brand.alt}
-								className="h-7 md:h-8 grayscale hover:grayscale-0 transition-all"
-							>
-								<img src={brand.src} alt={brand.alt} className="h-full w-auto object-contain" />
-							</div>
-						))}
-					</div>
-				</div>
 			</div>
 		</Container>
 	)
