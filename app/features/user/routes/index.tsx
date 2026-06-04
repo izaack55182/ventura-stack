@@ -57,7 +57,7 @@ export default function Users() {
 							</thead>
 							<tbody>
 								{[
-									{ name: 'Izaack', email: 'izaack@codenity.com', role: 'Admin', status: 'Active' },
+									{ name: 'Izaack', email: 'izaack@ventura.com', role: 'Admin', status: 'Active' },
 									{
 										name: 'John Doe',
 										email: 'john@example.com',
@@ -129,7 +129,7 @@ export default function Users() {
 export const meta: MetaFunction<typeof loader> = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Usuarios',
-		description: 'Administración de usuarios en Codenity Stack.',
+		description: 'Administración de usuarios en Ventura Stack.',
 		matches,
 		pathname: location.pathname,
 		noIndex: true,

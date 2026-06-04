@@ -35,6 +35,7 @@ export function EdgeActivity() {
 								<svg
 									className="w-3 h-3 text-zinc-650 dark:text-zinc-450 fill-current"
 									viewBox="0 0 24 24"
+									aria-hidden="true"
 								>
 									<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
 								</svg>
@@ -43,12 +44,12 @@ export function EdgeActivity() {
 						</div>
 						<span className="text-[10px] text-muted-foreground pl-4 select-none">▼</span>
 					</div>
-					<a
-						href="#"
+					<button
+						type="button"
 						className="inline-flex items-center gap-0.5 text-xs font-bold text-[#2b8ef0] hover:text-[#2b8ef0]/80 mt-1.5 select-none transition-colors"
 					>
 						<span className="text-sm leading-none">+</span> Agregar cuenta
-					</a>
+					</button>
 				</div>
 
 				{/* 3. Repository Grid */}
@@ -67,7 +68,7 @@ export function EdgeActivity() {
 				{/* Grid repository cards (2 columns with clean mock names) */}
 				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
 					{[
-						{ name: 'codenity-app', isActive: true },
+						{ name: 'ventura-app', isActive: true },
 						{ name: 'ecommerce-platform' },
 						{ name: 'react-dashboard' },
 						{ name: 'serverless-api' },
@@ -94,18 +95,27 @@ export function EdgeActivity() {
 				{/* Note block */}
 				<p className="text-[10px] md:text-xs text-muted-foreground leading-relaxed mb-6 select-none">
 					Si no se muestra su repositorio, configure el acceso al repositorio para la aplicación{' '}
-					<a href="#" className="text-[#2b8ef0] hover:underline font-semibold transition-colors">
+					<button
+						type="button"
+						className="text-[#2b8ef0] hover:underline font-semibold transition-colors"
+					>
 						Cloudflare Pages
-					</a>{' '}
+					</button>{' '}
 					en GitHub.
 				</p>
 
 				{/* 4. Action Footer Divider & Buttons */}
 				<div className="border-t border-border pt-4 flex items-center justify-between">
-					<button className="text-xs font-semibold text-zinc-400 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-white transition-colors select-none">
+					<button
+						type="button"
+						className="text-xs font-semibold text-zinc-400 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-white transition-colors select-none"
+					>
 						Cancelar
 					</button>
-					<button className="bg-[#2b8ef0] hover:bg-[#2b8ef0]/90 text-white font-bold px-4 py-2 text-xs rounded-lg shadow-sm transition-colors cursor-pointer select-none">
+					<button
+						type="button"
+						className="bg-[#2b8ef0] hover:bg-[#2b8ef0]/90 text-white font-bold px-4 py-2 text-xs rounded-lg shadow-sm transition-colors cursor-pointer select-none"
+					>
 						Comenzar la instalación
 					</button>
 				</div>

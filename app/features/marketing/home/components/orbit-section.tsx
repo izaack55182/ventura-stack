@@ -36,7 +36,7 @@ export function OrbitSection() {
 					transition={{ duration: 0.5, delay: 0.15 }}
 				>
 					Ya sea que despliegues en microservicios serverless, plataformas Edge ultra-rápidas o
-					bases de datos distribuidas a nivel global, Codenity optimiza tu velocidad.
+					bases de datos distribuidas a nivel global, Ventura optimiza tu velocidad.
 				</motion.p>
 
 				{/* 3. Sub-header separator */}
@@ -47,7 +47,7 @@ export function OrbitSection() {
 					viewport={{ once: true }}
 					transition={{ duration: 0.4, delay: 0.2 }}
 				>
-					— Codenity funciona con —
+					— Ventura funciona con —
 				</motion.span>
 
 				{/* 4. Circular Brand Badges list */}

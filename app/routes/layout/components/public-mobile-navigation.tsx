@@ -12,11 +12,10 @@ export function MobileNavigation() {
 
 	const menuItems = [
 		{ label: 'Inicio', href: '/', icon: 'house' as const },
-		{ label: 'Experiencia DX', href: '#developer-experience', icon: 'code' as const },
+		{ label: 'Runtime', href: '#runtime', icon: 'code' as const },
 		{ label: 'Casos de Uso', href: '#use-cases', icon: 'rocket' as const },
-		{ label: 'Stack Features', href: '#features', icon: 'zap' as const },
 		{ label: 'Baterías', href: '#batteries', icon: 'layers' as const },
-		{ label: 'Arquitectura', href: '#architecture', icon: 'globe' as const },
+		{ label: 'Despliegues', href: '#deploy', icon: 'globe' as const },
 	]
 
 	return (

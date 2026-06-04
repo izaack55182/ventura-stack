@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Setup del template — Codenity Stack
+ * Setup del template — Ventura Stack
  *
  * Personaliza una copia recién creada del template:
  *   1. Genera secrets aleatorios y crea `.dev.vars` desde `.dev.vars.example`.
@@ -76,24 +76,24 @@ function createDevVars() {
 }
 
 function main() {
-	log(`\n${c.bold}${c.cyan}⚡ Codenity Stack — setup${c.reset}\n`)
+	log(`\n${c.bold}${c.cyan}⚡ Ventura Stack — setup${c.reset}\n`)
 
 	// 1. Secrets + .dev.vars
 	createDevVars()
 
 	// 2. Renombrado del proyecto
-	const slug = ask('Nombre del proyecto (slug, kebab-case)', 'codenity-stack')
-	const displayName = ask('Nombre visible (título del sitio)', 'Codenity Stack')
-	const url = ask('URL de producción', 'https://codenity-stack.claux.workers.dev')
+	const slug = ask('Nombre del proyecto (slug, kebab-case)', 'Ventura-stack')
+	const displayName = ask('Nombre visible (título del sitio)', 'Ventura Stack')
+	const url = ask('URL de producción', 'https://Ventura-stack.claux.workers.dev')
 
-	if (slug !== 'codenity-stack') {
-		replaceInFile('package.json', [[/"name":\s*"codenity-stack"/, `"name": "${slug}"`]])
-		replaceInFile('wrangler.toml', [[/^name = "codenity-stack"/m, `name = "${slug}"`]])
+	if (slug !== 'Ventura-stack') {
+		replaceInFile('package.json', [[/"name":\s*"Ventura-stack"/, `"name": "${slug}"`]])
+		replaceInFile('wrangler.toml', [[/^name = "Ventura-stack"/m, `name = "${slug}"`]])
 	}
-	if (displayName !== 'Codenity Stack' || url !== 'https://codenity-stack.claux.workers.dev') {
+	if (displayName !== 'Ventura Stack' || url !== 'https://Ventura-stack.claux.workers.dev') {
 		replaceInFile('app/config/site.ts', [
-			[/name: 'Codenity Stack'/, `name: '${displayName}'`],
-			[/url: 'https:\/\/codenity-stack\.claux\.workers\.dev'/, `url: '${url}'`],
+			[/name: 'Ventura Stack'/, `name: '${displayName}'`],
+			[/url: 'https:\/\/Ventura-stack\.claux\.workers\.dev'/, `url: '${url}'`],
 		])
 	}
 

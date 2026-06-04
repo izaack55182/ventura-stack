@@ -27,8 +27,6 @@ export const iconNames = [
 	'globe',
 	'git-branch',
 	'contact',
-	'codenity-light',
-	'codenity-dark',
 	'code',
 	'cloud-moon-rain',
 	'circle-check',
@@ -42,6 +40,7 @@ export const iconNames = [
 	'calculator',
 	'building-2',
 	'arrow-up',
+	'arrow-up-right',
 	'arrow-right',
 ] as const
 

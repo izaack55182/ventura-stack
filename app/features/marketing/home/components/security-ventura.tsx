@@ -1,34 +1,8 @@
 import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
+import { SECURITY_FEATURES } from '../constants'
 
-const SECURITY_FEATURES = [
-	{
-		title: 'Protección Edge Nativa',
-		description:
-			'Mitigación de ataques DDoS y WAF integrado gracias a la infraestructura global de Cloudflare.',
-		icon: 'shield',
-	},
-	{
-		title: 'Tipado End-to-End',
-		description:
-			'Validación estricta de datos con TypeScript y Zod desde el servidor hasta el cliente para prevenir inyecciones.',
-		icon: 'code',
-	},
-	{
-		title: 'Sesiones Blindadas',
-		description:
-			'Manejo seguro con cookies HTTPOnly, SameSite estrictas, y protección contra ataques CSRF/XSS por defecto.',
-		icon: 'lock',
-	},
-	{
-		title: 'Autenticación Robusta',
-		description:
-			'Integración lista para producción con OAuth (GitHub, Google) y hashing seguro de contraseñas.',
-		icon: 'key',
-	},
-]
-
-export function SecurityCodenity() {
+export function SecurityVentura() {
 	return (
 		<Container as="section" className="py-24 md:py-32">
 			<div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 md:mb-24">
@@ -36,7 +10,7 @@ export function SecurityCodenity() {
 					Seguridad desde el primer día
 				</h2>
 				<p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-					No dejes la seguridad como un pensamiento de última hora. Codenity Stack incluye las
+					No dejes la seguridad como un pensamiento de última hora. Ventura Stack incluye las
 					mejores prácticas de la industria configuradas por defecto para que te enfoques en
 					construir.
 				</p>

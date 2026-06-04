@@ -99,7 +99,7 @@ export default function Analytics() {
 export const meta: MetaFunction<typeof loader> = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Analytics',
-		description: 'Métricas y rendimiento en Codenity Stack.',
+		description: 'Métricas y rendimiento en Ventura Stack.',
 		matches,
 		pathname: location.pathname,
 		noIndex: true,

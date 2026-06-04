@@ -95,7 +95,7 @@ export default function Customers() {
 export const meta: MetaFunction<typeof loader> = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'CRM',
-		description: 'Gestión de clientes en Codenity Stack.',
+		description: 'Gestión de clientes en Ventura Stack.',
 		matches,
 		pathname: location.pathname,
 		noIndex: true,

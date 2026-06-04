@@ -11,7 +11,7 @@ import { LoginSchema } from '../schemas'
 export const meta: MetaFunction = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Acceso',
-		description: 'Ingresa a tu cuenta de Codenity Stack.',
+		description: 'Ingresa a tu cuenta de Ventura Stack.',
 		matches,
 		pathname: location.pathname,
 		noIndex: true,

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { ColorSchemeSwitch } from '@/components/color-scheme-switch'
 import { Icon } from '@/components/ui/icon'
+import Logo from './logo'
 
 export function Footer() {
 	return (
@@ -19,8 +20,7 @@ export function Footer() {
 					{/* Col 1: Brand details & Theme Selector */}
 					<div className="flex flex-col gap-4">
 						<div className="flex items-center gap-2 text-foreground font-bold text-lg">
-							<Icon name="codenity-light" className="w-4 h-4 text-white" />
-							<span className="tracking-tight text-neutral-800 font-semibold">Codenity</span>
+							<Logo variant="icon" className="size-8" />
 						</div>
 						<p className="text-xs text-muted-foreground leading-relaxed max-w-[200px]">
 							El stack de desarrollo definitivo optimizado para el Edge Global.
@@ -82,8 +82,8 @@ export function Footer() {
 						<h4 className="text-sm font-bold text-foreground">Stack</h4>
 						<ul className="space-y-2 text-xs font-semibold text-muted-foreground">
 							<li>
-								<Link to="/#features" className="hover:text-foreground transition-colors">
-									Características
+								<Link to="/#runtime" className="hover:text-foreground transition-colors">
+									Runtime
 								</Link>
 							</li>
 							<li>
@@ -92,21 +92,13 @@ export function Footer() {
 								</Link>
 							</li>
 							<li>
-								<Link
-									to="/#developer-experience"
-									className="hover:text-foreground transition-colors"
-								>
-									Experiencia DX
-								</Link>
-							</li>
-							<li>
 								<Link to="/#batteries" className="hover:text-foreground transition-colors">
 									Baterías
 								</Link>
 							</li>
 							<li>
-								<Link to="/#architecture" className="hover:text-foreground transition-colors">
-									Arquitectura
+								<Link to="/#deploy" className="hover:text-foreground transition-colors">
+									Despliegues
 								</Link>
 							</li>
 						</ul>
@@ -116,7 +108,7 @@ export function Footer() {
 				{/* Bottom Bar: Clean centered Copyright */}
 				<div className="flex items-center justify-center text-xs text-muted-foreground">
 					<span className="font-medium select-none text-center">
-						Copyright © 2026 Codenity. Todos los derechos reservados.
+						Copyright © 2026 Ventura. Todos los derechos reservados.
 					</span>
 				</div>
 			</div>

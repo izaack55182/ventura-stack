@@ -80,7 +80,7 @@ export default function Settings() {
 										Correo Electrónico
 									</div>
 									<div className="h-10 px-3 bg-muted/50 border border-border rounded-lg flex items-center text-sm font-medium">
-										izaack@codenity.com
+										izaack@ventura.com
 									</div>
 								</div>
 							</div>
@@ -100,7 +100,7 @@ export default function Settings() {
 export const meta: MetaFunction<typeof loader> = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Configuración',
-		description: 'Administra tus preferencias en Codenity Stack.',
+		description: 'Administra tus preferencias en Ventura Stack.',
 		matches,
 		pathname: location.pathname,
 		noIndex: true,

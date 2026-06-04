@@ -1,23 +1,6 @@
 import { motion } from 'motion/react'
 import { Container } from '@/components/ui/container'
-
-const PILLARS = [
-	{
-		title: 'Un solo sistema para equipos y agentes',
-		description:
-			'El feedback, las decisiones y el código viven en el mismo lugar, así todos trabajan desde un contexto compartido.',
-	},
-	{
-		title: 'De lo individual a resultados de equipo',
-		description:
-			'El stack acelera a cada desarrollador y garantiza que su trabajo se alinee con las prioridades del producto.',
-	},
-	{
-		title: 'Operaciones de producto automatizadas',
-		description:
-			'Builds, previews y despliegues ocurren de forma automática, para que el equipo se enfoque en construir.',
-	},
-]
+import { PILLARS } from '../constants'
 
 export function TerminalSection() {
 	return (
@@ -32,7 +15,7 @@ export function TerminalSection() {
 						viewport={{ once: true }}
 						transition={{ duration: 0.55 }}
 					>
-						Por qué los equipos construyen sobre Codenity
+						Por qué los equipos construyen sobre Ventura
 					</motion.h2>
 
 					<motion.p
@@ -42,8 +25,8 @@ export function TerminalSection() {
 						viewport={{ once: true }}
 						transition={{ duration: 0.55, delay: 0.1 }}
 					>
-						Codenity reemplaza los stacks heredados con un sistema rápido y nativo del Edge,
-						diseñado para el desarrollo de productos moderno.
+						Ventura reemplaza los stacks heredados con un sistema rápido y nativo del Edge, diseñado
+						para el desarrollo de productos moderno.
 					</motion.p>
 				</div>
 
@@ -57,7 +40,7 @@ export function TerminalSection() {
 				>
 					<img
 						src="/images/architecture.webp"
-						alt="Diagrama de arquitectura de Codenity Stack"
+						alt="Diagrama de arquitectura de Ventura Stack"
 						className="w-full h-auto object-contain"
 					/>
 				</motion.div>

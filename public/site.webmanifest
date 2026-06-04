@@ -1,7 +1,7 @@
 {
-	"name": "Codenity Stack",
-	"short_name": "Codenity",
-	"description": "Codenity Stack is a full-stack web development framework built with React Router, Bun, Cloudflare, and more.",
+	"name": "Ventura Stack",
+	"short_name": "Ventura",
+	"description": "Ventura Stack is a full-stack web development framework built with React Router, Bun, Cloudflare, and more.",
 	"start_url": "/",
 	"display": "standalone",
 	"background_color": "#09090b",

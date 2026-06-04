@@ -170,7 +170,9 @@ export const WavyBackground = ({
 			}
 		}
 
-		const render = () => {
+		// Pinta UN frame (sin agendar el siguiente). Se reutiliza tanto en el bucle
+		// como para el frame estático inicial / prefers-reduced-motion.
+		const paintFrame = () => {
 			const { width: w, height: h } = canvas
 			const { trail, backgroundFill } = configRef.current
 
@@ -193,13 +195,72 @@ export const WavyBackground = ({
 			}
 
 			drawRibbon()
-			state.animId = requestAnimationFrame(render)
 		}
 
-		render()
+		// ── Control de animación ──────────────────────────────────────────────
+		// El canvas solo se repinta cuando: está en viewport, la pestaña está
+		// visible y el usuario NO está haciendo scroll. Pausar el repintado durante
+		// el scroll evita que el `backdrop-blur` del header (fixed) tenga que
+		// re-rasterizar contenido animado en cada frame -> elimina el "tirón".
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+		let inView = true
+		let scrolling = false
+		let running = false
+		let scrollIdle: ReturnType<typeof setTimeout>
+
+		const tick = () => {
+			paintFrame()
+			state.animId = requestAnimationFrame(tick)
+		}
+		const start = () => {
+			if (running || prefersReducedMotion) return
+			running = true
+			state.animId = requestAnimationFrame(tick)
+		}
+		const stop = () => {
+			running = false
+			cancelAnimationFrame(state.animId)
+		}
+		const sync = () => {
+			if (inView && !document.hidden && !scrolling) start()
+			else stop()
+		}
+
+		const onScroll = () => {
+			if (!scrolling) {
+				scrolling = true
+				sync()
+			}
+			clearTimeout(scrollIdle)
+			scrollIdle = setTimeout(() => {
+				scrolling = false
+				sync()
+			}, 120)
+		}
+		const onVisibility = () => sync()
+
+		const io = new IntersectionObserver(
+			(entries) => {
+				inView = entries.some((entry) => entry.isIntersecting)
+				sync()
+			},
+			{ threshold: 0 }
+		)
+		io.observe(canvas)
+		window.addEventListener('scroll', onScroll, { passive: true })
+		document.addEventListener('visibilitychange', onVisibility)
+
+		// Frame estático inicial (también cubre prefers-reduced-motion) + arranque.
+		paintFrame()
+		sync()
 
 		return () => {
-			cancelAnimationFrame(state.animId)
+			stop()
+			clearTimeout(scrollIdle)
+			io.disconnect()
+			window.removeEventListener('scroll', onScroll)
+			document.removeEventListener('visibilitychange', onVisibility)
 			observer.disconnect()
 		}
 		// Sin dependencias: la animación corre una sola vez y lee los valores
@@ -209,7 +270,7 @@ export const WavyBackground = ({
 
 	return (
 		<div className={cn('relative h-full w-full overflow-hidden', containerClassName)}>
-			<canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+			<canvas ref={canvasRef} className="absolute inset-0 h-full w-full transform-gpu" />
 			{children ? <div className={cn('relative z-10', className)}>{children}</div> : null}
 		</div>
 	)

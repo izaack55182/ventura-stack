@@ -1,17 +1,10 @@
-import { motion } from 'motion/react'
-import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { Icon } from '@/components/ui/icon'
 import { EdgeActivity } from './edge-activity'
 
-export function Architecture() {
+export function Deploy() {
 	return (
-		<Container
-			as="section"
-			id="architecture"
-			variant="section"
-			className="relative overflow-hidden"
-		>
+		<Container as="section" id="deploy" variant="section" className="relative overflow-hidden">
 			{/* Bottom Grid Layout - Left Copy, Right Mockup Card */}
 			<div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center w-full relative z-10">
 				{/* Left Column: Copy */}

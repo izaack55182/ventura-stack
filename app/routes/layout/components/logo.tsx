@@ -30,19 +30,24 @@ export default function Logo({ redirect, className, variant, alt, theme }: LogoP
 	const preferredColorScheme = useTheme()
 	const finalTheme = theme ?? preferredColorScheme
 
-	// Fallback to 'long' if 'icon' assets are missing
-	const logoVariant = variant === 'icon' ? 'long' : variant
+	const isIcon = variant === 'icon'
 	const themeSuffix = finalTheme === 'dark' ? 'dark' : 'light'
+
+	// 'icon' uses the standalone symbol asset (ventura-{theme}.svg),
+	// 'long' uses the full wordmark (ventura-long-{theme}.svg)
+	const src = isIcon
+		? `/images/logo/ventura-${themeSuffix}.svg`
+		: `/images/logo/ventura-long-${themeSuffix}.svg`
 
 	return (
 		<Link to={redirect ? redirect : '/'}>
 			<img
 				decoding="sync"
 				className={cn(logoVariants({ variant }), 'transition-none', className)}
-				alt={alt ? alt : 'Codenity Logo'}
-				src={`/images/logo/codenity-${logoVariant}-${themeSuffix}.svg`}
-				width={variant === 'icon' ? 28 : 160}
-				height={variant === 'icon' ? 28 : 40}
+				alt={alt ? alt : 'Ventura Logo'}
+				src={src}
+				width={isIcon ? 28 : 160}
+				height={isIcon ? 28 : 40}
 			/>
 		</Link>
 	)

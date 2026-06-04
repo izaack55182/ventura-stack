@@ -24,7 +24,7 @@ function applySecurityHeaders(headers: Headers) {
 	headers.set('X-Content-Type-Options', 'nosniff')
 	headers.set('X-XSS-Protection', '1; mode=block')
 	headers.set('Referrer-Policy', 'same-origin')
-	headers.set('X-Powered-By', 'CODENITY')
+	headers.set('X-Powered-By', 'VENTURA')
 }
 
 export default {

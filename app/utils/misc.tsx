@@ -1,7 +1,39 @@
 // UTILS
 import { type ClassValue, clsx } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
 import { SITE_CONFIG } from '@/config/site'
+
+// Register the project's custom font-size tokens (see app/styles/tailwind.css)
+// so tailwind-merge treats them as part of the `font-size` group and correctly
+// dedupes them against Tailwind's built-in sizes (e.g. text-body-2xs vs text-xl).
+const twMerge = extendTailwindMerge({
+	extend: {
+		classGroups: {
+			'font-size': [
+				{
+					text: [
+						'mega',
+						'h1',
+						'h2',
+						'h3',
+						'h4',
+						'h5',
+						'h6',
+						'body-2xl',
+						'body-xl',
+						'body-lg',
+						'body-md',
+						'body-base',
+						'body-sm',
+						'body-xs',
+						'body-2xs',
+						'caption',
+					],
+				},
+			],
+		},
+	},
+})
 
 export function getErrorMessage(error: unknown) {
 	if (typeof error === 'string') return error
@@ -127,7 +159,7 @@ export function getMeta({
 	const baseUrl = effectiveOrigin || siteUrl
 
 	const resolvedImage = image ?? ogImage
-	const fullTitle = title ? `${title} — ${siteName}` : siteName
+	const fullTitle = title && title !== siteName ? `${title} — ${siteName}` : siteName
 	const fullDescription = description ?? defaultDescription
 	const imageUrl = resolvedImage.startsWith('http') ? resolvedImage : `${baseUrl}${resolvedImage}`
 

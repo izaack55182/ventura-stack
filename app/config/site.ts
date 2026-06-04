@@ -9,16 +9,16 @@
  */
 export const SITE_CONFIG = {
 	/** Nombre del sitio — aparece en <title>, OG y manifest */
-	name: 'Codenity Stack',
+	name: 'Ventura Stack',
 
 	/** Dominio de producción — usado como fallback en canonical y OG */
-	url: 'https://codenity-stack.claux.workers.dev',
+	url: 'https://ventura-stack.claux.workers.dev',
 
 	/** Idioma principal — usado en <html lang=""> y sitemap hreflang */
 	lang: 'es',
 
 	/** Handle de Twitter/X para twitter:site y twitter:creator */
-	twitterHandle: '@codenitystack',
+	twitterHandle: '@venturastack',
 
 	/** Descripción por defecto del sitio */
 	description:
@@ -34,11 +34,11 @@ export const SITE_CONFIG = {
 	themeColor: '#09090b',
 
 	/** Logo del sitio — usado en Organization schema (JSON-LD) */
-	logo: '/images/logo/codenity-light.svg',
+	logo: '/images/logo/ventura-light.svg',
 
 	/** Links de redes sociales — usado en Organization schema */
 	sameAs: [
-		'https://github.com/izaack55182/codenity-stack',
+		'https://github.com/izaack55182/ventura-stack',
 		// Agrega aquí tus redes sociales:
 		// 'https://twitter.com/tu-handle',
 		// 'https://linkedin.com/company/tu-empresa',

@@ -1,18 +1,18 @@
 import type { MetaFunction } from 'react-router'
 import { getMeta } from '@/utils/misc'
-import { SecurityCodenity } from '../components/security-codenity'
+import { SecurityVentura } from '../components/security-ventura'
 
 export async function loader() {
 	return {
 		title: 'Security',
-		description: 'Codenity',
+		description: 'Ventura',
 	}
 }
 
 export default function SecurityRoute() {
 	return (
 		<>
-			<SecurityCodenity />
+			<SecurityVentura />
 		</>
 	)
 }

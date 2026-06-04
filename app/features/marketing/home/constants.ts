@@ -1,143 +1,3 @@
-import type { IconName } from '@/components/ui/icons/types'
-
-export const STACK_PILLS = [
-	{
-		label: 'React Router',
-		logo: '/images/brands/reactrouter.svg',
-		color: 'text-red-400',
-		glow: 'bg-red-400',
-	},
-	{
-		label: 'TypeScript',
-		logo: '/images/brands/typescript.svg',
-		color: 'text-blue-400',
-		glow: 'bg-blue-400',
-	},
-	{ label: 'Bun', logo: '/images/brands/bun.svg', color: 'text-white', glow: 'bg-white' },
-	{
-		label: 'Cloudflare',
-		logo: '/images/brands/cloudflare.svg',
-		color: 'text-orange-400',
-		glow: 'bg-orange-400',
-	},
-	{
-		label: 'Vitest',
-		logo: '/images/brands/vitest.svg',
-		color: 'text-green-500',
-		glow: 'bg-green-500',
-	},
-	{
-		label: 'Biome',
-		logo: '/images/brands/biomejs.svg',
-		color: 'text-blue-400',
-		glow: 'bg-blue-400',
-	},
-	{ label: 'Zod', logo: '/images/brands/zod.svg', color: 'text-sky-300', glow: 'bg-sky-300' },
-	{
-		label: 'Tailwind CSS',
-		logo: '/images/brands/tailwindcss.svg',
-		color: 'text-cyan-400',
-		glow: 'bg-cyan-400',
-	},
-]
-
-export const METRICS = [
-	{ value: 97, suffix: '', label: 'Rendimiento PageSpeed' },
-	{ value: 8, suffix: 'ms', label: 'Latencia en el Edge' },
-	{ value: 310, suffix: '+', label: 'Nodos Globales' },
-	{ value: 30, suffix: 's', label: 'Time-to-Production' },
-]
-
-export const HERO_BRANDS = [
-	{ src: '/images/brands/reactrouter.svg', alt: 'React Router' },
-	{ src: '/images/brands/tailwindcss.svg', alt: 'Tailwind CSS' },
-	{ src: '/images/brands/vitest.svg', alt: 'Vitest' },
-	{ src: '/images/brands/cloudflare.svg', alt: 'Cloudflare' },
-	{ src: '/images/brands/biomejs.svg', alt: 'Biome' },
-	{ src: '/images/brands/typescript.svg', alt: 'TypeScript' },
-	{ src: '/images/brands/bun.svg', alt: 'Bun' },
-]
-
-export const ARCHITECTURE_POINTS = [
-	'Red Edge Global con 310+ nodos Cloudflare',
-	'Persistencia nativa con D1 SQL · KV · R2',
-	'Seguridad avanzada Tier-1 & WAF dinámico',
-	'Latencia ultra-baja <100ms global (P99)',
-]
-
-export const REQUEST_FLOW_STEPS = [
-	{
-		label: 'Request Cliente',
-		sub: 'Petición HTTP/3 distribuida',
-		color: 'bg-muted',
-		textColor: 'text-foreground',
-	},
-	{
-		label: 'Cloudflare Network',
-		sub: 'Anycast Routing — ~5ms',
-		color: 'bg-sky-500/10 border-sky-500/30',
-		textColor: 'text-sky-400',
-	},
-	{
-		label: 'Workers Engine',
-		sub: 'Ejecución V8 aislada (Cold start: 0ms)',
-		color: 'bg-orange-500/10 border-orange-500/30',
-		textColor: 'text-orange-400',
-	},
-	{
-		label: 'RR7 Full-stack',
-		sub: 'Data Fetching & HTML Streaming',
-		color: 'bg-pink-500/10 border-pink-500/30',
-		textColor: 'text-pink-400',
-	},
-	{
-		label: 'Render Final',
-		sub: 'Página hidratada e interactiva',
-		color: 'bg-emerald-500/10 border-emerald-500/30',
-		textColor: 'text-emerald-400',
-	},
-]
-
-export type DXItem = {
-	icon: IconName
-	label: string
-}
-export const DX_ITEMS: DXItem[] = [
-	{ icon: 'zap', label: 'HMR ultra-sónico' },
-	{ icon: 'code', label: 'Tipado E2E nativo' },
-	{ icon: 'layers', label: 'File-based Routing' },
-	{ icon: 'git-branch', label: 'Edge-ready CD/CI' },
-]
-
-export type MiniMetric = {
-	label: string
-	value: string
-	change: string
-}
-
-export const MINI_METRICS: MiniMetric[] = [
-	{ label: 'Req / seg', value: '142k', change: '+12%' },
-	{ label: 'Latencia P99', value: '1.4ms', change: '-0.3ms' },
-	{ label: 'Ubicaciones Edge', value: '310', change: '+5' },
-	{ label: 'Tasa de Error', value: '0.01%', change: '-0.02%' },
-]
-
-export const TESTIMONIAL_TWEETS = [
-	'1459941582912827398', // Radix UI / Performance
-	'1544460933753229312', // Jarred Sumner (Bun)
-	'1755918225265848658', // Cloudflare Workers
-	'1456407168291278851', // Bun Runtime
-]
-
-export const CHART_DATA = [38, 52, 45, 61, 55, 72, 68, 80, 74, 88, 82, 95]
-
-export const LIVE_ROUTES = [
-	{ method: 'GET', path: '/', ms: '0.4ms', status: 200 },
-	{ method: 'GET', path: '/api/users', ms: '1.1ms', status: 200 },
-	{ method: 'POST', path: '/api/deploy', ms: '2.3ms', status: 201 },
-	{ method: 'GET', path: '/dashboard', ms: '0.8ms', status: 200 },
-]
-
 export const USE_CASES_DATA = [
 	{
 		title: 'SaaS B2B',
@@ -189,234 +49,328 @@ export const USE_CASES_DATA = [
 	},
 ]
 
-export const ECOMMERCE_PRODUCTS = [
-	{ name: 'Wireless Headphones', price: '$129', badge: 'Edge cached', ms: '8ms' },
-	{ name: 'Mechanical Keyboard', price: '$249', badge: 'KV hit', ms: '3ms' },
-	{ name: 'USB-C Hub Pro', price: '$79', badge: 'Streamed', ms: '12ms' },
+// --- Features section ---
+
+export const STATS = [
+	{ value: '10x', label: 'Builds más rápidos optimizados por Bun' },
+	{ value: '0ms', label: 'Cold starts gracias al runtime Edge' },
+	{ value: '300+', label: 'Nodos globales para desplegar tu app' },
 ]
 
-export const DASHBOARD_BARS = [40, 65, 50, 80, 55, 90, 70, 85, 60, 95, 75, 100]
+// --- Terminal section ---
 
-export type ServiceItem = {
-	number: string
-	title: string
+export const PILLARS = [
+	{
+		title: 'Un solo sistema para equipos y agentes',
+		description:
+			'El feedback, las decisiones y el código viven en el mismo lugar, así todos trabajan desde un contexto compartido.',
+	},
+	{
+		title: 'De lo individual a resultados de equipo',
+		description:
+			'El stack acelera a cada desarrollador y garantiza que su trabajo se alinee con las prioridades del producto.',
+	},
+	{
+		title: 'Operaciones de producto automatizadas',
+		description:
+			'Builds, previews y despliegues ocurren de forma automática, para que el equipo se enfoque en construir.',
+	},
+]
+
+// --- Security section ---
+
+export const SECURITY_FEATURES = [
+	{
+		title: 'Protección Edge Nativa',
+		description:
+			'Mitigación de ataques DDoS y WAF integrado gracias a la infraestructura global de Cloudflare.',
+		icon: 'shield',
+	},
+	{
+		title: 'Tipado End-to-End',
+		description:
+			'Validación estricta de datos con TypeScript y Zod desde el servidor hasta el cliente para prevenir inyecciones.',
+		icon: 'code',
+	},
+	{
+		title: 'Sesiones Blindadas',
+		description:
+			'Manejo seguro con cookies HTTPOnly, SameSite estrictas, y protección contra ataques CSRF/XSS por defecto.',
+		icon: 'lock',
+	},
+	{
+		title: 'Autenticación Robusta',
+		description:
+			'Integración lista para producción con OAuth (GitHub, Google) y hashing seguro de contraseñas.',
+		icon: 'key',
+	},
+]
+
+// --- CTA / Tech cards section ---
+
+type CodeToken = [text: string, kind: 'base' | 'muted' | 'accent']
+
+type TechCard = {
+	name: string
+	logo: string
 	description: string
-	icon: string
-	iconImage: string
-	accent: string
-	border: string
-	glow: string
-	dot: string
-	tag: string
-	tagStyle: string
-	features: string[]
-	cta: string
+	cardClass: string
+	titleClass: string
+	descClass: string
+	code: {
+		label: string
+		boxClass: string
+		baseClass: string
+		mutedClass: string
+		accentClass: string
+		lines: CodeToken[][]
+	}
 }
 
-export const SERVICES: ServiceItem[] = [
+export const TECH_CARDS: TechCard[] = [
 	{
-		number: '01',
-		title: 'Infraestructura de Alto Rendimiento',
-		description:
-			'Cimientos robustos diseñados para escalar sin límites. Despliegue global instantáneo con configuración cero.',
-		icon: 'zap',
-		iconImage: '/images/brands/cloudflare.svg',
-		accent: 'text-orange-400',
-		border: 'border-orange-400/20',
-		glow: 'from-orange-500/5',
-		dot: 'bg-orange-400',
-		tag: 'Inmediatez',
-		tagStyle: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
-		features: ['Carga Ultra-rápida', 'Mantenimiento Automatizado', 'Anycast Edge Network'],
-		cta: 'Ver Documentación',
+		name: 'Bun',
+		logo: '/images/brands/bun.svg',
+		description: 'El runtime todo-en-uno. Instala, ejecuta y empaqueta a velocidad nativa.',
+		cardClass: 'bg-gradient-to-br from-amber-50 to-amber-100',
+		titleClass: 'text-zinc-900',
+		descClass: 'text-zinc-600',
+		code: {
+			label: 'terminal',
+			boxClass: 'bg-white/50 border-amber-200/70',
+			baseClass: 'text-zinc-700',
+			mutedClass: 'text-zinc-400',
+			accentClass: 'text-amber-600',
+			lines: [
+				[
+					['$ ', 'muted'],
+					['bun install', 'base'],
+				],
+				[
+					['$ ', 'muted'],
+					['bun run ', 'base'],
+					['dev', 'accent'],
+				],
+				[['→ ready in 8ms', 'muted']],
+			],
+		},
 	},
 	{
-		number: '02',
-		title: 'Arquitectura Enterprise-ready',
-		description:
-			'Sistemas distribuidos con seguridad Tier-1 y tipado estricto. La fiabilidad que tu negocio necesita en cada petición.',
-		icon: 'shield',
-		iconImage: '/images/brands/cloudflare.svg',
-		accent: 'text-sky-400',
-		border: 'border-sky-400/20',
-		glow: 'from-sky-500/5',
-		dot: 'bg-sky-400',
-		tag: 'Robustez',
-		tagStyle: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-		features: ['Seguridad Dinámica', 'Escalabilidad Elástica', 'Full Type-safety'],
-		cta: 'Explorar Arquitectura',
+		name: 'TypeScript',
+		logo: '/images/brands/typescript.svg',
+		description: 'Tipado estático de extremo a extremo. Detecta errores antes de desplegar.',
+		cardClass: 'bg-gradient-to-br from-blue-500 to-blue-600',
+		titleClass: 'text-white',
+		descClass: 'text-blue-50/80',
+		code: {
+			label: 'app/types.ts',
+			boxClass: 'bg-white/10 border-white/15',
+			baseClass: 'text-blue-50',
+			mutedClass: 'text-blue-200/60',
+			accentClass: 'text-sky-200',
+			lines: [
+				[
+					['type ', 'accent'],
+					['Env', 'base'],
+					[' = {', 'muted'],
+				],
+				[
+					['  DB', 'base'],
+					[': ', 'muted'],
+					['D1Database', 'accent'],
+				],
+				[['}', 'muted']],
+			],
+		},
 	},
 	{
-		number: '03',
-		title: 'Optimización de Conversión',
-		description:
-			'Experiencias web fluidas y optimizadas para SEO. Maximiza la retención con tiempos de carga invisibles.',
-		icon: 'globe',
-		iconImage: '/images/brands/reactrouter.svg',
-		accent: 'text-emerald-400',
-		border: 'border-emerald-400/20',
-		glow: 'from-emerald-500/5',
-		dot: 'bg-emerald-400',
-		tag: 'Resultados',
-		tagStyle: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-		features: ['SEO de Precisión', 'Streaming de Datos', 'Core Web Vitals A+'],
-		cta: 'Ver Casos de Éxito',
+		name: 'React Router',
+		logo: '/images/brands/reactrouter.svg',
+		description: 'Enrutamiento full-stack con SSR, loaders y acciones listos para el Edge.',
+		cardClass: 'bg-gradient-to-br from-rose-500 to-red-600',
+		titleClass: 'text-white',
+		descClass: 'text-rose-50/80',
+		code: {
+			label: 'app/routes/home.tsx',
+			boxClass: 'bg-white/10 border-white/15',
+			baseClass: 'text-rose-50',
+			mutedClass: 'text-rose-200/60',
+			accentClass: 'text-amber-200',
+			lines: [
+				[
+					['export ', 'accent'],
+					['async', 'accent'],
+					[' loader', 'base'],
+					['() {', 'muted'],
+				],
+				[
+					['  return ', 'accent'],
+					['data', 'base'],
+				],
+				[['}', 'muted']],
+			],
+		},
 	},
 ]
 
-export const TOWERS = [
-	{ height: 28, delay: 0 },
-	{ height: 40, delay: 0.3 },
-	{ height: 24, delay: 0.8 },
-	{ height: 60, delay: 0.1 },
-	{ height: 34, delay: 0.5 },
-	{ height: 68, delay: 0.2 },
-	{ height: 26, delay: 1.1 },
-	{ height: 45, delay: 0.6 },
-	{ height: 56, delay: 0.4 },
-	{ height: 32, delay: 0.9 },
-	{ height: 65, delay: 0.15 },
-	{ height: 20, delay: 0.7 },
-	{ height: 36, delay: 0.35 },
-	{ height: 50, delay: 1.2 },
-	{ height: 62, delay: 0.55 },
-	{ height: 24, delay: 0.85 },
-	{ height: 48, delay: 0.25 },
-	{ height: 22, delay: 1.0 },
-	{ height: 35, delay: 0.45 },
-	{ height: 54, delay: 0.65 },
-]
+// --- Developer Experience / Benchmark section ---
 
-export const LIGHTS = [
-	{ col: 0, delay: 0, duration: 8.0, size: 4 },
-	{ col: 2, delay: 0.8, duration: 8.2, size: 5 },
-	{ col: 4, delay: 0.5, duration: 7.8, size: 4 },
-	{ col: 5, delay: 0.2, duration: 8.5, size: 6 },
-	{ col: 7, delay: 1.1, duration: 7.9, size: 4 },
-	{ col: 8, delay: 0.4, duration: 8.3, size: 5 },
-	{ col: 10, delay: 0.15, duration: 8.1, size: 6 },
-	{ col: 11, delay: 0.9, duration: 7.7, size: 4 },
-	{ col: 13, delay: 1.4, duration: 8.4, size: 5 },
-	{ col: 15, delay: 0.6, duration: 8.0, size: 4 },
-	{ col: 16, delay: 0.3, duration: 7.6, size: 5 },
-	{ col: 18, delay: 1.8, duration: 8.6, size: 4 },
-]
+export type BenchmarkTab = 'bundler' | 'express' | 'postgres' | 'websockets'
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
-export const STACK_COMPARISON_STATS = [
-	{
-		category: 'Throughput Bruto',
-		value: '142k+',
-		unit: 'Req / sec',
-		label: 'Codenity vs 8k Laravel',
-		accent: 'sky',
-		icon: 'zap',
+type CompetitorData = {
+	name: string
+	version: string
+	value: number
+	formattedValue: string
+	pct: number // percentage height for visual representation
+	isWinner: boolean
+	logoUrl?: string
+}
+
+type BenchmarkDetails = {
+	id: BenchmarkTab
+	label: string
+	title: string
+	subtitle: string
+	unit: string
+	competitors: CompetitorData[]
+}
+
+export const BENCHMARK_DATA: Record<BenchmarkTab, BenchmarkDetails> = {
+	bundler: {
+		id: 'bundler',
+		label: 'Bundler',
+		title: 'Compila en milisegundos',
+		subtitle: 'Archivos empaquetados por segundo (10,000 módulos JS/TS)',
+		unit: 'archivos/s',
 		competitors: [
-			{ name: 'Codenity', val: '142k', pct: 100, ours: true },
-			{ name: 'Remix', val: '50k', pct: 35, ours: false },
-			{ name: 'Next.js', val: '48k', pct: 34, ours: false },
-			{ name: 'Laravel', val: '8k', pct: 6, ours: false },
+			{
+				name: 'Bun',
+				version: 'v1.2.22',
+				value: 222222,
+				formattedValue: '222,222',
+				pct: 100,
+				isWinner: true,
+				logoUrl: '/images/brands/bun.svg',
+			},
+			{
+				name: 'Node.js',
+				version: 'v24.8.0',
+				value: 8500,
+				formattedValue: '8,500',
+				pct: 8, // slight min-height for visibility
+				isWinner: false,
+			},
+			{
+				name: 'Deno',
+				version: 'v2.5.1',
+				value: 140000,
+				formattedValue: '140,000',
+				pct: 63,
+				isWinner: false,
+			},
 		],
 	},
-	{
-		category: 'Latencia P99',
-		value: '< 8ms',
-		unit: 'Global Edge',
-		label: 'Codenity vs 200ms Typical',
-		accent: 'emerald',
-		icon: 'globe',
+	express: {
+		id: 'express',
+		label: 'Express',
+		title: 'Servidor HTTP ultra-rápido',
+		subtitle: 'Peticiones procesadas por segundo (Bun HTTP server vs Express en Node/Deno)',
+		unit: 'req/s',
 		competitors: [
-			{ name: 'Codenity', val: '8ms', pct: 100, ours: true },
-			{ name: 'Remix', val: '160ms', pct: 22, ours: false },
-			{ name: 'Next.js', val: '190ms', pct: 18, ours: false },
-			{ name: 'Laravel', val: '360ms', pct: 9, ours: false },
+			{
+				name: 'Bun',
+				version: 'v1.2.22',
+				value: 52800,
+				formattedValue: '52,800',
+				pct: 100,
+				isWinner: true,
+				logoUrl: '/images/brands/bun.svg',
+			},
+			{
+				name: 'Node.js',
+				version: 'v24.8.0',
+				value: 13400,
+				formattedValue: '13,400',
+				pct: 25.4,
+				isWinner: false,
+			},
+			{
+				name: 'Deno',
+				version: 'v2.5.1',
+				value: 29100,
+				formattedValue: '29,100',
+				pct: 55.1,
+				isWinner: false,
+			},
 		],
 	},
-	{
-		category: 'Arranque Cero',
-		value: '0ms',
-		unit: 'V8 Isolates',
-		label: 'Codenity vs 5s Virtual Machines',
-		accent: 'orange',
-		icon: 'rocket',
+	postgres: {
+		id: 'postgres',
+		label: 'Postgres',
+		title: 'Carga una tabla masiva',
+		subtitle: 'Consultas por segundo. 100 filas x 100 consultas paralelas',
+		unit: 'queries/s',
 		competitors: [
-			{ name: 'Codenity', val: '0ms', pct: 100, ours: true },
-			{ name: 'Next.js', val: '800ms', pct: 0, ours: false },
-			{ name: 'Remix', val: '900ms', pct: 0, ours: false },
-			{ name: 'Laravel', val: '3.2s', pct: 0, ours: false },
+			{
+				name: 'Bun',
+				version: 'v1.2.22',
+				value: 28571,
+				formattedValue: '28,571',
+				pct: 100,
+				isWinner: true,
+				logoUrl: '/images/brands/bun.svg',
+			},
+			{
+				name: 'Node.js',
+				version: 'v24.8.0',
+				value: 14522,
+				formattedValue: '14,522',
+				pct: 50.8,
+				isWinner: false,
+			},
+			{
+				name: 'Deno',
+				version: 'v2.5.1',
+				value: 11169,
+				formattedValue: '11,169',
+				pct: 39.1,
+				isWinner: false,
+			},
 		],
 	},
-	{
-		category: 'DX Ultra-Sónica',
-		value: '180ms',
-		unit: 'Cold Install',
-		label: 'Codenity vs 18s npm',
-		accent: 'yellow',
-		icon: 'package',
+	websockets: {
+		id: 'websockets',
+		label: 'WebSockets',
+		title: 'Tiempo real con alta concurrencia',
+		subtitle: 'Mensajes por segundo con 10,000 conexiones websocket activas',
+		unit: 'msg/s',
 		competitors: [
-			{ name: 'Codenity', val: '180ms', pct: 100, ours: true },
-			{ name: 'pnpm', val: '4.1s', pct: 12, ours: false },
-			{ name: 'yarn', val: '14s', pct: 3, ours: false },
-			{ name: 'npm', val: '18s', pct: 1, ours: false },
+			{
+				name: 'Bun',
+				version: 'v1.2.22',
+				value: 1250000,
+				formattedValue: '1,250,000',
+				pct: 100,
+				isWinner: true,
+				logoUrl: '/images/brands/bun.svg',
+			},
+			{
+				name: 'Node.js',
+				version: 'v24.8.0',
+				value: 410000,
+				formattedValue: '410,000',
+				pct: 32.8,
+				isWinner: false,
+			},
+			{
+				name: 'Deno',
+				version: 'v2.5.1',
+				value: 680000,
+				formattedValue: '680,000',
+				pct: 54.4,
+				isWinner: false,
+			},
 		],
 	},
-]
-
-// ─── Accent map ───────────────────────────────────────────────────────────────
-export const ACCENT = {
-	sky: {
-		badge: 'text-sky-600 dark:text-sky-400 bg-sky-500/5 dark:bg-sky-500/10 border-sky-500/20',
-		bar: 'bg-sky-500 shadow-[0_0_8px_rgba(14,165,233,0.35)]',
-		text: 'text-sky-600 dark:text-sky-400',
-	},
-	emerald: {
-		badge:
-			'text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 dark:bg-emerald-500/10 border-emerald-500/20',
-		bar: 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.35)]',
-		text: 'text-emerald-600 dark:text-emerald-400',
-	},
-	orange: {
-		badge:
-			'text-orange-600 dark:text-orange-400 bg-orange-500/5 dark:bg-orange-500/10 border-orange-500/20',
-		bar: 'bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.35)]',
-		text: 'text-orange-600 dark:text-orange-400',
-	},
-	yellow: {
-		badge:
-			'text-yellow-600 dark:text-yellow-400 bg-yellow-500/5 dark:bg-yellow-500/10 border-yellow-500/20',
-		bar: 'bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.35)]',
-		text: 'text-yellow-600 dark:text-yellow-400',
-	},
-} as const
-
-export const STRATEGIC_ADVANTAGES = [
-	{
-		id: 'conversion',
-		title: 'Conversión de Negocio',
-		description:
-			'Diseñado meticulosamente para eliminar fricción, acelerar la navegación y guiar a tus usuarios de forma fluida hacia la acción.',
-	},
-	{
-		id: 'scalability',
-		title: 'Escalabilidad Elástica',
-		description:
-			'Arquitectura nativa en el Edge que escala de forma automática de cero a millones de peticiones sin aprovisionar servidores.',
-	},
-	{
-		id: 'authority',
-		title: 'Autoridad Digital',
-		description:
-			'Experiencia web impecable y ultra-rápida que consolida la confianza de tus clientes y posiciona tu marca en la cima.',
-	},
-]
-
-export const ARCH_TECH_NODES = [
-	{ label: 'React Router', angle: 0, dist: 200, r: 32, src: '/images/brands/reactrouter.svg' },
-	{ label: 'Vitest', angle: 45, dist: 200, r: 32, src: '/images/brands/vitest.svg' },
-	{ label: 'Cloudflare', angle: 90, dist: 200, r: 32, src: '/images/brands/cloudflare.svg' },
-	{ label: 'Bun', angle: 135, dist: 200, r: 32, src: '/images/brands/bun.svg' },
-	{ label: 'TypeScript', angle: 180, dist: 200, r: 32, src: '/images/brands/typescript.svg' },
-	{ label: 'Tailwind CSS', angle: 225, dist: 200, r: 32, src: '/images/brands/tailwindcss.svg' },
-	{ label: 'BiomeJS', angle: 270, dist: 200, r: 32, src: '/images/brands/biomejs.svg' },
-	{ label: 'Zod', angle: 315, dist: 200, r: 32, src: '/images/brands/zod.svg' },
-]
+}

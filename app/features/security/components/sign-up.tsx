@@ -11,7 +11,7 @@ import { SignupSchema } from '../schemas'
 export const meta: MetaFunction = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Registro',
-		description: 'Crea tu cuenta en Codenity Stack.',
+		description: 'Crea tu cuenta en Ventura Stack.',
 		matches,
 		pathname: location.pathname,
 		noIndex: true,

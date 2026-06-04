@@ -2,111 +2,7 @@ import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { cn } from '@/utils/misc'
-
-type CodeToken = [text: string, kind: 'base' | 'muted' | 'accent']
-
-type TechCard = {
-	name: string
-	logo: string
-	description: string
-	cardClass: string
-	titleClass: string
-	descClass: string
-	code: {
-		label: string
-		boxClass: string
-		baseClass: string
-		mutedClass: string
-		accentClass: string
-		lines: CodeToken[][]
-	}
-}
-
-const TECH_CARDS: TechCard[] = [
-	{
-		name: 'Bun',
-		logo: '/images/brands/bun.svg',
-		description: 'El runtime todo-en-uno. Instala, ejecuta y empaqueta a velocidad nativa.',
-		cardClass: 'bg-gradient-to-br from-amber-50 to-amber-100',
-		titleClass: 'text-zinc-900',
-		descClass: 'text-zinc-600',
-		code: {
-			label: 'terminal',
-			boxClass: 'bg-white/50 border-amber-200/70',
-			baseClass: 'text-zinc-700',
-			mutedClass: 'text-zinc-400',
-			accentClass: 'text-amber-600',
-			lines: [
-				[
-					['$ ', 'muted'],
-					['bun install', 'base'],
-				],
-				[
-					['$ ', 'muted'],
-					['bun run ', 'base'],
-					['dev', 'accent'],
-				],
-				[['→ ready in 8ms', 'muted']],
-			],
-		},
-	},
-	{
-		name: 'TypeScript',
-		logo: '/images/brands/typescript.svg',
-		description: 'Tipado estático de extremo a extremo. Detecta errores antes de desplegar.',
-		cardClass: 'bg-gradient-to-br from-blue-500 to-blue-600',
-		titleClass: 'text-white',
-		descClass: 'text-blue-50/80',
-		code: {
-			label: 'app/types.ts',
-			boxClass: 'bg-white/10 border-white/15',
-			baseClass: 'text-blue-50',
-			mutedClass: 'text-blue-200/60',
-			accentClass: 'text-sky-200',
-			lines: [
-				[
-					['type ', 'accent'],
-					['Env', 'base'],
-					[' = {', 'muted'],
-				],
-				[
-					['  DB', 'base'],
-					[': ', 'muted'],
-					['D1Database', 'accent'],
-				],
-				[['}', 'muted']],
-			],
-		},
-	},
-	{
-		name: 'React Router',
-		logo: '/images/brands/reactrouter.svg',
-		description: 'Enrutamiento full-stack con SSR, loaders y acciones listos para el Edge.',
-		cardClass: 'bg-gradient-to-br from-rose-500 to-red-600',
-		titleClass: 'text-white',
-		descClass: 'text-rose-50/80',
-		code: {
-			label: 'app/routes/home.tsx',
-			boxClass: 'bg-white/10 border-white/15',
-			baseClass: 'text-rose-50',
-			mutedClass: 'text-rose-200/60',
-			accentClass: 'text-amber-200',
-			lines: [
-				[
-					['export ', 'accent'],
-					['async', 'accent'],
-					[' loader', 'base'],
-					['() {', 'muted'],
-				],
-				[
-					['  return ', 'accent'],
-					['data', 'base'],
-				],
-				[['}', 'muted']],
-			],
-		},
-	},
-]
+import { TECH_CARDS } from '../constants'
 
 export function CTA() {
 	return (
@@ -121,7 +17,7 @@ export function CTA() {
 						viewport={{ once: true }}
 						transition={{ duration: 0.55 }}
 					>
-						¿Listo para empezar con Codenity Stack?
+						¿Listo para empezar con Ventura Stack?
 					</motion.h2>
 
 					<motion.p

@@ -4,7 +4,7 @@ import { getMeta } from '@/utils/misc'
 export const meta: MetaFunction = ({ matches, location }: any) => {
 	return getMeta({
 		title: 'Contabilidad',
-		description: 'Gestión financiera en Codenity Stack.',
+		description: 'Gestión financiera en Ventura Stack.',
 		matches,
 		pathname: location.pathname,
 		noIndex: true,

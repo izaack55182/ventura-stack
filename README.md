@@ -1,8 +1,8 @@
 <div align="center">
   <br />
-  <img src="https://img.shields.io/badge/CODENTITY_STACK-ENTERPRISE_READY-blue?style=for-the-badge&logo=react" alt="Codenity Banner" />
+  <img src="https://img.shields.io/badge/VENTURA_STACK-ENTERPRISE_READY-blue?style=for-the-badge&logo=react" alt="Ventura Banner" />
   
-  <h1 style="border-bottom: none; margin-bottom: 0;">Codenity Stack</h1>
+  <h1 style="border-bottom: none; margin-bottom: 0;">Ventura Stack</h1>
   
   <p style="font-size: 1.1em; color: #586069; margin-top: 0;">
     <strong style="color: #3178C6;">C</strong>ore Architecture &bull; 
@@ -27,7 +27,7 @@
 
 ## 🚀 Introduction
 
-**Codenity Stack** es un proyecto *learn-in-public* que fusiona las tecnologías web más vanguardistas para crear un entorno de desarrollo full-stack de alto rendimiento. Construido sobre la base de **React Router v7** con el runtime de **Bun**, este stack está diseñado para ofrecer una arquitectura híbrida: la agilidad del frontend moderno con la potencia de backends empresariales.
+**Ventura Stack** es un proyecto *learn-in-public* que fusiona las tecnologías web más vanguardistas para crear un entorno de desarrollo full-stack de alto rendimiento. Construido sobre la base de **React Router v7** con el runtime de **Bun**, este stack está diseñado para ofrecer una arquitectura híbrida: la agilidad del frontend moderno con la potencia de backends empresariales.
 
 > ⚠️ **Experimental Notice**: Este proyecto se encuentra en fase alfa. La combinación de **React Router v7**, **Tailwind v4** y despliegues en **Cloudflare** es altamente experimental y está en constante evolución.
 
@@ -121,7 +121,7 @@ Este comando intercepta y transmite los logs de producción en tiempo real direc
 ## 🧬 Usar como plantilla
 
 Este repo está marcado como **GitHub Template**: pulsa **Use this template** para
-crear un repo nuevo (o usa `degit izaack55182/codenity-stack`).
+crear un repo nuevo (o usa `degit izaack55182/ventura-stack`).
 
 1. **Use this template** en GitHub → repo nuevo, luego clónalo.
 2. `bun install && bun run setup` → instala deps, genera secrets, crea `.dev.vars`

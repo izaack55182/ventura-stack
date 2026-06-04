@@ -1,18 +1,17 @@
 import type { MetaFunction } from 'react-router'
 import { getMeta } from '@/utils/misc'
-import { Architecture } from '../components/architecture'
 import { BatteriesIncluded } from '../components/batteries-included'
 import { CTA } from '../components/cta'
-import { DeveloperExperience } from '../components/developer-experience'
-import { Features } from '../components/features'
+import { Deploy } from '../components/deploy'
 import { Hero } from '../components/hero'
 import { OrbitSection } from '../components/orbit-section'
+import { Runtime } from '../components/runtime'
 import { TerminalSection } from '../components/terminal-section'
 import { UseCases } from '../components/use-cases'
 
 export async function loader() {
 	return {
-		title: 'Codenity Stack',
+		title: 'Ventura Stack',
 		description: 'El Stack Open-Source para la Web Edge',
 	}
 }
@@ -21,12 +20,11 @@ export default function Home() {
 	return (
 		<>
 			<Hero />
-			<DeveloperExperience />
+			<Runtime />
 			<UseCases />
-			<Features />
 			<OrbitSection />
 			<BatteriesIncluded />
-			<Architecture />
+			<Deploy />
 			<TerminalSection />
 			<CTA />
 		</>

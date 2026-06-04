@@ -1,7 +1,7 @@
 # Migración: Cloudflare Pages → Workers (nativo, sin Hono)
 
 > Estado: **✅ EJECUTADO** (jun 2026). Desplegado y verificado en vivo:
-> `https://codenity-stack.claux.workers.dev`. Este documento queda como registro
+> `https://ventura-stack.claux.workers.dev`. Este documento queda como registro
 > del proceso y referencia para futuros proyectos derivados.
 >
 > Objetivo cumplido: la landing (SSR) corre en **Workers + Static Assets**,

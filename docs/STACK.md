@@ -1,4 +1,4 @@
-# Codenity Stack — Documentación Técnica
+# Ventura Stack — Documentación Técnica
 
 > React Router v7 · Cloudflare Workers · Bun · Tailwind CSS v4 · shadcn/ui
 
@@ -24,7 +24,7 @@
 ## Estructura del Proyecto
 
 ```
-codenity-stack/
+Ventura-stack/
 ├── app/
 │   ├── root.tsx                    # Layout raíz, tema, meta tags, ENV
 │   ├── routes.ts                   # Router central (compone todas las features)
@@ -174,7 +174,7 @@ import type { MetaFunction } from 'react-router'
 import Home from '../components/home'
 
 export async function loader() {
-  return { title: 'Codenity Stack - Home' }
+  return { title: 'Ventura Stack - Home' }
 }
 
 export default function Index() {
@@ -182,7 +182,7 @@ export default function Index() {
 }
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  return [{ title: data?.title ?? 'Codenity Stack' }]
+  return [{ title: data?.title ?? 'Ventura Stack' }]
 }
 ```
 
