@@ -5,15 +5,13 @@ import { EdgeActivity } from './edge-activity'
 export function Deploy() {
 	return (
 		<Container as="section" id="deploy" variant="section" className="relative overflow-hidden">
-			{/* Bottom Grid Layout - Left Copy, Right Mockup Card */}
 			<div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center w-full relative z-10">
-				{/* Left Column: Copy */}
 				<div className="flex flex-col gap-6 text-left max-w-xl">
 					<span className="text-body-2xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
 						Deploy & Previews
 					</span>
 
-					<h3 className="text-4xl md:text-5xl lg:text-[52px] font-semibold text-foreground leading-[1.05] tracking-tight">
+					<h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-[52px] font-semibold text-foreground leading-[1.05] tracking-tight">
 						Despliegues automáticos, builds y previews.
 					</h3>
 

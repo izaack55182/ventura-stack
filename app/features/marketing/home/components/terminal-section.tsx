@@ -5,11 +5,10 @@ import { PILLARS } from '../constants'
 export function TerminalSection() {
 	return (
 		<Container as="section" id="terminal" variant="section">
-			<div className="flex flex-col gap-16 md:gap-20 w-full select-none relative z-10">
-				{/* Header — title left, copy right */}
+			<div className="flex flex-col gap-8 sm:gap-12 md:gap-16 lg:gap-20 w-full select-none relative z-10">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start text-left">
 					<motion.h2
-						className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-[1.05]"
+						className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground leading-[1.05]"
 						initial={{ opacity: 0, y: 16 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
@@ -19,7 +18,7 @@ export function TerminalSection() {
 					</motion.h2>
 
 					<motion.p
-						className="text-body-md md:text-body-lg text-muted-foreground leading-relaxed"
+						className="text-body-sm md:text-body-md lg:text-body-lg text-muted-foreground leading-relaxed"
 						initial={{ opacity: 0, y: 16 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
@@ -30,9 +29,8 @@ export function TerminalSection() {
 					</motion.p>
 				</div>
 
-				{/* Architecture diagram card */}
 				<motion.div
-					className="w-full rounded-2xl p-4 md:p-8 overflow-hidden"
+					className="w-full rounded-2xl p-3 sm:p-4 md:p-8 overflow-hidden"
 					initial={{ opacity: 0, y: 24 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
@@ -45,7 +43,6 @@ export function TerminalSection() {
 					/>
 				</motion.div>
 
-				{/* Bottom pillars */}
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-left">
 					{PILLARS.map((pillar, i) => (
 						<motion.div

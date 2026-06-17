@@ -3,12 +3,9 @@ import { cn } from '@/utils/misc'
 export function EdgeActivity() {
 	return (
 		<div className="w-full flex items-center justify-center p-1">
-			{/* Main Mockup Card Wrapper */}
 			<div className="w-full max-w-[620px] bg-card border border-border rounded-2xl p-6 shadow-md text-left select-none relative overflow-hidden">
-				{/* 1. Provider Tabs (GitHub / GitLab) */}
 				<div className="flex gap-6 border-b border-border pb-3 mb-5 text-xs font-bold select-none relative">
 					<span className="flex items-center gap-2 text-zinc-900 dark:text-white border-b-2 border-[#2b8ef0] pb-3 -mb-[14px]">
-						{/* GitHub Brand Image */}
 						<img
 							src="/images/brands/github_light.svg"
 							alt="GitHub"
@@ -17,20 +14,17 @@ export function EdgeActivity() {
 						GitHub
 					</span>
 					<span className="flex items-center gap-2 text-muted-foreground hover:text-zinc-650 dark:hover:text-zinc-450 cursor-pointer transition-colors">
-						{/* GitLab Brand Image */}
 						<img src="/images/brands/gitlab.svg" alt="GitLab" className="w-4 h-4 object-contain" />
 						GitLab
 					</span>
 				</div>
 
-				{/* 2. Account Selector */}
 				<div className="space-y-1.5 mb-5">
 					<span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">
 						Cuenta de GitHub
 					</span>
 					<div className="inline-flex items-center justify-between min-w-[220px] px-3 py-1.5 bg-card-interactive border border-border rounded-lg shadow-sm">
 						<div className="flex items-center gap-2">
-							{/* Github mascot avatar */}
 							<div className="w-5 h-5 rounded-full bg-muted overflow-hidden flex items-center justify-center border border-zinc-200 dark:border-zinc-700">
 								<svg
 									className="w-3 h-3 text-zinc-650 dark:text-zinc-450 fill-current"
@@ -52,12 +46,10 @@ export function EdgeActivity() {
 					</button>
 				</div>
 
-				{/* 3. Repository Grid */}
 				<div className="space-y-1.5 mb-4">
 					<span className="text-xs font-bold text-zinc-800 dark:text-neutral-200 block">
 						Seleccionar un repositorio
 					</span>
-					{/* Search input mock */}
 					<div className="w-full px-3 py-2 bg-card-interactive border border-border rounded-lg shadow-sm flex items-center gap-2">
 						<span className="text-xs text-muted-foreground font-mono select-none">
 							Buscar repositorios...
@@ -65,7 +57,6 @@ export function EdgeActivity() {
 					</div>
 				</div>
 
-				{/* Grid repository cards (2 columns with clean mock names) */}
 				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
 					{[
 						{ name: 'ventura-app', isActive: true },
@@ -92,7 +83,6 @@ export function EdgeActivity() {
 					))}
 				</div>
 
-				{/* Note block */}
 				<p className="text-[10px] md:text-xs text-muted-foreground leading-relaxed mb-6 select-none">
 					Si no se muestra su repositorio, configure el acceso al repositorio para la aplicación{' '}
 					<button
@@ -104,7 +94,6 @@ export function EdgeActivity() {
 					en GitHub.
 				</p>
 
-				{/* 4. Action Footer Divider & Buttons */}
 				<div className="border-t border-border pt-4 flex items-center justify-between">
 					<button
 						type="button"
