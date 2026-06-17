@@ -7,7 +7,7 @@ const containerVariants = cva('mx-auto w-full', {
 		variant: {
 			none: '',
 			section:
-				'max-w-[1240px] px-6 py-24 md:py-32 lg:px-8 border-x border-border relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-screen after:border-b after:border-border after:pointer-events-none',
+				'max-w-[1240px] px-8 sm:px-10 md:px-16 lg:px-20 py-24 sm:py-28 md:py-36 lg:py-40 border-x border-border relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-screen after:h-px after:bg-border after:pointer-events-none',
 		},
 		size: {
 			none: '',
@@ -21,7 +21,7 @@ const containerVariants = cva('mx-auto w-full', {
 			full: 'max-w-full',
 		},
 		padding: {
-			none: 'p-0',
+			none: '',
 			sm: 'px-4 py-6 sm:px-6',
 			default: 'px-4 py-10 sm:px-6 lg:px-8',
 			lg: 'px-6 py-16 md:py-20 lg:px-8',

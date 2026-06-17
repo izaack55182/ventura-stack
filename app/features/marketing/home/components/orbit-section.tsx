@@ -16,9 +16,8 @@ export function OrbitSection() {
 	return (
 		<Container as="section" id="tech-orbit" variant="section" className="relative overflow-hidden">
 			<div className="flex flex-col items-center text-center max-w-4xl mx-auto py-8 select-none relative z-10">
-				{/* 1. Large Title */}
 				<motion.h2
-					className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground"
+					className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground"
 					initial={{ opacity: 0, y: 12 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
@@ -27,9 +26,8 @@ export function OrbitSection() {
 					Construido para el ecosistema moderno
 				</motion.h2>
 
-				{/* 2. Description */}
 				<motion.p
-					className="text-body-sm md:text-body-md text-muted-foreground max-w-2xl mt-5 leading-relaxed"
+					className="text-body-sm md:text-body-md lg:text-body-lg text-muted-foreground max-w-2xl mt-5 leading-relaxed"
 					initial={{ opacity: 0, y: 12 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
@@ -39,9 +37,8 @@ export function OrbitSection() {
 					bases de datos distribuidas a nivel global, Ventura optimiza tu velocidad.
 				</motion.p>
 
-				{/* 3. Sub-header separator */}
 				<motion.span
-					className="text-[10px] sm:text-xs font-semibold text-zinc-450 mt-16 block"
+					className="text-[10px] sm:text-xs font-semibold text-zinc-450 mt-10 sm:mt-16 block"
 					initial={{ opacity: 0 }}
 					whileInView={{ opacity: 1 }}
 					viewport={{ once: true }}
@@ -50,7 +47,6 @@ export function OrbitSection() {
 					— Ventura funciona con —
 				</motion.span>
 
-				{/* 4. Circular Brand Badges list */}
 				<motion.div
 					className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-8 w-full px-4"
 					initial={{ opacity: 0, y: 10 }}

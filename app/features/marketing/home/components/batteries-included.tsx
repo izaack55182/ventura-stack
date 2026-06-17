@@ -5,10 +5,9 @@ import { Container } from '@/components/ui/container'
 export function BatteriesIncluded() {
 	return (
 		<Container as="section" id="batteries" variant="section" className="relative overflow-hidden">
-			{/* Header */}
-			<div className="flex flex-col gap-3 max-w-2xl mx-auto text-center mb-16 relative z-10 select-none">
+			<div className="flex flex-col gap-3 max-w-2xl mx-auto text-center mb-8 sm:mb-12 md:mb-16 relative z-10 select-none">
 				<motion.h2
-					className="text-h2 md:text-h1 font-semibold tracking-tight text-foreground"
+					className="text-2xl sm:text-3xl md:text-h1 font-semibold tracking-tight text-foreground"
 					initial={{ opacity: 0, y: 12 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
@@ -17,7 +16,7 @@ export function BatteriesIncluded() {
 					Baterías incluidas
 				</motion.h2>
 				<motion.p
-					className="text-body-xs md:text-body-sm text-muted-foreground"
+					className="text-body-sm md:text-body-md lg:text-body-lg text-muted-foreground"
 					initial={{ opacity: 0, y: 12 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
@@ -28,9 +27,7 @@ export function BatteriesIncluded() {
 				</motion.p>
 			</div>
 
-			{/* Bento Grid (Asymmetric Bento Layout - 3 columns, high rows) */}
-			<BentoGrid className="grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[30rem] md:auto-rows-[28rem]">
-				{/* 1. React Router v7 (WIDER: col-span-2) */}
+			<BentoGrid className="grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 auto-rows-[22rem] sm:auto-rows-[26rem] md:auto-rows-[28rem]">
 				<BentoCard
 					name="React Router v7"
 					className="md:col-span-2"
@@ -49,8 +46,7 @@ export function BatteriesIncluded() {
 					}
 					background={
 						<div className="w-full max-w-[95%] grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-							{/* Left: Loader */}
-							<div className="bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none">
+							<div className="bg-card-interactive border border-border rounded-lg p-3 sm:p-4 font-mono text-[10px] sm:text-xs leading-relaxed text-left shadow-sm select-none overflow-x-auto no-scrollbar">
 								<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 									<span>app/routes/users.tsx</span>
 									<span className="text-[10px] bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded font-sans  font-bold">
@@ -80,8 +76,7 @@ export function BatteriesIncluded() {
 								</div>
 							</div>
 
-							{/* Right: Component */}
-							<div className="bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none hidden md:block">
+							<div className="bg-card-interactive border border-border rounded-lg p-3 sm:p-4 font-mono text-[10px] sm:text-xs leading-relaxed text-left shadow-sm select-none hidden md:block overflow-x-auto no-scrollbar">
 								<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 									<span>app/routes/users.tsx</span>
 									<span className="text-[10px] bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded font-sans font-bold">
@@ -118,7 +113,6 @@ export function BatteriesIncluded() {
 					}
 				/>
 
-				{/* 2. TypeScript E2E (NARROWER: col-span-1) */}
 				<BentoCard
 					name="TypeScript E2E"
 					className="md:col-span-1"
@@ -136,7 +130,7 @@ export function BatteriesIncluded() {
 						</span>
 					}
 					background={
-						<div className="w-full max-w-[95%] bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none mb-2">
+						<div className="w-full max-w-[95%] bg-card-interactive border border-border rounded-lg p-3 sm:p-4 font-mono text-[10px] sm:text-xs leading-relaxed text-left shadow-sm select-none mb-2 overflow-x-auto no-scrollbar">
 							<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 								<span>models/user.ts</span>
 								<span className="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded font-sans  font-bold">
@@ -169,7 +163,6 @@ export function BatteriesIncluded() {
 					}
 				/>
 
-				{/* 3. Workers Middleware (NARROWER: col-span-1) */}
 				<BentoCard
 					name="Workers Middleware"
 					className="md:col-span-1"
@@ -187,7 +180,7 @@ export function BatteriesIncluded() {
 						</span>
 					}
 					background={
-						<div className="w-full max-w-[95%] bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none mb-2">
+						<div className="w-full max-w-[95%] bg-card-interactive border border-border rounded-lg p-3 sm:p-4 font-mono text-[10px] sm:text-xs leading-relaxed text-left shadow-sm select-none mb-2 overflow-x-auto no-scrollbar whitespace-nowrap">
 							<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 								<span>workers/app.ts</span>
 								<span className="text-[10px] bg-orange-500/10 text-orange-500 px-1.5 py-0.5 rounded font-sans  font-bold text-center">
@@ -224,7 +217,6 @@ export function BatteriesIncluded() {
 					}
 				/>
 
-				{/* 4. Biome Linter (WIDER: col-span-2) */}
 				<BentoCard
 					name="Biome Linter"
 					className="md:col-span-2"
@@ -239,8 +231,7 @@ export function BatteriesIncluded() {
 					}
 					background={
 						<div className="w-full max-w-[95%] grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-							{/* Left: Linter execution */}
-							<div className="bg-card-interactive border border-border rounded-lg p-4 font-mono text-xs sm:text-xs leading-relaxed text-left shadow-sm select-none">
+							<div className="bg-card-interactive border border-border rounded-lg p-3 sm:p-4 font-mono text-[10px] sm:text-xs leading-relaxed text-left shadow-sm select-none overflow-x-auto no-scrollbar">
 								<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 									<span>Terminal</span>
 									<span className="text-[10px] bg-sky-500/10 text-sky-500 px-1.5 py-0.5 rounded font-sans  font-bold">
@@ -266,15 +257,13 @@ export function BatteriesIncluded() {
 								</div>
 							</div>
 
-							{/* Right: Mock Rounded Code Skeletons (Deno Code Linter style!) */}
-							<div className="bg-card-interactive border border-border rounded-lg p-4 flex flex-col justify-between shadow-sm select-none hidden md:flex">
+							<div className="bg-card-interactive border border-border rounded-lg p-3 sm:p-4 flex flex-col justify-between shadow-sm select-none hidden md:flex">
 								<div className="text-muted-foreground text-[10px] sm:text-[10px] mb-2.5 font-mono border-b border-border/60 pb-1.5 flex items-center justify-between">
 									<span>Linter Analysis</span>
 									<span className="text-[10px] bg-emerald-500/10 text-emerald-500 px-1.5 py-0.5 rounded font-sans  font-bold font-mono">
 										Passed
 									</span>
 								</div>
-								{/* Rounded skeleton bars representing parsed file rows */}
 								<div className="flex flex-col gap-2.5 my-1">
 									<div className="flex gap-2 items-center">
 										<span className="h-1.5 w-12 rounded-full bg-emerald-500/80" />

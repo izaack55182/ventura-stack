@@ -18,7 +18,7 @@ export async function loader() {
 
 export default function Home() {
 	return (
-		<>
+		<div className="flex flex-col overflow-x-hidden">
 			<Hero />
 			<Runtime />
 			<UseCases />
@@ -27,7 +27,7 @@ export default function Home() {
 			<Deploy />
 			<TerminalSection />
 			<CTA />
-		</>
+		</div>
 	)
 }
 
