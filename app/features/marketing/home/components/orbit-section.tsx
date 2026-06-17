@@ -27,7 +27,7 @@ export function OrbitSection() {
 				</motion.h2>
 
 				<motion.p
-					className="text-body-sm md:text-body-md text-muted-foreground max-w-2xl mt-5 leading-relaxed"
+					className="text-body-sm md:text-body-md lg:text-body-lg text-muted-foreground max-w-2xl mt-5 leading-relaxed"
 					initial={{ opacity: 0, y: 12 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}

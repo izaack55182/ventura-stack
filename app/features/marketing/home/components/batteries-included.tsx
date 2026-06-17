@@ -16,7 +16,7 @@ export function BatteriesIncluded() {
 					Baterías incluidas
 				</motion.h2>
 				<motion.p
-					className="text-body-xs md:text-body-sm text-muted-foreground"
+					className="text-body-sm md:text-body-md lg:text-body-lg text-muted-foreground"
 					initial={{ opacity: 0, y: 12 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}

@@ -22,9 +22,10 @@ export function Runtime() {
 						</h2>
 					</div>
 
-					<p className="text-body-xs sm:text-body-sm md:text-body-md text-muted-foreground leading-relaxed">
-						Ventura Stack corre de forma nativa sobre **Bun**. Al evitar el overhead histórico de
-						Node.js.
+					<p className="text-body-sm md:text-body-md lg:text-body-lg text-muted-foreground leading-relaxed">
+						Ventura Stack corre de forma nativa sobre{' '}
+						<strong className="font-semibold text-foreground">Bun</strong>, evitando el overhead
+						histórico de Node.js.
 					</p>
 
 					<ul className="flex flex-col gap-3 md:gap-4">
@@ -47,13 +48,11 @@ export function Runtime() {
 								transition={{ duration: 0.4, delay: i * 0.1 }}
 								className="flex items-start gap-3"
 							>
-								<span className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-800 text-zinc-300 mt-0.5 flex-shrink-0">
-									<Icon name="circle-check" size="xs" />
-								</span>
+								<span className="flex h-1.5 w-1.5 items-center justify-center rounded-full bg-zinc-600 text-zinc-300 mt-2.5 flex-shrink-0"></span>
 								<div>
-									<h4 className="text-body-xs font-semibold text-foreground leading-snug">
+									<p className="text-body-sm md:text-body-md lg:text-body-lg text-muted-foreground leading-relaxed">
 										{feat.title}
-									</h4>
+									</p>
 								</div>
 							</motion.li>
 						))}
@@ -209,7 +208,7 @@ export function Runtime() {
 								sobre Bun y el Edge. Pero los stacks tradicionales arrastran el overhead de Node,
 								dejando tus apps lentas y difíciles de escalar.
 							</p>
-							<p className="text-body-xs md:text-body-sm leading-relaxed text-muted-foreground/70 max-w-md">
+							<p className="text-body-sm md:text-body-md lg:text-body-lg leading-relaxed text-muted-foreground/70 max-w-md">
 								Ventura Stack está diseñado para esta nueva realidad: aislamiento total, rendimiento
 								óptimo en el Edge y control absoluto desde el primer commit.
 							</p>
@@ -223,7 +222,7 @@ export function Runtime() {
 									whileInView={{ opacity: 1, y: 0 }}
 									viewport={{ once: true }}
 									transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
-									className="flex items-baseline gap-4 sm:gap-6 py-3 md:py-4"
+									className="flex items-center gap-4 sm:gap-6 py-3 md:py-4"
 								>
 									<span className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground tabular-nums w-16 sm:w-20 shrink-0">
 										{stat.value}
@@ -307,7 +306,7 @@ export function Runtime() {
 								/>
 							</h3>
 						</div>
-						<p className="text-muted-foreground text-body-xs md:text-body-sm leading-relaxed max-w-lg">
+						<p className="text-muted-foreground text-body-sm md:text-body-md lg:text-body-lg leading-relaxed max-w-lg">
 							Ejecuta archivos .ts y .tsx al instante con soporte nativo y compilación en tiempo
 							real en Bun. Sin loaders, sin dependencias pesadas ni configuraciones complejas.
 							¡Simplemente funciona!

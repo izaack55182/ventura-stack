@@ -47,7 +47,7 @@ export function TerminalSection() {
 					{PILLARS.map((pillar, i) => (
 						<motion.div
 							key={pillar.title}
-							className="flex flex-col gap-2"
+							className="flex flex-col gap-2 pt-4 md:pt-6 border-t border-border/40"
 							initial={{ opacity: 0, y: 16 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true }}
